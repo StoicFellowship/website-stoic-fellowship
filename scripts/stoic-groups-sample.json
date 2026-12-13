@@ -7,9 +7,21 @@
     "frequency": "Monthly",
     "language": "en",
     "website": "example.com/philly",
-    "description": "A friendly monthly discussion group reading Epictetus, Seneca and Marcus Aurelius together and practicing the exercises between meetings. Newcomers are always welcome, no background needed.",
+    "description": "A friendly monthly discussion group reading Epictetus, Seneca and Marcus Aurelius together.\nNewcomers are always welcome, no background needed. We meet at the public library and often go for coffee afterwards.",
     "lat": 39.95,
-    "lng": -75.16
+    "lng": -75.16,
+    "founded": "2016",
+    "photoSources": [
+      {
+        "url": "images/stoas/baltimore.jpg"
+      },
+      {
+        "url": "images/stoas/berlin.jpg"
+      },
+      {
+        "url": "images/stoas/bonn.jpg"
+      }
+    ]
   },
   {
     "name": "Sample Austin Stoics",
@@ -21,7 +33,13 @@
     "website": "https://example.com/austin",
     "description": "We just started! Join us <every> Tuesday & bring a question.",
     "lat": 30.27,
-    "lng": -97.74
+    "lng": -97.74,
+    "photoSources": [
+      {
+        "url": "images/stoas/austin+texas.jpg"
+      }
+    ],
+    "photoCaption": "Austin Stoics at their first meeting"
   },
   {
     "name": "Sample Madrid Estoicos",

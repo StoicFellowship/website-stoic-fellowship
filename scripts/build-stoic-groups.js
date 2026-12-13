@@ -41,6 +41,11 @@ const STOA_DIR = path.join(ROOT, 'stoic-groups')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
 const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
 const NEARBY_MAX = 6
+const PHOTO_MAX = 8 // per stoa
+const PHOTO_MAX_BYTES = 20 * 1024 * 1024
+// On Netlify, serve photos through Netlify's Image CDN so large phone photos
+// are resized and compressed automatically. Locally, link the files directly.
+const USE_IMAGE_CDN = process.env.NETLIFY === 'true'
 const SITE = 'https://www.stoicfellowship.com'
 const LISTED_STATUSES = ['Member Stoa', 'New Stoa']
 
@@ -91,6 +96,18 @@ async function queryNotion(apiKey, databaseId) {
 
 const plain = (prop) => (prop?.rich_text || prop?.title || []).map((t) => t.plain_text).join('').trim()
 
+// Like plain() but keeps line breaks, for descriptions.
+const plainMultiline = (prop) => (prop?.rich_text || []).map((t) => t.plain_text).join('').trim()
+
+// Founding year from a Number, Date, Select or Text column. '' if none.
+function readYear(prop) {
+  if (!prop) return ''
+  if (typeof prop.number === 'number') return String(Math.trunc(prop.number))
+  const raw = prop.date?.start || prop.select?.name || plain(prop) || ''
+  const m = String(raw).match(/\b(1[89]\d{2}|20\d{2})\b/)
+  return m ? m[1] : ''
+}
+
 // Only public fields. Facilitator, Email and IP Address are never read here.
 function fromNotion(page) {
   const p = page.properties
@@ -107,6 +124,15 @@ function fromNotion(page) {
     slug: plain(p['Slug']),
     lat: p['Latitude']?.number ?? null,
     lng: p['Longitude']?.number ?? null,
+    // Shown on the stoa's own page only, not on the hub cards.
+    description: plainMultiline(p['Description']),
+    founded: readYear(p['Founding Year'] || p['Founded'] || p['Year Founded']),
+    // "Group Photo" (Files & media). Notion's own file links expire after an
+    // hour, so the build downloads them (see downloadPhotos).
+    photoSources: (p['Group Photo']?.files || [])
+      .map((f) => ({ url: f.file?.url || f.external?.url || '', name: f.name || '' }))
+      .filter((f) => f.url),
+    photoCaption: plain(p['Photo Caption']),
   }
 }
 
@@ -324,39 +350,28 @@ function whereLine(s) {
 }
 
 // A few plain sentences built from the Notion fields, so every page has
-// readable text even without a description.
+// readable text even without a description. Membership isn't stated: every
+// stoa listed here is a member (or a new stoa).
 function aboutText(s) {
-  const isNew = s.status === 'New Stoa'
   const { place } = splitLocation(s.location)
   const city = place || splitLocation(s.location).country
   const lang = shortLanguage(s.language)
   const out = []
 
   if (isWide(s)) {
-    out.push(
-      `${s.name} is a ${s.reach.toLowerCase()} stoa${s.regionServed ? ` serving ${s.regionServed}` : ''}${
-        isNew ? ', recently formed and still getting established.' : ' and a member stoa of The Stoic Fellowship.'
-      }`
-    )
-  } else {
-    out.push(
-      isNew
-        ? `${s.name} is a new Stoicism group${city ? ` in ${city}` : ''}, recently formed and still getting established.`
-        : `${s.name} is a member stoa of The Stoic Fellowship${city ? `, based in ${city}` : ''}.`
-    )
+    out.push(`${s.name} is a ${s.reach.toLowerCase()} stoa${s.regionServed ? ` serving ${s.regionServed}` : ''}.`)
   }
 
   const how =
     s.format === 'Online' ? 'online' : s.format === 'Hybrid' ? 'in person and online' : s.format === 'In person' ? 'in person' : ''
   const often = s.frequency && s.frequency !== 'Other' ? s.frequency.toLowerCase() : ''
-  if (how || often || lang) {
-    let line = 'It meets'
-    if (often) line += ` ${often}`
-    if (how) line += ` ${how}`
-    if (!isWide(s) && city && s.format !== 'Online') line += ` in ${city}`
-    if (lang) line += `${how || often ? ',' : ''} in ${lang}`
-    if (line !== 'It meets') out.push(line + '.')
-  }
+  const subject = isWide(s) ? 'It' : s.name
+  let line = `${subject} meets`
+  if (often) line += ` ${often}`
+  if (how) line += ` ${how}`
+  if (!isWide(s) && city && s.format !== 'Online') line += ` in ${city}`
+  if (lang) line += `${how || often ? ',' : ''} in ${lang}`
+  if (line !== `${subject} meets`) out.push(line + '.')
 
   out.push(
     cleanUrl(s.website)
@@ -387,18 +402,27 @@ function renderStoaPage(template, s, all) {
   const title = isWide(s)
     ? `${s.name}: ${s.reach} Stoic Group`
     : `${s.name}: Stoic Group${city ? ` in ${city}` : ''}`
-  const plainAbout = aboutText(s).join(' ').replace(/<[^>]+>/g, '')
+  const plainAbout = (s.description || aboutText(s).join(' ')).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
   const metaDescription = plainAbout.length > 160 ? plainAbout.slice(0, 157).replace(/\s+\S*$/, '') + '…' : plainAbout
 
   const facts = [
-    ['Status', kind],
+    isNew ? ['Status', kind] : null,
     isWide(s) ? ['Reach', s.reach] : null,
     isWide(s) && s.regionServed ? ['Region', s.regionServed.charAt(0).toUpperCase() + s.regionServed.slice(1)] : null,
     [place, country].some(Boolean) ? [isWide(s) ? 'Based in' : 'Location', [place, country].filter(Boolean).join(', ')] : null,
     s.format ? ['Format', s.format] : null,
     s.frequency && s.frequency !== 'Other' ? ['Meets', s.frequency] : null,
     lang ? ['Language', lang] : null,
+    s.founded ? ['Founded', s.founded] : null,
   ].filter(Boolean)
+
+  // The stoa's own description, split into paragraphs on blank lines/newlines.
+  const descriptionHtml = (s.description || '')
+    .split(/\n+/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .map((t) => `<p>${esc(t)}</p>`)
+    .join('\n          ')
 
   const nearby = nearbyStoas(s, all)
   const theCountry = /^(United |Netherlands$|Philippines$|Czech Republic$|Dominican Republic$)/.test(country) ? `the ${country}` : country
@@ -414,7 +438,8 @@ function renderStoaPage(template, s, all) {
         <a href="/stoic-groups">Stoic Groups</a>${breadcrumbGroup ? ` <span aria-hidden="true">›</span> <a href="${breadcrumbGroup.href}">${esc(breadcrumbGroup.label)}</a>` : ''}
       </nav>
 
-      <div class="stoa-profile${isNew ? ' stoa-card-new' : ''}">
+      <div class="stoa-profile">${renderPhotos(s)}
+        ${descriptionHtml ? `<div class="stoa-description">\n          ${descriptionHtml}\n        </div>` : ''}
         <div class="stoa-about">
           ${aboutText(s).map((t) => `<p>${t.includes('<a ') ? t : esc(t)}</p>`).join('\n          ')}
         </div>
@@ -442,6 +467,7 @@ ${
     if (city) org.address.addressLocality = city
     if (country) org.address.addressCountry = country
   }
+  if (s.photos?.length) org.image = s.photos.map((p) => `${SITE}${p.path}`)
   if (!isNew) org.memberOf = { '@type': 'Organization', name: 'The Stoic Fellowship', url: SITE }
   const crumbs = [{ name: 'Stoic Groups', item: `${SITE}/stoic-groups` }]
   if (breadcrumbGroup) crumbs.push({ name: breadcrumbGroup.label, item: `${SITE}${breadcrumbGroup.href}` })
@@ -468,10 +494,126 @@ ${
   return template.replace(/\{\{([A-Z_]+)\}\}/g, (m, key) => (key in fill ? fill[key] : m))
 }
 
-function writeStoaPages(stoas) {
+// ---------- Group photos ----------
+
+const IMAGE_TYPES = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'image/avif': '.avif' }
+
+function extFor(contentType, nameOrUrl) {
+  const t = String(contentType || '').split(';')[0].trim().toLowerCase()
+  if (IMAGE_TYPES[t]) return IMAGE_TYPES[t]
+  const m = String(nameOrUrl || '').toLowerCase().split('?')[0].match(/\.(jpe?g|png|webp|gif|avif)$/)
+  return m ? (m[1] === 'jpeg' ? '.jpg' : `.${m[1]}`) : ''
+}
+
+async function getFetch() {
+  if (typeof fetch === 'function') return fetch
+  return require('node-fetch')
+}
+
+// Copies each stoa's Group Photo files into stoic-groups/photos/ and sets
+// s.photos = [{ src, alt }]. A photo that can't be fetched is skipped with a
+// warning; it never fails the build. Because stoic-groups/ is rebuilt from
+// scratch on every deploy, a stoa that is no longer listed loses its photos
+// automatically.
+async function downloadPhotos(stoas) {
+  const dir = path.join(STOA_DIR, 'photos')
+  fs.mkdirSync(dir, { recursive: true })
+  const doFetch = await getFetch()
+  let count = 0
+  for (const s of stoas) {
+    s.photos = []
+    const sources = (s.photoSources || []).slice(0, PHOTO_MAX)
+    for (let i = 0; i < sources.length; i++) {
+      const src = sources[i]
+      try {
+        let buf, type
+        if (/^https?:\/\//i.test(src.url)) {
+          const res = await doFetch(src.url)
+          if (!res.ok) throw new Error(`HTTP ${res.status}`)
+          type = res.headers.get('content-type')
+          buf = Buffer.from(await res.arrayBuffer())
+        } else {
+          // Sample data only: a path relative to the repo root.
+          buf = fs.readFileSync(path.join(ROOT, src.url))
+        }
+        const ext = extFor(type, src.name || src.url)
+        if (!ext) throw new Error('not an image file')
+        if (buf.length > PHOTO_MAX_BYTES) throw new Error('larger than 20 MB')
+        const file = `${s.slug}-${i + 1}${ext}`
+        fs.writeFileSync(path.join(dir, file), buf)
+        const n = sources.length > 1 ? ` (photo ${i + 1} of ${sources.length})` : ''
+        s.photos.push({ path: `/stoic-groups/photos/${file}`, alt: (s.photoCaption || `${s.name} group photo`) + n })
+        count++
+      } catch (err) {
+        console.warn(`stoic-groups: skipped photo ${i + 1} for ${s.name}: ${err.message}`)
+      }
+    }
+  }
+  return count
+}
+
+const photoUrl = (p, w) => (USE_IMAGE_CDN ? `/.netlify/images?url=${encodeURIComponent(p)}&w=${w}&q=80` : p)
+
+function photoImg(photo, eager) {
+  return `<img src="${esc(photoUrl(photo.path, 1200))}" srcset="${esc(photoUrl(photo.path, 700))} 700w, ${esc(photoUrl(photo.path, 1200))} 1200w, ${esc(photoUrl(photo.path, 1800))} 1800w" sizes="(max-width: 840px) 100vw, 780px" alt="${esc(photo.alt)}"${eager ? '' : ' loading="lazy"'} decoding="async" />`
+}
+
+// One photo: a plain figure. Several: a swipeable carousel (CSS scroll-snap,
+// works without JavaScript) with previous/next buttons and a counter. No
+// autoplay.
+function renderPhotos(s) {
+  const photos = s.photos || []
+  if (!photos.length) return ''
+  const caption = s.photoCaption ? `\n          <figcaption>${esc(s.photoCaption)}</figcaption>` : ''
+  if (photos.length === 1) {
+    return `
+        <figure class="stoa-photo">
+          ${photoImg(photos[0], true)}${caption}
+        </figure>`
+  }
+  const slides = photos
+    .map(
+      (p, i) => `
+            <li class="stoa-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${photos.length}">
+              ${photoImg(p, i === 0)}
+            </li>`
+    )
+    .join('')
+  return `
+        <figure class="stoa-photo stoa-carousel" role="region" aria-roledescription="carousel" aria-label="Photos of ${esc(s.name)}">
+          <ul class="stoa-slides" tabindex="0">${slides}
+          </ul>
+          <div class="stoa-carousel-controls">
+            <button type="button" class="stoa-prev" aria-label="Previous photo">&#8249;</button>
+            <span class="stoa-count" aria-live="polite">1 / ${photos.length}</span>
+            <button type="button" class="stoa-next" aria-label="Next photo">&#8250;</button>
+          </div>${caption}
+        </figure>
+        <script>
+          (function () {
+            var c = document.currentScript.previousElementSibling
+            var list = c.querySelector('.stoa-slides')
+            var count = c.querySelector('.stoa-count')
+            var n = list.children.length
+            function current() { return Math.round(list.scrollLeft / list.clientWidth) }
+            function go(i) { list.scrollTo({ left: ((i + n) % n) * list.clientWidth, behavior: 'smooth' }) }
+            c.querySelector('.stoa-prev').addEventListener('click', function () { go(current() - 1) })
+            c.querySelector('.stoa-next').addEventListener('click', function () { go(current() + 1) })
+            list.addEventListener('keydown', function (e) {
+              if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1) }
+              if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1) }
+            })
+            list.addEventListener('scroll', function () { count.textContent = (current() + 1) + ' / ' + n }, { passive: true })
+          })()
+        </script>`
+}
+
+async function writeStoaPages(stoas) {
   const template = fs.readFileSync(STOA_TEMPLATE, 'utf8')
   fs.rmSync(STOA_DIR, { recursive: true, force: true })
   fs.mkdirSync(STOA_DIR, { recursive: true })
+  const photoCount = await downloadPhotos(stoas)
+  if (photoCount) console.log(`stoic-groups: copied ${photoCount} group photos`)
   for (const s of stoas) {
     fs.writeFileSync(path.join(STOA_DIR, `${s.slug}.html`), renderStoaPage(template, s, stoas))
   }
@@ -537,7 +679,7 @@ async function main() {
   html = replaceBetween(html, 'DIRECTORY', renderDirectory(stoas))
   html = replaceBetween(html, 'JSONLD', renderJsonLd(stoas))
   fs.writeFileSync(PAGE, html)
-  writeStoaPages(stoas)
+  await writeStoaPages(stoas)
   updateSitemap(stoas)
   console.log(`stoic-groups: wrote ${stoas.length} stoas to stoic-groups.html, ${stoas.length} stoa pages, and the sitemap`)
 }

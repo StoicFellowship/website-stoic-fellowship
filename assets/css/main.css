@@ -7368,21 +7368,38 @@ em { font-style: italic; }
 /* One stoa's page (/stoic-groups/<slug>), generated from scripts/templates/stoa-page.html */
 .stoa-breadcrumb { margin: 0 0 1em 0; font-size: 15px; color: #5b6675; }
 .stoa-breadcrumb span { margin: 0 4px; }
-.stoa-profile {
-  position: relative; overflow: hidden; max-width: 760px; margin: 0 auto 2.5em auto;
-  padding: 28px 32px 28px 32px; border: 1px solid #d5dae0; border-top: 4px solid #66023c;
-  border-radius: 12px; background: #fff;
+.stoa-profile { max-width: 780px; margin: 0 auto 2.5em auto; }
+/* Group photo(s) at the top of a stoa page; several become a carousel. */
+.stoa-photo { margin: 0 0 1.6em 0; }
+.stoa-photo img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: 12px; }
+.stoa-photo figcaption { margin-top: 8px; font-size: 15px; color: #5b6675; text-align: center; }
+.stoa-slides {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  margin: 0; padding: 0; list-style: none; border-radius: 12px; scrollbar-width: none;
 }
-.stoa-profile.stoa-card-new { border-top-color: #247a78; }
-.stoa-details dd .stoa-icon { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; }
-.stoa-about p { margin: 0 0 0.8em 0; font-size: 17px; line-height: 1.6; }
+.stoa-slides::-webkit-scrollbar { display: none; }
+.stoa-slides:focus-visible { outline: 3px solid #66023c; outline-offset: 3px; }
+.stoa-slide { flex: 0 0 100%; margin: 0; padding: 0; scroll-snap-align: start; }
+.stoa-slide img { height: 460px; max-height: none; border-radius: 0; }
+.stoa-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
+.stoa-carousel-controls button {
+  width: 40px; height: 40px; padding: 0; border: 1px solid #66023c; border-radius: 50%;
+  background: #fff; color: #66023c; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.stoa-carousel-controls button:hover, .stoa-carousel-controls button:focus-visible { background: #66023c; color: #fff; }
+.stoa-count { min-width: 3.5em; font-size: 15px; color: #5b6675; text-align: center; }
+@media screen and (max-width: 736px) { .stoa-slide img { height: 280px; } }
+.stoa-description p { margin: 0 0 0.9em 0; font-size: 20px; line-height: 1.65; color: #17202b; }
+.stoa-about p { margin: 0 0 0.8em 0; font-size: 19px; line-height: 1.6; }
 .stoa-details {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px 24px;
-  margin: 1.2em 0 1.5em 0; padding: 1em 0 0 0; border-top: 1px solid #e3e7ec;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px 28px;
+  margin: 1.4em 0 1.6em 0; padding: 1.2em 0 0 0; border-top: 1px solid #e3e7ec;
 }
 .stoa-details div { margin: 0; }
-.stoa-details dt { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5b6675; }
-.stoa-details dd { margin: 2px 0 0 0; font-size: 16px; color: #17202b; }
+.stoa-details dt { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5b6675; }
+.stoa-details dd { margin: 4px 0 0 0; font-size: 19px; color: #17202b; }
+.stoa-details dd .stoa-icon { width: 17px; height: 17px; margin-right: 6px; vertical-align: -2px; }
+.stoa-profile .button.stoa-link { font-size: 0.9em; }
 .stoa-nearby { margin-top: 1em; }
 @media screen and (max-width: 736px) {
   .stoa-key { grid-template-columns: minmax(0, 1fr); }
