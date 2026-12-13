@@ -30,6 +30,29 @@
     "description": ""
   },
   {
+    "name": "Sample Stoa Borealis",
+    "status": "Member Stoa",
+    "location": "Oslo, Norway",
+    "format": "Online",
+    "frequency": "Monthly",
+    "language": "English",
+    "website": "https://example.com/borealis",
+    "description": "A regional online stoa for the Nordic countries.",
+    "reach": "Regional",
+    "regionServed": "the Nordic countries"
+  },
+  {
+    "name": "Sample Online Local Stoa",
+    "status": "New Stoa",
+    "location": "Leeds, England, United Kingdom",
+    "format": "Online",
+    "frequency": "Weekly",
+    "language": "English",
+    "website": "",
+    "description": "An online stoa with no Reach set, so it is listed under its country.",
+    "reach": ""
+  },
+  {
     "name": "Sample Global Online Stoa",
     "status": "Member Stoa",
     "location": "Toronto, Ontario, Canada",
@@ -37,7 +60,8 @@
     "frequency": "Weekly",
     "language": "English",
     "website": "https://example.com/online",
-    "description": "An online stoa for people anywhere in the world. Long description to test trimming: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat."
+    "description": "An online stoa for people anywhere in the world. Long description to test trimming: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.",
+    "reach": "Global"
   },
   {
     "name": "Sample Active Stoa (should NOT appear)",

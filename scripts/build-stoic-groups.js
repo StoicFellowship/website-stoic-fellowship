@@ -74,8 +74,28 @@ function fromNotion(page) {
     language: languageLabel(plain(p['Language'])),
     website: p['Website']?.url || '',
     description: plain(p['Description']),
+    reach: readReach(p['Reach']),
+    regionServed: plain(p['Region Served']),
   }
 }
+
+// "Reach" in Notion: Local / Regional / Global, set by hand by the board.
+// Blank, missing, or any other value counts as Local. Works whether the
+// column is a select, status, multi-select or text property.
+function readReach(prop) {
+  const raw =
+    prop?.select?.name || prop?.status?.name || prop?.multi_select?.[0]?.name || plain(prop) || ''
+  return normalizeReach(raw)
+}
+
+function normalizeReach(raw) {
+  const v = String(raw || '').trim().toLowerCase()
+  if (v === 'global') return 'Global'
+  if (v === 'regional') return 'Regional'
+  return 'Local'
+}
+
+const isWide = (s) => s.reach === 'Regional' || s.reach === 'Global'
 
 // ---------- Helpers ----------
 
@@ -136,8 +156,15 @@ const byName = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base
 function renderCard(s) {
   const isNew = s.status === 'New Stoa'
   const { place, country } = splitLocation(s.location)
-  const where = s.format === 'Online' ? (s.location ? `Online · based in ${[place, country].filter(Boolean).join(', ')}` : 'Online') : [place, country].filter(Boolean).join(', ')
-  const facts = [s.format && s.format !== 'Online' ? s.format : '', s.frequency ? `Meets ${s.frequency.toLowerCase()}` : '', s.language].filter(Boolean)
+  const based = [place, country].filter(Boolean).join(', ')
+  let where
+  if (isWide(s)) {
+    // e.g. "Regional · serves the Nordic countries" or "Global · based in New York, United States"
+    where = `${s.reach} · ${s.regionServed ? `serves ${s.regionServed}` : based ? `based in ${based}` : 'open to all'}`
+  } else {
+    where = based
+  }
+  const facts = [s.format, s.frequency ? `Meets ${s.frequency.toLowerCase()}` : '', s.language].filter(Boolean)
   const url = cleanUrl(s.website)
 
   return `
@@ -147,15 +174,17 @@ function renderCard(s) {
             ${where ? `<p class="stoa-where">${esc(where)}</p>` : ''}
             ${facts.length ? `<p class="stoa-facts">${facts.map(esc).join(' · ')}</p>` : ''}
             ${s.description ? `<p class="stoa-desc">${esc(truncate(s.description, DESCRIPTION_MAX))}</p>` : ''}
-            ${url ? `<a class="button small stoa-link" href="${esc(url)}" target="_blank" rel="noopener">Visit ${esc(s.name)}</a>` : ''}
+            ${url ? `<a class="button small stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
           </article>`
 }
 
+// Regional and Global stoas go first, in their own group. Every other stoa
+// (Local, including local stoas that meet online) is listed by country.
 function groupStoas(stoas) {
-  const online = stoas.filter((s) => s.format === 'Online').sort(byName)
+  const wide = stoas.filter(isWide).sort((a, b) => (a.reach === 'Global' ? 0 : 1) - (b.reach === 'Global' ? 0 : 1) || byName(a, b))
   const byCountry = new Map()
   for (const s of stoas) {
-    if (s.format === 'Online') continue
+    if (isWide(s)) continue
     const country = splitLocation(s.location).country || 'Location not listed'
     if (!byCountry.has(country)) byCountry.set(country, [])
     byCountry.get(country).push(s)
@@ -163,7 +192,7 @@ function groupStoas(stoas) {
   const groups = [...byCountry.entries()]
     .sort(([a], [b]) => (a === 'Location not listed') - (b === 'Location not listed') || a.localeCompare(b))
     .map(([title, list]) => ({ title, id: slugify(title), stoas: list.sort(byName) }))
-  if (online.length) groups.unshift({ title: 'Online', id: 'online', stoas: online })
+  if (wide.length) groups.unshift({ title: 'Regional and Global Stoas', id: 'regional-global', stoas: wide })
   return groups
 }
 
@@ -175,7 +204,7 @@ function renderDirectory(stoas) {
   const groups = groupStoas(stoas)
   const members = stoas.filter((s) => s.status === 'Member Stoa').length
   const fresh = stoas.length - members
-  const countries = groups.filter((g) => g.id !== 'online' && g.title !== 'Location not listed').length
+  const countries = groups.filter((g) => g.id !== 'regional-global' && g.title !== 'Location not listed').length
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
   const summary = [plural(members, 'member stoa', 'member stoas'), fresh ? plural(fresh, 'new stoa', 'new stoas') : '']
@@ -196,8 +225,8 @@ function renderDirectory(stoas) {
     .join('\n')
 
   return `
-      <p class="stoa-summary">${summary}${countries ? ` in ${plural(countries, 'country', 'countries')}` : ''}${groups[0].id === 'online' ? ', plus groups that meet online' : ''}.</p>
-      <nav class="stoa-jump" aria-label="Jump to a country">
+      <p class="stoa-summary">${summary}${countries ? ` in ${plural(countries, 'country', 'countries')}` : ''}${groups[0].id === 'regional-global' ? ', plus regional and global stoas open to people from many places' : ''}.</p>
+      <nav class="stoa-jump" aria-label="Jump to a section">
           ${jump}
       </nav>
 ${sections}`
@@ -210,7 +239,8 @@ function renderJsonLd(stoas) {
     const url = cleanUrl(s.website)
     if (url) org.url = url
     if (s.description) org.description = truncate(s.description, 300)
-    if (s.format !== 'Online' && (place || country)) {
+    if (isWide(s) && s.regionServed) org.areaServed = s.regionServed
+    if (!isWide(s) && (place || country)) {
       org.address = { '@type': 'PostalAddress' }
       if (place) org.address.addressLocality = place.split(',')[0].trim()
       if (country) org.address.addressCountry = country
@@ -247,7 +277,11 @@ async function main() {
 
   if (sampleIdx > -1) {
     const file = process.argv[sampleIdx + 1]
-    stoas = JSON.parse(fs.readFileSync(file, 'utf8')).map((s) => ({ ...s, language: languageLabel(s.language || '') }))
+    stoas = JSON.parse(fs.readFileSync(file, 'utf8')).map((s) => ({
+      ...s,
+      language: languageLabel(s.language || ''),
+      reach: normalizeReach(s.reach),
+    }))
     console.log(`stoic-groups: using sample data from ${file}`)
   } else {
     const { NOTION_API_KEY, NOTION_STOA_DB_ID, NETLIFY } = process.env
