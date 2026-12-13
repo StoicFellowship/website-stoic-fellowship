@@ -49,6 +49,10 @@
 /recommended-topics  /topics  301!
 /recommended-topics.html  /topics  301!
 
+# Interviews moved to Substack (2026-12); old page archived at /archive/interviews.html
+/interviews  https://stoicfellowship.substack.com/t/stoic-fellowship-interviews  301!
+/interviews.html  https://stoicfellowship.substack.com/t/stoic-fellowship-interviews  301!
+
 # Retired pages moved to /archive/ (2026-11 file reorg)
 /join  /find  301
 /join.html  /find  301
