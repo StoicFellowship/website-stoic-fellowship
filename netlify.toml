@@ -12,6 +12,12 @@
   # See "Stoic Groups directory" in CLAUDE.md.
   command = "rm -f volunteer.html volunteer/apply.html volunteer/role.html CLAUDE.md README.md future.md && node scripts/build-stoic-groups.js && rm -rf scripts"
 
+[build.environment]
+  # The build runs scripts/build-stoic-groups.js, which needs modern Node
+  # (optional chaining, built-in fetch). Without this the site's old default
+  # (Node 12) is used and the build fails with a SyntaxError.
+  NODE_VERSION = "22"
+
 [functions]
   node_bundler = "esbuild"
 
