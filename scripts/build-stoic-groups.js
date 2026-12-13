@@ -28,7 +28,16 @@ const ROOT = path.join(__dirname, '..')
 const PAGE = path.join(ROOT, 'stoic-groups.html')
 const SITE = 'https://www.stoicfellowship.com'
 const LISTED_STATUSES = ['Member Stoa', 'New Stoa']
-const DESCRIPTION_MAX = 420 // characters shown on a card
+
+// Corner flap icons, the same symbols as the map markers (star = member,
+// sprout = new). White, drawn on the flap's colour. The flap carries a text
+// label for screen readers, so colour is never the only signal.
+const FLAP_ICONS = {
+  member:
+    '<svg viewBox="160 150 396 378" aria-hidden="true" focusable="false"><polygon fill="#fff" points="358.3,156.83 407.74,290.27 549.9,296.03 438.31,384.34 476.72,521.35 358.3,442.46 239.81,521.35 278.23,384.34 166.63,296.03 308.8,290.27"/></svg>',
+  new:
+    '<svg viewBox="5 5 14 14" aria-hidden="true" focusable="false"><path d="M12 18v-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#fff"/><path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#fff"/></svg>',
+}
 
 // ---------- Notion ----------
 
@@ -73,7 +82,6 @@ function fromNotion(page) {
     frequency: p['Meeting Frequency']?.select?.name || '',
     language: languageLabel(plain(p['Language'])),
     website: p['Website']?.url || '',
-    description: plain(p['Description']),
     reach: readReach(p['Reach']),
     regionServed: plain(p['Region Served']),
   }
@@ -134,13 +142,6 @@ function splitLocation(location) {
   return { place, country }
 }
 
-function truncate(text, max) {
-  const t = String(text || '').replace(/\s+/g, ' ').trim()
-  if (t.length <= max) return t
-  const cut = t.slice(0, max)
-  return cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : max).replace(/[,.;:!?-]+$/, '') + '…'
-}
-
 const slugify = (s) =>
   String(s || '')
     .normalize('NFKD')
@@ -169,11 +170,10 @@ function renderCard(s) {
 
   return `
           <article class="stoa-card${isNew ? ' stoa-card-new' : ''}">
-            <span class="stoa-badge ${isNew ? 'stoa-badge-new' : 'stoa-badge-member'}">${isNew ? 'New Stoa' : 'Member Stoa'}</span>
+            <span class="stoa-flap ${isNew ? 'stoa-flap-new' : 'stoa-flap-member'}" role="img" aria-label="${isNew ? 'New stoa' : 'Member stoa'}" title="${isNew ? 'New stoa' : 'Member stoa'}">${FLAP_ICONS[isNew ? 'new' : 'member']}</span>
             <h3 class="stoa-name">${esc(s.name)}</h3>
             ${where ? `<p class="stoa-where">${esc(where)}</p>` : ''}
             ${facts.length ? `<p class="stoa-facts">${facts.map(esc).join(' · ')}</p>` : ''}
-            ${s.description ? `<p class="stoa-desc">${esc(truncate(s.description, DESCRIPTION_MAX))}</p>` : ''}
             ${url ? `<a class="button small stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
           </article>`
 }
@@ -238,7 +238,6 @@ function renderJsonLd(stoas) {
     const org = { '@type': 'Organization', name: s.name }
     const url = cleanUrl(s.website)
     if (url) org.url = url
-    if (s.description) org.description = truncate(s.description, 300)
     if (isWide(s) && s.regionServed) org.areaServed = s.regionServed
     if (!isWide(s) && (place || country)) {
       org.address = { '@type': 'PostalAddress' }
@@ -255,7 +254,7 @@ function renderJsonLd(stoas) {
     numberOfItems: items.length,
     itemListElement: items,
   }
-  // Escape "<" so a description can never close the script tag.
+  // Escape "<" so a stoa name can never close the script tag.
   return `
   <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 }
