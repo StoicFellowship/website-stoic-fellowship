@@ -44,14 +44,19 @@ const NEARBY_MAX = 6
 const SITE = 'https://www.stoicfellowship.com'
 const LISTED_STATUSES = ['Member Stoa', 'New Stoa']
 
-// Corner flap icons, the same symbols as the map markers (star = member,
-// sprout = new). White, drawn on the flap's colour. The flap carries a text
-// label for screen readers, so colour is never the only signal.
-const FLAP_ICONS = {
+// Status icons, the same symbols as the map markers: maroon star = member
+// stoa, teal sprout = new stoa. Each carries a text label for screen readers,
+// so colour is never the only signal.
+const STOA_ICONS = {
   member:
-    '<svg viewBox="160 150 396 378" aria-hidden="true" focusable="false"><polygon fill="#fff" points="358.3,156.83 407.74,290.27 549.9,296.03 438.31,384.34 476.72,521.35 358.3,442.46 239.81,521.35 278.23,384.34 166.63,296.03 308.8,290.27"/></svg>',
+    '<svg viewBox="160 150 396 378" aria-hidden="true" focusable="false"><polygon fill="#66023c" points="358.3,156.83 407.74,290.27 549.9,296.03 438.31,384.34 476.72,521.35 358.3,442.46 239.81,521.35 278.23,384.34 166.63,296.03 308.8,290.27"/></svg>',
   new:
-    '<svg viewBox="5 5 14 14" aria-hidden="true" focusable="false"><path d="M12 18v-7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#fff"/><path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#fff"/></svg>',
+    '<svg viewBox="5 5 14 14" aria-hidden="true" focusable="false"><path d="M12 18v-7" stroke="#247a78" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#247a78"/><path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#247a78"/></svg>',
+}
+
+const statusIcon = (isNew) => {
+  const label = isNew ? 'New stoa' : 'Member stoa'
+  return `<span class="stoa-icon" role="img" aria-label="${label}" title="${label}">${STOA_ICONS[isNew ? 'new' : 'member']}</span>`
 }
 
 // ---------- Notion ----------
@@ -221,8 +226,7 @@ function renderCard(s) {
 
   return `
           <article class="stoa-card${isNew ? ' stoa-card-new' : ''}">
-            <span class="stoa-flap ${isNew ? 'stoa-flap-new' : 'stoa-flap-member'}" role="img" aria-label="${isNew ? 'New stoa' : 'Member stoa'}" title="${isNew ? 'New stoa' : 'Member stoa'}">${FLAP_ICONS[isNew ? 'new' : 'member']}</span>
-            <h3 class="stoa-name"><a href="${stoaPath(s)}">${esc(s.name)}</a></h3>
+            <h3 class="stoa-name">${statusIcon(isNew)}<a href="${stoaPath(s)}">${esc(s.name)}</a></h3>
             ${where ? `<p class="stoa-where">${esc(where)}</p>` : ''}
             ${facts.length ? `<p class="stoa-facts">${facts.map(esc).join(' · ')}</p>` : ''}
             ${url ? `<a class="button small stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
@@ -411,12 +415,11 @@ function renderStoaPage(template, s, all) {
       </nav>
 
       <div class="stoa-profile${isNew ? ' stoa-card-new' : ''}">
-        <span class="stoa-flap ${isNew ? 'stoa-flap-new' : 'stoa-flap-member'}" role="img" aria-label="${kind}" title="${kind}">${FLAP_ICONS[isNew ? 'new' : 'member']}</span>
         <div class="stoa-about">
           ${aboutText(s).map((t) => `<p>${t.includes('<a ') ? t : esc(t)}</p>`).join('\n          ')}
         </div>
         <dl class="stoa-details">
-          ${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n          ')}
+          ${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Status' ? statusIcon(isNew).replace(/ role="img"[^>]*>/, ' aria-hidden="true">') : ''}${esc(v)}</dd></div>`).join('\n          ')}
         </dl>
         ${url ? `<a class="button stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
       </div>

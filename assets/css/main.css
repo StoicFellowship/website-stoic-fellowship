@@ -7323,12 +7323,7 @@ em { font-style: italic; }
   margin: 0 0 1.5em 0; font-size: 15px; color: #3a4452;
 }
 .stoa-key p { display: flex; align-items: flex-start; gap: 10px; margin: 0; }
-.stoa-key-swatch {
-  position: relative; flex: 0 0 auto; width: 34px; height: 34px; margin-top: 2px;
-  border: 1px solid #d5dae0; border-radius: 6px; overflow: hidden; background: #fff;
-}
-.stoa-key-swatch .stoa-flap { width: 30px; height: 30px; }
-.stoa-key-swatch .stoa-flap svg { width: 11px; height: 11px; top: 3px; left: 3px; }
+.stoa-key .stoa-icon { width: 20px; height: 20px; margin-top: 4px; }
 .stoa-summary { text-align: center; font-weight: 700; color: #17202b; margin-bottom: 0.6em; }
 .stoa-jump {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
@@ -7349,21 +7344,24 @@ em { font-style: italic; }
   border-radius: 12px; background: #fff;
 }
 .stoa-card-new { border-top-color: #247a78; }
-/* Corner flap: colour + map symbol (star = member, sprout = new). */
-.stoa-flap {
-  position: absolute; top: 0; left: 0; width: 44px; height: 44px;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-}
-.stoa-flap-member { background: #66023c; }
-.stoa-flap-new { background: #247a78; }
-.stoa-flap svg { position: absolute; top: 5px; left: 5px; width: 15px; height: 15px; display: block; }
+/* Status icon beside the stoa name: maroon star = member, teal sprout = new. */
+.stoa-icon { display: inline-block; flex: 0 0 auto; width: 18px; height: 18px; }
+.stoa-icon svg { display: block; width: 100%; height: 100%; }
 .stoa-card .stoa-name {
-  margin: 12px 0 2px 0; font-family: 'Archivo', sans-serif; font-size: 19px;
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 0 0 2px 0; font-family: 'Archivo', sans-serif; font-size: 19px;
   font-weight: 700; line-height: 1.3; color: #17202b;
 }
 .stoa-where { margin: 0 0 4px 0; font-size: 15px; color: #3a4452; }
 .stoa-facts { margin: 0 0 10px 0; font-size: 14px; color: #5b6675; }
-.stoa-card .stoa-link { margin-top: auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stoa-card .stoa-name .stoa-icon { position: relative; top: 2px; }
+/* "Visit Stoa": same text size as other buttons, but the button hugs the text. */
+.stoa-directory .button.stoa-link {
+  width: auto; min-width: 0; max-width: none; margin-top: auto;
+  padding: 0.55em 1.1em; line-height: 1.4; white-space: nowrap;
+}
+.stoa-card { gap: 0; }
+.stoa-card .stoa-facts { margin-bottom: 14px; }
 .stoa-card .stoa-name a { color: inherit; text-decoration: none; border-bottom: 0; }
 .stoa-card .stoa-name a:hover { color: #66023c; text-decoration: underline; }
 
@@ -7372,12 +7370,11 @@ em { font-style: italic; }
 .stoa-breadcrumb span { margin: 0 4px; }
 .stoa-profile {
   position: relative; overflow: hidden; max-width: 760px; margin: 0 auto 2.5em auto;
-  padding: 34px 32px 28px 32px; border: 1px solid #d5dae0; border-top: 4px solid #66023c;
+  padding: 28px 32px 28px 32px; border: 1px solid #d5dae0; border-top: 4px solid #66023c;
   border-radius: 12px; background: #fff;
 }
 .stoa-profile.stoa-card-new { border-top-color: #247a78; }
-.stoa-profile .stoa-flap { width: 56px; height: 56px; }
-.stoa-profile .stoa-flap svg { width: 18px; height: 18px; top: 6px; left: 6px; }
+.stoa-details dd .stoa-icon { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; }
 .stoa-about p { margin: 0 0 0.8em 0; font-size: 17px; line-height: 1.6; }
 .stoa-details {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px 24px;
