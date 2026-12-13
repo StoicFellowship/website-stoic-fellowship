@@ -7364,6 +7364,29 @@ em { font-style: italic; }
 .stoa-where { margin: 0 0 4px 0; font-size: 15px; color: #3a4452; }
 .stoa-facts { margin: 0 0 10px 0; font-size: 14px; color: #5b6675; }
 .stoa-card .stoa-link { margin-top: auto; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stoa-card .stoa-name a { color: inherit; text-decoration: none; border-bottom: 0; }
+.stoa-card .stoa-name a:hover { color: #66023c; text-decoration: underline; }
+
+/* One stoa's page (/stoic-groups/<slug>), generated from scripts/templates/stoa-page.html */
+.stoa-breadcrumb { margin: 0 0 1em 0; font-size: 15px; color: #5b6675; }
+.stoa-breadcrumb span { margin: 0 4px; }
+.stoa-profile {
+  position: relative; overflow: hidden; max-width: 760px; margin: 0 auto 2.5em auto;
+  padding: 34px 32px 28px 32px; border: 1px solid #d5dae0; border-top: 4px solid #66023c;
+  border-radius: 12px; background: #fff;
+}
+.stoa-profile.stoa-card-new { border-top-color: #247a78; }
+.stoa-profile .stoa-flap { width: 56px; height: 56px; }
+.stoa-profile .stoa-flap svg { width: 18px; height: 18px; top: 6px; left: 6px; }
+.stoa-about p { margin: 0 0 0.8em 0; font-size: 17px; line-height: 1.6; }
+.stoa-details {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px 24px;
+  margin: 1.2em 0 1.5em 0; padding: 1em 0 0 0; border-top: 1px solid #e3e7ec;
+}
+.stoa-details div { margin: 0; }
+.stoa-details dt { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5b6675; }
+.stoa-details dd { margin: 2px 0 0 0; font-size: 16px; color: #17202b; }
+.stoa-nearby { margin-top: 1em; }
 @media screen and (max-width: 736px) {
   .stoa-key { grid-template-columns: minmax(0, 1fr); }
 }

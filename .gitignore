@@ -139,3 +139,6 @@ Typescript/*
 Webpack/*
 # Local Netlify folder
 .netlify
+
+# Stoa pages generated at build time by scripts/build-stoic-groups.js
+stoic-groups/

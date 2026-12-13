@@ -17,7 +17,17 @@
 //     empty directory.
 //   - Locally, with no key, it leaves the page as it is and exits quietly.
 //
-// Local preview with made-up data (writes the page; don't commit the result):
+// It also writes one page per stoa to stoic-groups/<slug>.html (served at
+// /stoic-groups/<slug>) from scripts/templates/stoa-page.html, and adds those
+// pages to sitemap.xml. The stoic-groups/ folder is generated only, never
+// committed (it is in .gitignore). A stoa that drops off the list simply has
+// no page on the next deploy; _redirects sends its old address to the hub.
+//
+// Slugs: Notion's optional "Slug" column wins; otherwise the stoa's name.
+// Fill in Slug to keep a stoa's address the same if its name changes.
+//
+// Local preview with made-up data (rewrites stoic-groups.html, the sitemap and
+// the stoic-groups/ folder; don't commit the results):
 //   node scripts/build-stoic-groups.js --sample scripts/stoic-groups-sample.json
 
 const fs = require('fs')
@@ -26,6 +36,11 @@ const { languageLabel } = require('../netlify/functions/utils/languages')
 
 const ROOT = path.join(__dirname, '..')
 const PAGE = path.join(ROOT, 'stoic-groups.html')
+const STOA_TEMPLATE = path.join(__dirname, 'templates', 'stoa-page.html')
+const STOA_DIR = path.join(ROOT, 'stoic-groups')
+const SITEMAP = path.join(ROOT, 'sitemap.xml')
+const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
+const NEARBY_MAX = 6
 const SITE = 'https://www.stoicfellowship.com'
 const LISTED_STATUSES = ['Member Stoa', 'New Stoa']
 
@@ -84,6 +99,9 @@ function fromNotion(page) {
     website: p['Website']?.url || '',
     reach: readReach(p['Reach']),
     regionServed: plain(p['Region Served']),
+    slug: plain(p['Slug']),
+    lat: p['Latitude']?.number ?? null,
+    lng: p['Longitude']?.number ?? null,
   }
 }
 
@@ -150,6 +168,39 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 
+// Give every stoa a unique slug: Notion "Slug" if set, else its name. On a
+// clash the later one (by name) gets its city added, then a number.
+function assignSlugs(stoas) {
+  const used = new Set()
+  for (const s of [...stoas].sort((a, b) => (b.slug ? 1 : 0) - (a.slug ? 1 : 0) || byName(a, b))) {
+    let slug = slugify(s.slug || s.name) || 'stoa'
+    if (used.has(slug)) {
+      const city = slugify(splitLocation(s.location).place.split(',')[0])
+      if (city && !used.has(`${slug}-${city}`)) slug = `${slug}-${city}`
+    }
+    let n = 2
+    const base = slug
+    while (used.has(slug)) slug = `${base}-${n++}`
+    used.add(slug)
+    s.slug = slug
+  }
+}
+
+const stoaPath = (s) => `/stoic-groups/${s.slug}`
+
+// "Spanish - (Español)" -> "Spanish", "French (Français)" -> "French"
+const shortLanguage = (label) => String(label || '').replace(/\s*-?\s*\(.*\)\s*$/, '').trim()
+
+// Distance in km between two stoas (for "nearby"); Infinity if unknown.
+function distanceKm(a, b) {
+  if ([a.lat, a.lng, b.lat, b.lng].some((v) => typeof v !== 'number')) return Infinity
+  const rad = (d) => (d * Math.PI) / 180
+  const dLat = rad(b.lat - a.lat)
+  const dLng = rad(b.lng - a.lng)
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2
+  return 12742 * Math.asin(Math.sqrt(h))
+}
+
 const byName = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
 
 // ---------- Rendering ----------
@@ -165,13 +216,13 @@ function renderCard(s) {
   } else {
     where = based
   }
-  const facts = [s.format, s.frequency ? `Meets ${s.frequency.toLowerCase()}` : '', s.language].filter(Boolean)
+  const facts = [s.format, s.frequency && s.frequency !== 'Other' ? `Meets ${s.frequency.toLowerCase()}` : '', s.language].filter(Boolean)
   const url = cleanUrl(s.website)
 
   return `
           <article class="stoa-card${isNew ? ' stoa-card-new' : ''}">
             <span class="stoa-flap ${isNew ? 'stoa-flap-new' : 'stoa-flap-member'}" role="img" aria-label="${isNew ? 'New stoa' : 'Member stoa'}" title="${isNew ? 'New stoa' : 'Member stoa'}">${FLAP_ICONS[isNew ? 'new' : 'member']}</span>
-            <h3 class="stoa-name">${esc(s.name)}</h3>
+            <h3 class="stoa-name"><a href="${stoaPath(s)}">${esc(s.name)}</a></h3>
             ${where ? `<p class="stoa-where">${esc(where)}</p>` : ''}
             ${facts.length ? `<p class="stoa-facts">${facts.map(esc).join(' · ')}</p>` : ''}
             ${url ? `<a class="button small stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
@@ -235,9 +286,9 @@ ${sections}`
 function renderJsonLd(stoas) {
   const items = [...stoas].sort(byName).map((s, i) => {
     const { place, country } = splitLocation(s.location)
-    const org = { '@type': 'Organization', name: s.name }
+    const org = { '@type': 'Organization', name: s.name, url: `${SITE}${stoaPath(s)}` }
     const url = cleanUrl(s.website)
-    if (url) org.url = url
+    if (url) org.sameAs = url
     if (isWide(s) && s.regionServed) org.areaServed = s.regionServed
     if (!isWide(s) && (place || country)) {
       org.address = { '@type': 'PostalAddress' }
@@ -257,6 +308,187 @@ function renderJsonLd(stoas) {
   // Escape "<" so a stoa name can never close the script tag.
   return `
   <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
+}
+
+// ---------- One page per stoa ----------
+
+function whereLine(s) {
+  const { place, country } = splitLocation(s.location)
+  const based = [place, country].filter(Boolean).join(', ')
+  if (isWide(s)) return s.regionServed ? `Serves ${s.regionServed}` : based ? `Based in ${based}` : ''
+  return based
+}
+
+// A few plain sentences built from the Notion fields, so every page has
+// readable text even without a description.
+function aboutText(s) {
+  const isNew = s.status === 'New Stoa'
+  const { place } = splitLocation(s.location)
+  const city = place || splitLocation(s.location).country
+  const lang = shortLanguage(s.language)
+  const out = []
+
+  if (isWide(s)) {
+    out.push(
+      `${s.name} is a ${s.reach.toLowerCase()} stoa${s.regionServed ? ` serving ${s.regionServed}` : ''}${
+        isNew ? ', recently formed and still getting established.' : ' and a member stoa of The Stoic Fellowship.'
+      }`
+    )
+  } else {
+    out.push(
+      isNew
+        ? `${s.name} is a new Stoicism group${city ? ` in ${city}` : ''}, recently formed and still getting established.`
+        : `${s.name} is a member stoa of The Stoic Fellowship${city ? `, based in ${city}` : ''}.`
+    )
+  }
+
+  const how =
+    s.format === 'Online' ? 'online' : s.format === 'Hybrid' ? 'in person and online' : s.format === 'In person' ? 'in person' : ''
+  const often = s.frequency && s.frequency !== 'Other' ? s.frequency.toLowerCase() : ''
+  if (how || often || lang) {
+    let line = 'It meets'
+    if (often) line += ` ${often}`
+    if (how) line += ` ${how}`
+    if (!isWide(s) && city && s.format !== 'Online') line += ` in ${city}`
+    if (lang) line += `${how || often ? ',' : ''} in ${lang}`
+    if (line !== 'It meets') out.push(line + '.')
+  }
+
+  out.push(
+    cleanUrl(s.website)
+      ? 'Newcomers are welcome. Visit the stoa\'s website for meeting times and how to join.'
+      : 'Newcomers are welcome. To get in touch, use the form on <a href="/find#find-local">Find a Stoa</a> and we\'ll help you connect.'
+  )
+  return out
+}
+
+function nearbyStoas(s, all) {
+  const others = all.filter((o) => o !== s)
+  if (isWide(s)) return others.filter(isWide).sort(byName).slice(0, NEARBY_MAX)
+  const country = splitLocation(s.location).country
+  return others
+    .filter((o) => !isWide(o) && country && splitLocation(o.location).country === country)
+    .sort((a, b) => distanceKm(s, a) - distanceKm(s, b) || byName(a, b))
+    .slice(0, NEARBY_MAX)
+}
+
+function renderStoaPage(template, s, all) {
+  const isNew = s.status === 'New Stoa'
+  const { place, country } = splitLocation(s.location)
+  const city = (place.split(',')[0] || country || '').trim()
+  const kind = isNew ? 'New stoa' : 'Member stoa'
+  const url = cleanUrl(s.website)
+  const lang = shortLanguage(s.language)
+
+  const title = isWide(s)
+    ? `${s.name}: ${s.reach} Stoic Group`
+    : `${s.name}: Stoic Group${city ? ` in ${city}` : ''}`
+  const plainAbout = aboutText(s).join(' ').replace(/<[^>]+>/g, '')
+  const metaDescription = plainAbout.length > 160 ? plainAbout.slice(0, 157).replace(/\s+\S*$/, '') + '…' : plainAbout
+
+  const facts = [
+    ['Status', kind],
+    isWide(s) ? ['Reach', s.reach] : null,
+    isWide(s) && s.regionServed ? ['Region', s.regionServed.charAt(0).toUpperCase() + s.regionServed.slice(1)] : null,
+    [place, country].some(Boolean) ? [isWide(s) ? 'Based in' : 'Location', [place, country].filter(Boolean).join(', ')] : null,
+    s.format ? ['Format', s.format] : null,
+    s.frequency && s.frequency !== 'Other' ? ['Meets', s.frequency] : null,
+    lang ? ['Language', lang] : null,
+  ].filter(Boolean)
+
+  const nearby = nearbyStoas(s, all)
+  const theCountry = /^(United |Netherlands$|Philippines$|Czech Republic$|Dominican Republic$)/.test(country) ? `the ${country}` : country
+  const nearbyTitle = isWide(s) ? 'Other regional and global stoas' : `Other stoas in ${theCountry}`
+  const breadcrumbGroup = isWide(s)
+    ? { label: 'Regional and Global Stoas', href: '/stoic-groups#regional-global' }
+    : country
+      ? { label: country, href: `/stoic-groups#${slugify(country)}` }
+      : null
+
+  const content = `
+      <nav class="stoa-breadcrumb" aria-label="Breadcrumb">
+        <a href="/stoic-groups">Stoic Groups</a>${breadcrumbGroup ? ` <span aria-hidden="true">›</span> <a href="${breadcrumbGroup.href}">${esc(breadcrumbGroup.label)}</a>` : ''}
+      </nav>
+
+      <div class="stoa-profile${isNew ? ' stoa-card-new' : ''}">
+        <span class="stoa-flap ${isNew ? 'stoa-flap-new' : 'stoa-flap-member'}" role="img" aria-label="${kind}" title="${kind}">${FLAP_ICONS[isNew ? 'new' : 'member']}</span>
+        <div class="stoa-about">
+          ${aboutText(s).map((t) => `<p>${t.includes('<a ') ? t : esc(t)}</p>`).join('\n          ')}
+        </div>
+        <dl class="stoa-details">
+          ${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n          ')}
+        </dl>
+        ${url ? `<a class="button stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
+      </div>
+${
+  nearby.length
+    ? `
+      <section class="stoa-group stoa-nearby">
+        <h2>${esc(nearbyTitle)}</h2>
+        <div class="stoa-grid">${nearby.map(renderCard).join('')}
+        </div>
+      </section>`
+    : ''
+}`
+
+  const org = { '@type': 'Organization', name: s.name, url: `${SITE}${stoaPath(s)}` }
+  if (url) org.sameAs = url
+  if (isWide(s) && s.regionServed) org.areaServed = s.regionServed
+  if (!isWide(s) && (place || country)) {
+    org.address = { '@type': 'PostalAddress' }
+    if (city) org.address.addressLocality = city
+    if (country) org.address.addressCountry = country
+  }
+  if (!isNew) org.memberOf = { '@type': 'Organization', name: 'The Stoic Fellowship', url: SITE }
+  const crumbs = [{ name: 'Stoic Groups', item: `${SITE}/stoic-groups` }]
+  if (breadcrumbGroup) crumbs.push({ name: breadcrumbGroup.label, item: `${SITE}${breadcrumbGroup.href}` })
+  crumbs.push({ name: s.name, item: `${SITE}${stoaPath(s)}` })
+  const ld = [
+    { '@context': 'https://schema.org', ...org },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
+    },
+  ]
+  const jsonLd = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`
+
+  const fill = {
+    TITLE: esc(`${title} | The Stoic Fellowship`),
+    META_DESCRIPTION: esc(metaDescription),
+    CANONICAL: `${SITE}${stoaPath(s)}`,
+    JSONLD: jsonLd,
+    NAME: esc(s.name),
+    SUBTITLE: esc(whereLine(s) || kind),
+    CONTENT: content,
+  }
+  return template.replace(/\{\{([A-Z_]+)\}\}/g, (m, key) => (key in fill ? fill[key] : m))
+}
+
+function writeStoaPages(stoas) {
+  const template = fs.readFileSync(STOA_TEMPLATE, 'utf8')
+  fs.rmSync(STOA_DIR, { recursive: true, force: true })
+  fs.mkdirSync(STOA_DIR, { recursive: true })
+  for (const s of stoas) {
+    fs.writeFileSync(path.join(STOA_DIR, `${s.slug}.html`), renderStoaPage(template, s, stoas))
+  }
+}
+
+function updateSitemap(stoas) {
+  const start = '<!-- STOAS:SITEMAP:START -->'
+  const end = '<!-- STOAS:SITEMAP:END -->'
+  let xml = fs.readFileSync(SITEMAP, 'utf8')
+  const entries = [...stoas]
+    .sort(byName)
+    .map((s) => `    <url>\n        <loc>${SITEMAP_HOST}${stoaPath(s)}</loc>\n    </url>`)
+    .join('\n\n')
+  const block = `${start}\n${entries}\n    ${end}`
+  if (xml.includes(start) && xml.includes(end)) {
+    xml = xml.slice(0, xml.indexOf(start)) + block + xml.slice(xml.indexOf(end) + end.length)
+  } else {
+    xml = xml.replace('</urlset>', `    ${block}\n\n</urlset>`)
+  }
+  fs.writeFileSync(SITEMAP, xml)
 }
 
 function replaceBetween(html, name, content) {
@@ -296,12 +528,15 @@ async function main() {
   }
 
   stoas = stoas.filter((s) => s.name && LISTED_STATUSES.includes(s.status))
+  assignSlugs(stoas)
 
   let html = fs.readFileSync(PAGE, 'utf8')
   html = replaceBetween(html, 'DIRECTORY', renderDirectory(stoas))
   html = replaceBetween(html, 'JSONLD', renderJsonLd(stoas))
   fs.writeFileSync(PAGE, html)
-  console.log(`stoic-groups: wrote ${stoas.length} stoas to stoic-groups.html`)
+  writeStoaPages(stoas)
+  updateSitemap(stoas)
+  console.log(`stoic-groups: wrote ${stoas.length} stoas to stoic-groups.html, ${stoas.length} stoa pages, and the sitemap`)
 }
 
 main().catch((err) => {
