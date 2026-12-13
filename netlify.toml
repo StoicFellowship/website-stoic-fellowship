@@ -7,8 +7,16 @@
   # paths). Files stay in git; to restore, remove this command. See CLAUDE.md.
   # Repo notes (CLAUDE.md, README.md, future.md) are stripped the same way so
   # they aren't published as public pages; they stay in git.
-  command = "rm -f volunteer.html volunteer/apply.html volunteer/role.html CLAUDE.md README.md future.md"
+  # The stoa directory (/stoic-groups) is filled in from Notion at build time,
+  # then the build scripts folder is stripped so it isn't published.
+  # See "Stoic Groups directory" in CLAUDE.md.
+  command = "rm -f volunteer.html volunteer/apply.html volunteer/role.html CLAUDE.md README.md future.md && node scripts/build-stoic-groups.js && rm -rf scripts"
 
 [functions]
   node_bundler = "esbuild"
+
+# Daily redeploy so /stoic-groups picks up Status changes in Notion.
+# Needs BUILD_HOOK_URL set in Netlify (see netlify/functions/nightly-rebuild.js).
+[functions."nightly-rebuild"]
+  schedule = "@daily"
 

@@ -83,6 +83,7 @@ exports.handler = async function handler(event) {
           or: [
             { property: 'Status', status: { equals: 'Member Stoa' } },
             { property: 'Status', status: { equals: 'Active Stoa' } },
+            { property: 'Status', status: { equals: 'New Stoa' } },
           ],
         },
         NOTION_API_KEY
@@ -102,6 +103,7 @@ exports.handler = async function handler(event) {
       location: richText(page, 'Location'),
       website: page.properties['Website']?.url || '',
       language: languageLabel(richText(page, 'Language')),
+      submittedAt: page.properties['Submitted At']?.date?.start || null,
     }))
 
     const seekers = seekerPages.map((page) => ({

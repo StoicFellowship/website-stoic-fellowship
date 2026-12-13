@@ -70,19 +70,37 @@ function groupByProximity(items) {
 }
 
 // The category an item counts as for cluster-coloring/labeling purposes:
-// a seeker has no sub-status, while a stoa is either a member or other
-// active stoa.
+// a seeker has no sub-status, while a stoa is a member, a new stoa (registered
+// and on the map, but not yet a member) or an other active stoa.
 function categoryOf(item) {
   if (item.kind === 'seeker') return 'seeker'
-  return item.status === 'Member Stoa' ? 'member' : 'active'
+  if (item.status === 'Member Stoa') return 'member'
+  if (item.status === 'New Stoa') return 'new'
+  return 'active'
 }
+
+// New stoas: white disc, teal ring, teal sprout, with a soft pulsing halo
+// (.new-stoa-halo in the Mapbox Styling CSS) so seekers spot them first.
+const NEW_STOA_ICON = `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26">
+    <circle cx="12" cy="12" r="10" fill="#fff" stroke="#247A78" stroke-width="2" />
+    <path d="M12 18v-7" stroke="#247A78" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#247A78"/>
+    <path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#247A78"/>
+  </svg>
+`
 
 function buildStoaMarker(stoa) {
   const el = document.createElement('div')
   el.className = 'custom-marker stoa-marker'
   el.style.cursor = 'pointer'
 
-  if (stoa.status === 'Member Stoa') {
+  const category = categoryOf(stoa)
+
+  if (category === 'new') {
+    el.classList.add('new-stoa-marker')
+    el.innerHTML = `<span class="new-stoa-halo"></span>${NEW_STOA_ICON}`
+  } else if (category === 'member') {
     el.innerHTML = `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32">
         <circle cx="12" cy="12" r="10" fill="#66023C" />
@@ -98,10 +116,10 @@ function buildStoaMarker(stoa) {
     `
   }
 
-  const isMember = stoa.status === 'Member Stoa'
-  const popupClass = isMember ? 'popup-member' : 'popup-active'
-  const typeLabel = isMember ? 'Member Stoa' : 'Other Active Stoa'
-  const popupOffset = isMember ? 18 : 14
+  const popupClass = { member: 'popup-member', new: 'popup-new', active: 'popup-active' }[category]
+  const typeLabel = { member: 'Member Stoa', new: 'New Stoa', active: 'Other Active Stoa' }[category]
+  const popupOffset = { member: 18, new: 15, active: 14 }[category]
+  const onMapSince = category === 'new' ? formatMonthYear(stoa.submittedAt) : ''
 
   return new mapboxgl.Marker(el)
     .setLngLat([stoa.lng, stoa.lat])
@@ -111,6 +129,8 @@ function buildStoaMarker(stoa) {
           <span class="popup-type">${typeLabel}</span>
           <h3 class="popup-name">${escape(stoa.name)}</h3>
           <p class="popup-location">${escape(stoa.location)}</p>
+          ${onMapSince ? `<p class="popup-meta">On the map since ${escape(onMapSince)}</p>` : ''}
+          ${category === 'new' ? `<p class="popup-invite">Just getting started. Early meetings are a great time to join.</p>` : ''}
           ${stoa.language ? `<span class="popup-tag">${escape(stoa.language)}</span>` : ''}
           ${stoa.website ? `<div><a class="popup-cta" href="${escape(stoa.website)}" target="_blank" rel="noopener">Visit Website</a></div>` : ''}
         </div>
@@ -162,9 +182,10 @@ function buildClusterMarker(group) {
 
   // A cluster badge takes on the color of what it contains: the single
   // category's color when every item in the group agrees (all member stoas,
-  // all other active stoas, or all seekers), or the "mixed" slate color as
-  // soon as the group spans more than one of those three categories —
+  // all new stoas, all other active stoas, or all seekers), or the "mixed"
+  // slate color as soon as the group spans more than one of those categories —
   // including a stoa and a seeker sharing a spot, not just two stoa statuses.
+  // An all-new group is drawn like a new stoa: white with a teal ring.
   const categories = new Set(group.items.map(categoryOf))
   const fill =
     categories.size > 1
@@ -174,13 +195,16 @@ function buildClusterMarker(group) {
       : categories.has('active')
       ? '#C45A20'
       : '#247A78'
+  const allNew = categories.size === 1 && categories.has('new')
 
   const memberCount = group.items.filter((item) => categoryOf(item) === 'member').length
+  const newCount = group.items.filter((item) => categoryOf(item) === 'new').length
   const activeCount = group.items.filter((item) => categoryOf(item) === 'active').length
   const seekerCount = group.items.filter((item) => categoryOf(item) === 'seeker').length
 
   const parts = []
   if (memberCount) parts.push(`${memberCount} ${pluralize(memberCount, 'member stoa')}`)
+  if (newCount) parts.push(`${newCount} new ${pluralize(newCount, 'stoa')}`)
   if (activeCount) parts.push(`${activeCount} other active ${pluralize(activeCount, 'stoa')}`)
   if (seekerCount) parts.push(`${seekerCount} ${pluralize(seekerCount, 'stoic')} seeking a stoa`)
 
@@ -190,8 +214,8 @@ function buildClusterMarker(group) {
   el.title = `${parts.join(', ')} here — click to see each one`
   el.innerHTML = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="34" height="34">
-      <circle cx="12" cy="12" r="11" fill="${fill}" stroke="#fff" stroke-width="1.5" />
-      <text x="12" y="16" text-anchor="middle" font-family="Dosis, sans-serif" font-size="11" font-weight="700" fill="#fff">${count}</text>
+      <circle cx="12" cy="12" r="11" fill="${allNew ? '#fff' : fill}" stroke="${allNew ? '#247A78' : '#fff'}" stroke-width="1.5" />
+      <text x="12" y="16" text-anchor="middle" font-family="Dosis, sans-serif" font-size="11" font-weight="700" fill="${allNew ? '#247A78' : '#fff'}">${count}</text>
     </svg>
   `
 
