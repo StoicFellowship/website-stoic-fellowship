@@ -75,7 +75,7 @@
   RESOURCES.forEach(function (r) {
     resourcesById[r.id] = r
     r._haystack = (
-      r.authorDisplay + ' ' + r.title + ' ' + r.description + ' ' + r.topics.join(' ')
+      r.authorDisplay + ' ' + r.title + ' ' + (r.altTitle ? r.altTitle.title : '') + ' ' + r.description + ' ' + r.topics.join(' ')
     ).toLowerCase()
     r._haystackWords = r._haystack.split(/[^a-z0-9]+/).filter(Boolean)
   })
@@ -569,6 +569,16 @@
       escapeHtml(CATEGORY_SHORT_LABELS[r.category] || r.category) +
       '</span>'
     var descId = 'desc-' + r.id + (opts.idSuffix || '')
+    // Same book under a different regional title (e.g. US "A Handbook for
+    // New Stoics" = UK/Europe "Live Like a Stoic"): a quiet line under the
+    // title, always visible, so readers recognize their own edition.
+    var altTitleHtml = r.altTitle
+      ? '<p class="resource-alt-title">' +
+        escapeHtml(r.altTitle.note) +
+        ' <cite>' +
+        escapeHtml(r.altTitle.title) +
+        '</cite></p>'
+      : ''
     var subtitleHtml = titleParts.subtitle
       ? '<p class="resource-subtitle">' + escapeHtml(titleParts.subtitle) + '</p>'
       : ''
@@ -594,6 +604,7 @@
       descId +
       '" aria-label="Show details"><i class="fa fa-plus-circle" aria-hidden="true"></i></button>' +
       byline +
+      altTitleHtml +
       '</div>' +
       '<div class="resource-details" id="' +
       descId +

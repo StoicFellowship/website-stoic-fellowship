@@ -5606,6 +5606,18 @@ input[type='file'] {
   margin-top: 0.5em;
 }
 
+.resource-alt-title {
+  flex: 0 0 100%;
+  margin: 0;
+  font-size: 0.8em;
+  color: #777;
+  line-height: 1.4em;
+}
+
+.resource-alt-title cite {
+  font-style: italic;
+}
+
 .resource-subtitle {
   margin: 0 0 0.4em 0;
   font-size: 0.85em;
