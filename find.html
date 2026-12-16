@@ -109,38 +109,21 @@
       <div id="map" style="display: block; width: 100%; height: 700px; border-radius: 0.5em; box-shadow: 0 10px 45px -10px rgba(0, 0, 0, 0.15);"></div>
     </div>
 
-    <div
-      style="
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-        margin: 5px;
-      "
-    >
-      <div
-        style="display: flex; align-items: center; gap: 10px; margin: 20px"
-      >
-        <img src="images/icons/map-member.svg" width="28" height="28" alt="Member Stoa marker" />
-        <p style="margin: 0">Member Stoas</p>
+    <!-- Map legend: the disc says a stoa's status, the symbol inside says how it
+         meets (see map.js "Stoa icons"). Styles: "Map legend" in main.css. -->
+    <div class="map-legend">
+      <div class="map-legend-row" aria-label="Stoa status">
+        <div class="map-legend-item"><img src="images/icons/map-member.svg" width="28" height="28" alt="" /><span>Member Stoas</span></div>
+        <div class="map-legend-item"><img src="images/icons/map-active.svg" width="28" height="28" alt="" /><span>Other Active Stoas</span></div>
+        <div class="map-legend-item"><img src="images/icons/map-new.svg" width="28" height="28" alt="" /><span>New Stoas</span></div>
+        <div class="map-legend-item"><img src="images/icons/map-seeker.svg" width="12" height="12" alt="" /><span>Stoa Seekers</span></div>
       </div>
-      <div
-        style="display: flex; align-items: center; gap: 10px; margin: 20px"
-      >
-        <img src="images/icons/map-active.svg" width="28" height="28" alt="Other Active Stoa marker" />
-        <p style="margin: 0">Other Active Stoas</p>
-      </div>
-      <div
-        style="display: flex; align-items: center; gap: 10px; margin: 20px"
-      >
-        <img src="images/icons/map-new.svg" width="28" height="28" alt="New Stoa marker" />
-        <p style="margin: 0">New Stoas</p>
-      </div>
-      <div
-        style="display: flex; align-items: center; gap: 10px; margin: 20px"
-      >
-        <img src="images/icons/map-seeker.svg" width="12" height="12" alt="Stoa Seeker marker" />
-        <p style="margin: 0">Stoa Seekers</p>
+      <div class="map-legend-row map-legend-formats" aria-label="How a stoa meets">
+        <div class="map-legend-item"><img src="images/icons/map-format-in-person.svg" width="24" height="24" alt="" /><span>In person</span></div>
+        <div class="map-legend-item"><img src="images/icons/map-format-hybrid.svg" width="24" height="24" alt="" /><span>In person + online</span></div>
+        <div class="map-legend-item"><img src="images/icons/map-format-online.svg" width="24" height="24" alt="" /><span>Online</span></div>
+        <div class="map-legend-item"><img src="images/icons/map-format-regional.svg" width="24" height="24" alt="" /><span>Regional or global</span></div>
+        <div class="map-legend-item"><img src="images/icons/map-format-paid.svg" width="24" height="24" alt="" /><span>Paid</span></div>
       </div>
     </div>
 

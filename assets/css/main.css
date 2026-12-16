@@ -4178,10 +4178,40 @@ dd {
 }
 
 .popup-member { --popup-accent: #66023C; }
-.popup-active { --popup-accent: #C45A20; }
+.popup-active { --popup-accent: #66023C; }
 .popup-seeker { --popup-accent: #247A78; }
 .popup-new { --popup-accent: #247A78; }
 .popup-invite { font-size: 13px; color: #444; margin: 8px 0 0; line-height: 1.4; }
+.popup-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.popup-tags .popup-tag { margin-top: 0; }
+
+/* Map legend (find.html, index.html): status discs on one row, format
+   symbols on the next. Wraps on small screens. */
+.map-legend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 20px 5px 10px;
+}
+.map-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 32px;
+}
+.map-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+.map-legend-formats {
+  font-size: 0.9em;
+  color: #5A4E54;
+}
+.map-legend-formats .map-legend-item { gap: 6px; }
 
 /* New stoas (Status "New Stoa" in Notion; see map.js NEW_STOA_ICON): a soft
    teal halo pulses behind the marker so newly registered stoas stand out. */

@@ -79,16 +79,74 @@ function categoryOf(item) {
   return 'active'
 }
 
-// New stoas: white disc, teal ring, teal sprout, with a soft pulsing halo
-// (.new-stoa-halo in the Mapbox Styling CSS) so seekers spot them first.
-const NEW_STOA_ICON = `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26">
-    <circle cx="12" cy="12" r="10" fill="#fff" stroke="#247A78" stroke-width="2" />
-    <path d="M12 18v-7" stroke="#247A78" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-    <path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#247A78"/>
-    <path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#247A78"/>
-  </svg>
-`
+// ---------- Stoa icons ----------
+// Every stoa marker is the same disc with a ring just outside it. The disc
+// says where the stoa stands, the symbol inside says how it meets (see the
+// "IconSet" and "MapMockup" artboards on the icon canvas):
+//   member      = filled maroon disc, white ring, white symbol
+//   other active = white disc, maroon ring, maroon symbol
+//   new stoa    = white disc, teal ring, teal symbol (+ pulsing halo, below)
+// Seekers stay a small teal dot.
+const MAROON = '#66023C'
+const TEAL = '#247A78'
+const SLATE = '#505D6B'
+
+const DISC_STYLES = {
+  member: { fill: MAROON, ring: '#fff', ink: '#fff' },
+  active: { fill: '#fff', ring: MAROON, ink: MAROON },
+  new: { fill: '#fff', ring: TEAL, ink: TEAL },
+}
+
+// The symbol comes from Notion: "Reach" Regional or Global shows the globe
+// (blank or anything else counts as Local); otherwise "Stoa Type" picks it:
+// In person = person, Hybrid = person + plus ("Local +"), Online = wifi.
+// A blank Stoa Type shows the in-person symbol. A paid (paywalled) stoa,
+// Notion checkbox "Paid" ticked, shows $ in place of all of these.
+function formatOf(stoa) {
+  if (stoa.paid) return 'paid'
+  const reach = String(stoa.reach || '').trim().toLowerCase()
+  if (reach === 'regional' || reach === 'global') return 'wide'
+  const type = String(stoa.format || '').toLowerCase()
+  if (type.includes('hybrid')) return 'hybrid'
+  if (type.includes('online')) return 'online'
+  return 'inperson'
+}
+
+// Symbols drawn in a 24x24 box centred on the disc, in the given color.
+const FORMAT_SYMBOLS = {
+  inperson: (c) =>
+    `<circle cx="12" cy="8.4" r="2.7" fill="${c}"/><path d="M6.9 17.6a5.1 5.1 0 0 1 10.2 0z" fill="${c}"/>`,
+  hybrid: (c) =>
+    `<circle cx="10.4" cy="8.8" r="2.5" fill="${c}"/><path d="M5.9 17.6a4.5 4.5 0 0 1 9 0z" fill="${c}"/>` +
+    `<g stroke="${c}" stroke-width="1.9" stroke-linecap="round"><path d="M17 8v5"/><path d="M14.5 10.5h5"/></g>`,
+  online: (c) =>
+    `<g fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"><path d="M6.6 10.4a7.6 7.6 0 0 1 10.8 0"/><path d="M8.8 12.8a4.5 4.5 0 0 1 6.4 0"/></g>` +
+    `<circle cx="12" cy="15.6" r="1.4" fill="${c}"/>`,
+  wide: (c) =>
+    `<g fill="none" stroke="${c}" stroke-width="1.4"><circle cx="12" cy="12" r="5.8"/><ellipse cx="12" cy="12" rx="2.5" ry="5.8"/><path d="M6.2 12h11.6"/></g>`,
+  paid: (c) =>
+    `<text x="12" y="16.6" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="${c}">$</text>`,
+}
+
+// The disc plus its outside ring, shared by single markers and clusters.
+function discSvg(style, size, inner, label) {
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${size}" height="${size}" role="img" aria-label="${escape(label)}">
+      <circle cx="12" cy="12" r="10" fill="${style.fill}" />
+      <circle cx="12" cy="12" r="10.85" fill="none" stroke="${style.ring}" stroke-width="1.7" />
+      ${inner}
+    </svg>
+  `
+}
+
+// Words for the popup tag and the marker's screen-reader label.
+function formatLabel(stoa) {
+  const format = formatOf({ ...stoa, paid: false })
+  if (format === 'wide') return String(stoa.reach).trim().toLowerCase() === 'global' ? 'Global' : 'Regional'
+  return { inperson: 'In person', hybrid: 'In person + online', online: 'Online' }[format]
+}
+
+const STOA_ICON_SIZE = 30
 
 function buildStoaMarker(stoa) {
   const el = document.createElement('div')
@@ -96,42 +154,47 @@ function buildStoaMarker(stoa) {
   el.style.cursor = 'pointer'
 
   const category = categoryOf(stoa)
+  const format = formatOf(stoa)
+  const style = DISC_STYLES[category]
+  const typeLabel = { member: 'Member Stoa', new: 'New Stoa', active: 'Other Active Stoa' }[category]
+  const tag = formatLabel(stoa)
+  const icon = discSvg(
+    style,
+    STOA_ICON_SIZE,
+    FORMAT_SYMBOLS[format](style.ink),
+    `${typeLabel}, ${tag}${stoa.paid ? ', paid' : ''}`
+  )
 
   if (category === 'new') {
+    // New stoas get a soft pulsing teal halo (.new-stoa-halo in the Mapbox
+    // Styling CSS) so seekers spot them first.
     el.classList.add('new-stoa-marker')
-    el.innerHTML = `<span class="new-stoa-halo"></span>${NEW_STOA_ICON}`
-  } else if (category === 'member') {
-    el.innerHTML = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32">
-        <circle cx="12" cy="12" r="10" fill="#66023C" />
-        <path d="M12 4.5l1.76 5.44h5.72l-4.63 3.37 1.76 5.44-4.63-3.37-4.63 3.37 1.76-5.44-4.63-3.37h5.72L12 4.5z" fill="white"/>
-      </svg>
-    `
+    el.innerHTML = `<span class="new-stoa-halo"></span>${icon}`
   } else {
-    el.innerHTML = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
-        <circle cx="12" cy="12" r="10" fill="#C45A20" />
-        <rect x="9.5" y="9.5" width="5" height="5" fill="white"/>
-      </svg>
-    `
+    el.innerHTML = icon
   }
 
   const popupClass = { member: 'popup-member', new: 'popup-new', active: 'popup-active' }[category]
-  const typeLabel = { member: 'Member Stoa', new: 'New Stoa', active: 'Other Active Stoa' }[category]
-  const popupOffset = { member: 18, new: 15, active: 14 }[category]
   const onMapSince = category === 'new' ? formatMonthYear(stoa.submittedAt) : ''
+  // Regional and global stoas say who they serve rather than where they're based.
+  const wide = formatOf({ ...stoa, paid: false }) === 'wide'
+  const where = wide && stoa.regionServed ? `Serves ${stoa.regionServed}` : stoa.location
 
   return new mapboxgl.Marker(el)
     .setLngLat([stoa.lng, stoa.lat])
     .setPopup(
-      new mapboxgl.Popup({ offset: popupOffset, className: popupClass, closeButton: false }).setHTML(`
+      new mapboxgl.Popup({ offset: 16, className: popupClass, closeButton: false }).setHTML(`
         <div class="popup-body">
           <span class="popup-type">${typeLabel}</span>
           <h3 class="popup-name">${escape(stoa.name)}</h3>
-          <p class="popup-location">${escape(stoa.location)}</p>
+          <p class="popup-location">${escape(where)}</p>
           ${onMapSince ? `<p class="popup-meta">On the map since ${escape(onMapSince)}</p>` : ''}
           ${category === 'new' ? `<p class="popup-invite">Just getting started. Early meetings are a great time to join.</p>` : ''}
-          ${stoa.language ? `<span class="popup-tag">${escape(stoa.language)}</span>` : ''}
+          <div class="popup-tags">
+            <span class="popup-tag">${escape(tag)}</span>
+            ${stoa.paid ? `<span class="popup-tag">Paid</span>` : ''}
+            ${stoa.language ? `<span class="popup-tag">${escape(stoa.language)}</span>` : ''}
+          </div>
           ${stoa.website ? `<div><a class="popup-cta" href="${escape(stoa.website)}" target="_blank" rel="noopener">Visit Website</a></div>` : ''}
         </div>
       `)
@@ -185,17 +248,16 @@ function buildClusterMarker(group) {
   // all new stoas, all other active stoas, or all seekers), or the "mixed"
   // slate color as soon as the group spans more than one of those categories —
   // including a stoa and a seeker sharing a spot, not just two stoa statuses.
-  // An all-new group is drawn like a new stoa: white with a teal ring.
+  // A group of one kind is drawn like that kind's disc (all other active =
+  // white with a maroon ring, all new = white with a teal ring). Format
+  // doesn't change a cluster's look.
   const categories = new Set(group.items.map(categoryOf))
-  const fill =
+  const style =
     categories.size > 1
-      ? '#505D6B'
-      : categories.has('member')
-      ? '#66023C'
-      : categories.has('active')
-      ? '#C45A20'
-      : '#247A78'
-  const allNew = categories.size === 1 && categories.has('new')
+      ? { fill: SLATE, ring: '#fff', ink: '#fff' }
+      : categories.has('seeker')
+      ? { fill: TEAL, ring: '#fff', ink: '#fff' }
+      : DISC_STYLES[[...categories][0]]
 
   const memberCount = group.items.filter((item) => categoryOf(item) === 'member').length
   const newCount = group.items.filter((item) => categoryOf(item) === 'new').length
@@ -212,12 +274,12 @@ function buildClusterMarker(group) {
   el.className = `custom-marker cluster-marker ${categories.size > 1 ? 'mixed-marker' : categories.has('seeker') ? 'seeker-marker' : 'stoa-marker'}`
   el.style.cursor = 'pointer'
   el.title = `${parts.join(', ')} here — click to see each one`
-  el.innerHTML = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="34" height="34">
-      <circle cx="12" cy="12" r="11" fill="${allNew ? '#fff' : fill}" stroke="${allNew ? '#247A78' : '#fff'}" stroke-width="1.5" />
-      <text x="12" y="16" text-anchor="middle" font-family="Dosis, sans-serif" font-size="11" font-weight="700" fill="${allNew ? '#247A78' : '#fff'}">${count}</text>
-    </svg>
-  `
+  el.innerHTML = discSvg(
+    style,
+    34,
+    `<text x="12" y="16" text-anchor="middle" font-family="Dosis, sans-serif" font-size="11" font-weight="700" fill="${style.ink}">${count}</text>`,
+    parts.join(', ')
+  )
 
   return new mapboxgl.Marker(el).setLngLat([group.lng, group.lat])
 }
