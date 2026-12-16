@@ -8,6 +8,18 @@ function openBio(member) {
   document.getElementById('modal-role').textContent =
     member.group === 'emeritus' ? 'Board Emeritus' : member.label
   document.getElementById('modal-bio').innerHTML = member.bio
+  const link = document.getElementById('modal-link')
+  link.innerHTML = ''
+  if (member.link) {
+    const a = document.createElement('a')
+    a.href = member.link
+    a.target = '_blank'
+    a.rel = 'noopener'
+    a.textContent = member.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+    link.innerHTML = '<i class="fas fa-globe" aria-hidden="true"></i> '
+    link.appendChild(a)
+  }
+  link.hidden = !member.link
   modal.classList.add('show')
   modal.querySelector('.close-button').focus()
 }
@@ -49,7 +61,7 @@ function emeritusCard(member) {
   return card
 }
 
-fetch('assets/json/team.json?v=2')
+fetch('assets/json/team.json?v=3')
   .then((res) => res.json())
   .then((data) => {
     const current = document.getElementById('team-current')
