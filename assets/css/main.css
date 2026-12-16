@@ -5616,9 +5616,12 @@ input[type='file'] {
   /* Sits under the title text, not the icon: icon width (1.1em x 0.85em)
      + the line's 0.45em gap = 1.385em, expressed in this 0.8em font. */
   padding-left: 1.73em;
+  /* Pull up against the title: the line's flex gap adds space between
+     wrapped rows too. */
+  margin-top: -0.4em;
   font-size: 0.8em;
   color: #777;
-  line-height: 1.4em;
+  line-height: 1.3em;
 }
 
 .resource-alt-title cite {
@@ -5627,12 +5630,12 @@ input[type='file'] {
 
 .resource-alt-title-tag {
   display: inline-block;
-  margin-left: 0.4em;
-  padding: 0 0.45em;
+  margin-left: 0.35em;
+  padding: 0 0.35em;
   border: 1px solid #bbb;
   border-radius: 3px;
-  font-size: 0.78em;
-  line-height: 1.5;
+  font-size: 0.66em;
+  line-height: 1.45;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   vertical-align: 0.1em;
