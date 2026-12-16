@@ -573,11 +573,11 @@
     // New Stoics" = UK/Europe "Live Like a Stoic"): a quiet line under the
     // title, always visible, so readers recognize their own edition.
     var altTitleHtml = r.altTitle
-      ? '<p class="resource-alt-title">' +
-        escapeHtml(r.altTitle.note) +
-        ' <cite>' +
+      ? '<p class="resource-alt-title"><cite>' +
         escapeHtml(r.altTitle.title) +
-        '</cite></p>'
+        '</cite> <span class="resource-alt-title-tag">' +
+        escapeHtml(r.altTitle.label) +
+        '</span></p>'
       : ''
     var subtitleHtml = titleParts.subtitle
       ? '<p class="resource-subtitle">' + escapeHtml(titleParts.subtitle) + '</p>'

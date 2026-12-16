@@ -5570,6 +5570,10 @@ input[type='file'] {
   color: #66023c;
   font-size: 0.85em;
   flex: 0 0 auto;
+  /* Fixed width so the title always starts at the same spot, whatever the
+     icon; .resource-alt-title's padding-left lines up with it. */
+  width: 1.1em;
+  text-align: center;
 }
 
 .resource-work-title {
@@ -5609,6 +5613,9 @@ input[type='file'] {
 .resource-alt-title {
   flex: 0 0 100%;
   margin: 0;
+  /* Sits under the title text, not the icon: icon width (1.1em x 0.85em)
+     + the line's 0.45em gap = 1.385em, expressed in this 0.8em font. */
+  padding-left: 1.73em;
   font-size: 0.8em;
   color: #777;
   line-height: 1.4em;
@@ -5616,6 +5623,19 @@ input[type='file'] {
 
 .resource-alt-title cite {
   font-style: italic;
+}
+
+.resource-alt-title-tag {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0 0.45em;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  font-size: 0.78em;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
 }
 
 .resource-subtitle {
