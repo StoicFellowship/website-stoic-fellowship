@@ -4514,6 +4514,47 @@ select {
   color: #000;
 }
 
+/* Team page: current team + board emeritus (2026-12) */
+.team-section { padding: 0 1.5rem 4em; }
+.team-intro { max-width: 44em; margin: 0 auto 0.5em; text-align: center; }
+.team-group { max-width: 1240px; margin: 3.5em auto 0; }
+.team-group > h2.section-title { text-align: center; margin: 0 0 0.25em; }
+.team-group-note {
+  max-width: 40em; margin: 0 auto; text-align: center;
+  font-size: 0.85em; line-height: 1.6em; color: #5a5d5d;
+}
+
+/* Current team: the same card for everyone, board or volunteer */
+#team-current {
+  display: grid; gap: 1.5rem; padding: 2rem 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+#team-current .team-card { width: auto; text-align: center; }
+.team-card .team-role {
+  font-size: 0.85rem; color: #5a5d5d; margin: 0 0 0.25rem; line-height: 1.4;
+}
+
+/* Board emeritus: compact, quieter cards */
+#team-emeritus {
+  display: grid; gap: 0.75rem 1.25rem; padding: 2rem 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+.emeritus-card {
+  display: flex; align-items: center; gap: 0.9rem; text-align: left;
+  padding: 0.6rem 0.75rem; border-radius: 8px; cursor: pointer;
+  border: 1px solid #e6e3e5; background: #fff; transition: border-color 0.2s;
+  font: inherit; color: inherit; letter-spacing: inherit; width: 100%;
+  height: auto; line-height: inherit; text-transform: none; box-shadow: none;
+}
+.emeritus-card:hover, .emeritus-card:focus-visible { border-color: #66023c; outline: none; background: #fff; }
+.emeritus-card img {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none;
+  border: 2px solid #ccc;
+}
+.emeritus-card .em-name { display: block; font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+.emeritus-card .em-meta { display: block; font-size: 0.78rem; line-height: 1.4; color: #5a5d5d; }
+.emeritus-card .em-memoriam { display: block; font-size: 0.74rem; line-height: 1.4; color: #66023c; font-style: italic; }
+
 /* Volunteer Page */
 
 #volunteer-container {
