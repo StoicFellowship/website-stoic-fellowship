@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     name="description"
-    content="Check out our amazing team of volunteers helping to build, connect, and foster groups of Stoics around the world."
+    content="The Stoic Fellowship is run by volunteers. Meet our current team and the board emeritus who helped build it."
   />
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -57,15 +57,34 @@
   </header>
 
   <section class="team-section">
-    <p class="paragraph-center">
-      The Stoic Fellowship is powered by a dedicated team of volunteers who are
-      committed to building, connecting, and fostering communities for those
-      seeking to live a meaningful life.
+    <p class="team-intro">
+      The Stoic Fellowship is run entirely by volunteers. Like everyone in our
+      network, they're ordinary people who practice Stoicism and give some of
+      their spare time to help groups find each other, get started, and keep
+      going.
     </p>
     <!-- <div class="center">
       <a href="/volunteer" class="button">Join the Team</a>
     </div> -->
-    <div id="team-container" class="team-container"></div>
+
+    <div class="team-group">
+      <h2 class="section-title">Current team</h2>
+      <p class="team-group-note">
+        The people doing the work today: our volunteer board and our community
+        volunteers. Select anyone to read more.
+      </p>
+      <div id="team-current"></div>
+    </div>
+
+    <div class="team-group">
+      <h2 class="section-title">Board emeritus</h2>
+      <p class="team-group-note">
+        Former board members who helped build the Stoic Fellowship. They are no
+        longer active members, but we remain grateful for what they gave and the
+        wisdom they still provide.
+      </p>
+      <div id="team-emeritus"></div>
+    </div>
   </section>
   <!-- <div style="margin-top: 50px">
     <h3 class="paragraph-center">Have skills you want to contribute?</h3>
@@ -83,7 +102,7 @@
   </div> -->
 
   <!-- Modal -->
-  <div class="team-modal">
+  <div class="team-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name">
     <div class="team-modal-content">
       <span
         class="close-button"
@@ -96,6 +115,7 @@
       <h3 id="modal-name"></h3>
       <p id="modal-role"></p>
       <p id="modal-bio"></p>
+      <p id="modal-link" class="team-modal-link"></p>
     </div>
   </div>
 
@@ -104,8 +124,7 @@
 
   <!-- Scripts -->
   <script src="assets/js/headerFooter.js"></script>
-  <script src="assets/js/team.js"></script>
-  <script src="assets/json/team.json"></script>
+  <script src="assets/js/team.js?v=3"></script>
   <script src="assets/js/jquery.min.js"></script>
   <script src="assets/js/jquery.dropotron.min.js"></script>
   <script src="assets/js/jquery.scrolly.min.js"></script>

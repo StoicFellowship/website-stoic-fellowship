@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Static HTML/CSS/JS site for The Stoic Fellowship. No build step — edit files directly and they deploy as-is. Published from the repo root via Netlify.
+Static HTML/CSS/JS site for The Stoic Fellowship. No build step — edit files directly and they deploy as-is (one exception: the `/stoic-groups` directory is generated from Notion at build time; see below). Published from the repo root via Netlify.
 
 ## Deployment
 
@@ -26,6 +26,20 @@ Static HTML/CSS/JS site for The Stoic Fellowship. No build step — edit files d
 - Initial framing comes from `DEFAULT_VIEW` in `assets/js/map.js`, overridable by `window.TSF_MAP_VIEW` (the embed sets a wider view for its short frame) and then by `?zoom=` / `?center=lng,lat` on the URL. The query params let the embed be re-framed from the iframe `src` without a deploy.
 - **Bump the `?v=` on the `map.js` script tag in `embed/map.html` whenever you change `map.js`.** HTML is served `max-age=0` but JS is served `max-age=14400` (4h), so otherwise the fresh page runs a stale script — which looks exactly like "the deploy didn't work."
 
+### Stoic Groups directory (`/stoic-groups`)
+
+The one exception to "no build step". The Netlify build command runs `scripts/build-stoic-groups.js`, which queries the Notion stoa DB for **Status = Member Stoa or New Stoa** (Active Stoas are left off on purpose) and:
+- fills in `stoic-groups.html` between its `<!-- STOAS:...:START/END -->` markers (cards grouped by country; Notion `Reach` = Regional/Global go in a group at the top; blank Reach = Local);
+- writes one page per stoa to `stoic-groups/<slug>.html` from `scripts/templates/stoa-page.html` (served at `/stoic-groups/<slug>`; folder is generated only and gitignored). Slug = Notion `Slug` column if set, else the stoa's name;
+- adds those pages to `sitemap.xml`.
+- Then `scripts/` is deleted from the build output so it isn't published.
+- Needs `NOTION_API_KEY` and `NOTION_STOA_DB_ID` available to **Builds** in Netlify. A Notion error fails the build on purpose, so the last good deploy stays live.
+- Notion changes show up on the next deploy. `netlify/functions/nightly-rebuild.js` (scheduled `@daily` in `netlify.toml`) triggers one via the `BUILD_HOOK_URL` env var.
+- `_redirects` sends `/stoic-groups/*` for stoas no longer listed to the hub (not forced, so existing pages win).
+- Only public fields are read (never Facilitator, Email, IP). `Description` and `Founding Year` show on the stoa pages only, not on the hub cards.
+- Group photos: Notion `Group Photo` (Files & media, up to 8) are downloaded during the build into `stoic-groups/photos/` (Notion file links expire after an hour) and served through Netlify's Image CDN (`/.netlify/images`) for resizing. One photo = a figure; several = a scroll-snap carousel. Optional `Photo Caption` text column = alt text + caption. A photo that fails to download is skipped, never fails the build. Photos vanish automatically when a stoa leaves the list, since the folder is rebuilt each deploy.
+- Local preview with made-up data: `node scripts/build-stoic-groups.js --sample scripts/stoic-groups-sample.json` (rewrites `stoic-groups.html` and `sitemap.xml`; don't commit those results).
+
 ## Forms & Backend
 
 Forms are handled by Netlify serverless functions (`netlify/functions/`). They submit data to **Notion** databases via the Notion API. Env vars required:
@@ -45,7 +59,7 @@ The map uses **Mapbox** — the token is served via `netlify/functions/get-mapbo
 - Page is `register.html` (renamed from `membership.html` 2026-09-28; `_redirects` 301s `/membership` → `/register`). Front end: `assets/js/stoa-handler.js` → `netlify/functions/submit-stoa.js` → Notion stoa DB (`NOTION_STOA_DB_ID`).
 - Visitors choose **Map Listing Only** or **Member Stoa**. Member stoas must open the Terms popup (content fetched live from `/terms-and-conditions`) and tick agreement before Submit enables; the function also rejects a Member Stoa submission without `terms_accepted: true`.
 - Notion properties written for this: `Registration Type` (select), `Terms Accepted` (checkbox), `Terms Accepted At` (date). **Every property the function writes must exist in the Notion DB, or Notion rejects the whole submission** — add columns in Notion before deploying code that writes new ones.
-- `Registration Type` does not set `Status`; the board still sets `Status` (Member Stoa / Active Stoa) by hand, and that's what the map reads.
+- `Registration Type` does not set `Status`; the board still sets `Status` (Member Stoa / New Stoa / Active Stoa) by hand, and that's what the map reads. New Stoa (added 2026-12-13) is for a stoa that has registered but isn't a member yet; the map shows it with a teal ring and a pulsing halo, and moving it on to Member Stoa (usually after a few meetings and a co-facilitator) is the board's judgment, not a rule.
 - `stoa-handler.js` is loaded with a `?v=` query — bump it when changing the script (JS is cached 4h).
 
 ### Open issue: volunteer form submission failures
@@ -65,6 +79,7 @@ resources/
 ├── study.html  practice.html  facilitators.html  organizations.html   (Resources menu pages)
 ├── stoicism-101.html  stoicism-101.mp3                              (newcomer summary + audio)
 ├── 24-stoic-spiritual-exercises.pdf
+├── on-stoic-living/   on-stoic-living.pdf, on-stoic-living.epub   (the full book; stable names, no year or "proof" in them, so links never change when a new export replaces the file)
 └── kit/                                  ← Stoa Facilitator Kit
     ├── handouts/    stoicism-101.pdf, co-facilitator-role-card.pdf  (things a facilitator prints and gives someone)
     ├── templates/   flyer-template-letter.pptx, flyer-template-A4.pptx
