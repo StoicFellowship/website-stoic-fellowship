@@ -34,6 +34,19 @@ async function queryAllPages(databaseId, filter, notionKey) {
 
 const richText = (page, prop) => page.properties[prop]?.rich_text?.[0]?.plain_text || ''
 
+// "Reach" (Local / Regional / Global) is set by hand in Notion. Read it whatever
+// the column type; blank or anything else is treated as Local by map.js.
+function readReach(page) {
+  const prop = page.properties['Reach']
+  return (
+    prop?.select?.name ||
+    prop?.status?.name ||
+    prop?.multi_select?.[0]?.name ||
+    prop?.rich_text?.[0]?.plain_text ||
+    ''
+  )
+}
+
 async function geocodeLocation(query, mapboxToken) {
   if (!query || !mapboxToken) return null
   try {
@@ -83,6 +96,7 @@ exports.handler = async function handler(event) {
           or: [
             { property: 'Status', status: { equals: 'Member Stoa' } },
             { property: 'Status', status: { equals: 'Active Stoa' } },
+            { property: 'Status', status: { equals: 'New Stoa' } },
           ],
         },
         NOTION_API_KEY
@@ -102,6 +116,14 @@ exports.handler = async function handler(event) {
       location: richText(page, 'Location'),
       website: page.properties['Website']?.url || '',
       language: languageLabel(richText(page, 'Language')),
+      submittedAt: page.properties['Submitted At']?.date?.start || null,
+      // Drive the marker symbol (see map.js formatOf): In person / Hybrid / Online,
+      // with the globe for Regional or Global reach.
+      format: page.properties['Stoa Type']?.select?.name || '',
+      reach: readReach(page),
+      regionServed: richText(page, 'Region Served'),
+      // Checkbox "Paid": ticked = paywalled stoa, shown with $. No column = not paid.
+      paid: page.properties['Paid']?.checkbox === true,
     }))
 
     const seekers = seekerPages.map((page) => ({

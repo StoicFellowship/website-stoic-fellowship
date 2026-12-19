@@ -49,6 +49,10 @@
 /recommended-topics  /topics  301!
 /recommended-topics.html  /topics  301!
 
+# Interviews moved to Substack (2026-12); old page archived at /archive/interviews.html
+/interviews  https://stoicfellowship.substack.com/t/stoic-fellowship-interviews  301!
+/interviews.html  https://stoicfellowship.substack.com/t/stoic-fellowship-interviews  301!
+
 # Retired pages moved to /archive/ (2026-11 file reorg)
 /join  /find  301
 /join.html  /find  301
@@ -83,5 +87,10 @@
 /primer/people  /resources/kit/guides/difficult-people/difficult-people-primer.html  301
 /primer/good  /resources/kit/guides/whats-actually-good/whats-actually-good-primer.html  301
 /resources/kit/guides/on-stoic-living/12-a-practice-you-can-keep/12-a-practice-you-can-keep-guide.pdf  /resources/kit/guides/on-stoic-living/12-a-life-you-can-sustain/12-a-life-you-can-sustain-guide.pdf  301
+
+# Stoa pages (/stoic-groups/<slug>) are generated at build time from Notion.
+# A stoa that is no longer listed has no page; send its old link to the hub.
+# Not forced, so pages that exist are served normally.
+/stoic-groups/*  /stoic-groups  302
 
 /*  /404  404

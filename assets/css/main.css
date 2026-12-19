@@ -4178,8 +4178,64 @@ dd {
 }
 
 .popup-member { --popup-accent: #66023C; }
-.popup-active { --popup-accent: #C45A20; }
+.popup-active { --popup-accent: #66023C; }
 .popup-seeker { --popup-accent: #247A78; }
+.popup-new { --popup-accent: #247A78; }
+.popup-invite { font-size: 13px; color: #444; margin: 8px 0 0; line-height: 1.4; }
+.popup-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.popup-tags .popup-tag { margin-top: 0; }
+
+/* Map legend (find.html, index.html): status discs on one row, format
+   symbols on the next. Wraps on small screens. */
+.map-legend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 20px 5px 10px;
+}
+.map-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 32px;
+}
+.map-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+.map-legend-formats {
+  font-size: 0.9em;
+  color: #5A4E54;
+}
+.map-legend-formats .map-legend-item { gap: 6px; }
+
+/* New stoas (Status "New Stoa" in Notion; see map.js NEW_STOA_ICON): a soft
+   teal halo pulses behind the marker so newly registered stoas stand out. */
+.new-stoa-marker { position: relative; }
+.new-stoa-marker svg { position: relative; display: block; }
+.new-stoa-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: rgba(36, 122, 120, 0.3);
+  pointer-events: none;
+  animation: new-stoa-pulse 2.2s ease-out infinite;
+}
+@keyframes new-stoa-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .new-stoa-halo { animation: none; transform: scale(0.9); opacity: 0.45; }
+}
 
 .popup-body {
   padding: 16px 20px 18px;
@@ -4487,6 +4543,55 @@ select {
 .team-location {
   color: #000;
 }
+
+/* Team page: current team + board emeritus (2026-12) */
+.team-section { padding: 0 1.5rem 4em; }
+.team-intro { max-width: 44em; margin: 0 auto 0.5em; text-align: center; }
+.team-group { max-width: 1240px; margin: 3.5em auto 0; }
+.team-group > h2.section-title { text-align: center; margin: 0 0 0.25em; }
+.team-group-note {
+  max-width: 40em; margin: 0 auto; text-align: center;
+  font-size: 0.85em; line-height: 1.6em; color: #5a5d5d;
+}
+
+/* Current team: the same card for everyone, board or volunteer */
+#team-current {
+  display: grid; gap: 1.5rem; padding: 2rem 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+#team-current .team-card { width: auto; text-align: center; }
+.team-card .team-role {
+  font-size: 0.85rem; color: #5a5d5d; margin: 0 0 0.25rem; line-height: 1.4;
+}
+
+/* Board emeritus: compact, quieter cards */
+#team-emeritus {
+  display: grid; gap: 0.75rem 1.25rem; padding: 2rem 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+.emeritus-card {
+  display: flex; align-items: center; gap: 0.9rem; text-align: left;
+  padding: 0.6rem 0.75rem; border-radius: 8px; cursor: pointer;
+  border: 1px solid #e6e3e5; background: #fff; transition: border-color 0.2s;
+  font: inherit; color: inherit; letter-spacing: inherit; width: 100%;
+  height: auto; line-height: inherit; text-transform: none; box-shadow: none;
+}
+.emeritus-card:hover, .emeritus-card:focus-visible { border-color: #66023c; outline: none; background: #fff; }
+.emeritus-card img {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none;
+  border: 2px solid #ccc;
+}
+.emeritus-card .em-name { display: block; font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+.emeritus-card .em-meta { display: block; font-size: 0.78rem; line-height: 1.4; color: #5a5d5d; }
+.emeritus-card .em-memoriam { display: block; font-size: 0.74rem; line-height: 1.4; color: #66023c; font-style: italic; }
+.team-modal-link {
+  margin: 1.5em 0 0; padding-top: 0.9em; border-top: 1px solid #eee;
+  font-size: 0.85em; line-height: 1.5; color: #5a5d5d;
+  display: flex; align-items: center; gap: 0.5em;
+}
+.team-modal-link[hidden] { display: none; }
+.team-modal-link i { color: #66023c; }
+.team-modal-link a { word-break: break-word; }
 
 /* Volunteer Page */
 
@@ -5544,6 +5649,10 @@ input[type='file'] {
   color: #66023c;
   font-size: 0.85em;
   flex: 0 0 auto;
+  /* Fixed width so the title always starts at the same spot, whatever the
+     icon; .resource-alt-title's padding-left lines up with it. */
+  width: 1.1em;
+  text-align: center;
 }
 
 .resource-work-title {
@@ -5578,6 +5687,37 @@ input[type='file'] {
    a filter still gets the tags/description before deciding to open one. */
 .resource-details {
   margin-top: 0.5em;
+}
+
+.resource-alt-title {
+  flex: 0 0 100%;
+  margin: 0;
+  /* Sits under the title text, not the icon: icon width (1.1em x 0.85em)
+     + the line's 0.45em gap = 1.385em, expressed in this 0.8em font. */
+  padding-left: 1.73em;
+  /* Pull up against the title: the line's flex gap adds space between
+     wrapped rows too. */
+  margin-top: -0.4em;
+  font-size: 0.8em;
+  color: #777;
+  line-height: 1.3em;
+}
+
+.resource-alt-title cite {
+  font-style: italic;
+}
+
+.resource-alt-title-tag {
+  display: inline-block;
+  margin-left: 0.35em;
+  padding: 0 0.35em;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  font-size: 0.66em;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
 }
 
 .resource-subtitle {
@@ -7288,3 +7428,93 @@ em { font-style: italic; }
 /* Card icons that link to the same page as the card button */
 .icon-link { display: inline-block; border-bottom: 0 !important; text-decoration: none; }
 .icon-link:hover img { opacity: 0.85; }
+
+/* ===== Stoic Groups directory (/stoic-groups) =====
+   Cards are generated at build time by scripts/build-stoic-groups.js. */
+.stoa-directory { text-align: left; }
+.stoa-key {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px;
+  margin: 0 0 1.5em 0; font-size: 15px; color: #3a4452;
+}
+.stoa-key p { display: flex; align-items: flex-start; gap: 10px; margin: 0; }
+.stoa-key .stoa-icon { width: 20px; height: 20px; margin-top: 4px; }
+.stoa-summary { text-align: center; font-weight: 700; color: #17202b; margin-bottom: 0.6em; }
+.stoa-jump {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+  margin: 0 0 1.5em 0; font-size: 15px;
+}
+.stoa-group { margin-bottom: 2em; }
+.stoa-group h2 {
+  font-size: 1.4em; margin: 0 0 0.6em 0; padding-bottom: 0.3em;
+  border-bottom: 1px solid #d5dae0; scroll-margin-top: 80px;
+}
+.stoa-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+}
+.stoa-card {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 18px; border: 1px solid #d5dae0; border-top: 4px solid #66023c;
+  border-radius: 12px; background: #fff;
+}
+.stoa-card-new { border-top-color: #247a78; }
+/* Status icon beside the stoa name: maroon star = member, teal sprout = new. */
+.stoa-icon { display: inline-block; flex: 0 0 auto; width: 18px; height: 18px; }
+.stoa-icon svg { display: block; width: 100%; height: 100%; }
+.stoa-card .stoa-name {
+  display: flex; align-items: baseline; gap: 8px;
+  margin: 0 0 2px 0; font-family: 'Archivo', sans-serif; font-size: 19px;
+  font-weight: 700; line-height: 1.3; color: #17202b;
+}
+.stoa-where { margin: 0 0 4px 0; font-size: 15px; color: #3a4452; }
+.stoa-facts { margin: 0 0 10px 0; font-size: 14px; color: #5b6675; }
+.stoa-card .stoa-name .stoa-icon { position: relative; top: 2px; }
+/* "Visit Stoa": same text size as other buttons, but the button hugs the text. */
+.stoa-directory .button.stoa-link {
+  width: auto; min-width: 0; max-width: none; margin-top: auto;
+  padding: 0.55em 1.1em; line-height: 1.4; white-space: nowrap;
+}
+.stoa-card { gap: 0; }
+.stoa-card .stoa-facts { margin-bottom: 14px; }
+.stoa-card .stoa-name a { color: inherit; text-decoration: none; border-bottom: 0; }
+.stoa-card .stoa-name a:hover { color: #66023c; text-decoration: underline; }
+
+/* One stoa's page (/stoic-groups/<slug>), generated from scripts/templates/stoa-page.html */
+.stoa-breadcrumb { margin: 0 0 1em 0; font-size: 15px; color: #5b6675; }
+.stoa-breadcrumb span { margin: 0 4px; }
+.stoa-profile { max-width: 780px; margin: 0 auto 2.5em auto; }
+/* Group photo(s) at the top of a stoa page; several become a carousel. */
+.stoa-photo { margin: 0 0 1.6em 0; }
+.stoa-photo img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: 12px; }
+.stoa-photo figcaption { margin-top: 8px; font-size: 15px; color: #5b6675; text-align: center; }
+.stoa-slides {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  margin: 0; padding: 0; list-style: none; border-radius: 12px; scrollbar-width: none;
+}
+.stoa-slides::-webkit-scrollbar { display: none; }
+.stoa-slides:focus-visible { outline: 3px solid #66023c; outline-offset: 3px; }
+.stoa-slide { flex: 0 0 100%; margin: 0; padding: 0; scroll-snap-align: start; }
+.stoa-slide img { height: 460px; max-height: none; border-radius: 0; }
+.stoa-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px; }
+.stoa-carousel-controls button {
+  width: 40px; height: 40px; padding: 0; border: 1px solid #66023c; border-radius: 50%;
+  background: #fff; color: #66023c; font-size: 24px; line-height: 1; cursor: pointer;
+}
+.stoa-carousel-controls button:hover, .stoa-carousel-controls button:focus-visible { background: #66023c; color: #fff; }
+.stoa-count { min-width: 3.5em; font-size: 15px; color: #5b6675; text-align: center; }
+@media screen and (max-width: 736px) { .stoa-slide img { height: 280px; } }
+.stoa-description p { margin: 0 0 0.9em 0; font-size: 20px; line-height: 1.65; color: #17202b; }
+.stoa-about p { margin: 0 0 0.8em 0; font-size: 19px; line-height: 1.6; }
+.stoa-details {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px 28px;
+  margin: 1.4em 0 1.6em 0; padding: 1.2em 0 0 0; border-top: 1px solid #e3e7ec;
+}
+.stoa-details div { margin: 0; }
+.stoa-details dt { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5b6675; }
+.stoa-details dd { margin: 4px 0 0 0; font-size: 19px; color: #17202b; }
+.stoa-details dd .stoa-icon { width: 17px; height: 17px; margin-right: 6px; vertical-align: -2px; }
+.stoa-profile .button.stoa-link { font-size: 0.9em; }
+.stoa-nearby { margin-top: 1em; }
+@media screen and (max-width: 736px) {
+  .stoa-key { grid-template-columns: minmax(0, 1fr); }
+}

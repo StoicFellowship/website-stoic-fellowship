@@ -1,0 +1,120 @@
+[
+  {
+    "name": "Sample Philadelphia Stoa",
+    "status": "Member Stoa",
+    "location": "Philadelphia, Pennsylvania, United States",
+    "format": "In person",
+    "frequency": "Monthly",
+    "language": "en",
+    "website": "example.com/philly",
+    "description": "A friendly monthly discussion group reading Epictetus, Seneca and Marcus Aurelius together.\nNewcomers are always welcome, no background needed. We meet at the public library and often go for coffee afterwards.",
+    "lat": 39.95,
+    "lng": -75.16,
+    "founded": "2016",
+    "photoSources": [
+      {
+        "url": "images/stoas/baltimore.jpg"
+      },
+      {
+        "url": "images/stoas/berlin.jpg"
+      },
+      {
+        "url": "images/stoas/bonn.jpg"
+      }
+    ]
+  },
+  {
+    "name": "Sample Austin Stoics",
+    "status": "New Stoa",
+    "location": "Austin, Texas 78701, United States",
+    "format": "Hybrid",
+    "frequency": "Weekly",
+    "language": "English",
+    "website": "https://example.com/austin",
+    "description": "We just started! Join us <every> Tuesday & bring a question.",
+    "lat": 30.27,
+    "lng": -97.74,
+    "photoSources": [
+      {
+        "url": "images/stoas/austin+texas.jpg"
+      }
+    ],
+    "photoCaption": "Austin Stoics at their first meeting"
+  },
+  {
+    "name": "Sample Madrid Estoicos",
+    "status": "Member Stoa",
+    "location": "Madrid, Comunidad de Madrid, Spain",
+    "format": "In person",
+    "frequency": "Monthly",
+    "language": "es",
+    "website": "not a url",
+    "description": "",
+    "lat": 40.42,
+    "lng": -3.7
+  },
+  {
+    "name": "Sample Stoa Borealis",
+    "status": "Member Stoa",
+    "location": "Oslo, Norway",
+    "format": "Online",
+    "frequency": "Monthly",
+    "language": "English",
+    "website": "https://example.com/borealis",
+    "description": "A regional online stoa for the Nordic countries.",
+    "reach": "Regional",
+    "regionServed": "the Nordic countries",
+    "lat": 59.91,
+    "lng": 10.75
+  },
+  {
+    "name": "Sample Online Local Stoa",
+    "status": "New Stoa",
+    "location": "Leeds, England, United Kingdom",
+    "format": "Online",
+    "frequency": "Weekly",
+    "language": "English",
+    "website": "",
+    "description": "An online stoa with no Reach set, so it is listed under its country.",
+    "reach": "",
+    "lat": 53.8,
+    "lng": -1.55
+  },
+  {
+    "name": "Sample Global Online Stoa",
+    "status": "Member Stoa",
+    "location": "Toronto, Ontario, Canada",
+    "format": "Online",
+    "frequency": "Weekly",
+    "language": "English",
+    "website": "https://example.com/online",
+    "description": "An online stoa for people anywhere in the world. Long description to test trimming: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat.",
+    "reach": "Global",
+    "lat": 43.65,
+    "lng": -79.38
+  },
+  {
+    "name": "Sample Active Stoa (should NOT appear)",
+    "status": "Active Stoa",
+    "location": "Boston, Massachusetts, United States",
+    "format": "In person",
+    "frequency": "Monthly",
+    "language": "English",
+    "website": "https://example.com/boston",
+    "description": "Active stoas are not listed on this page.",
+    "lat": 42.36,
+    "lng": -71.06
+  },
+  {
+    "name": "Sample Philadelphia Stoa",
+    "status": "New Stoa",
+    "location": "Philadelphia, Mississippi, United States",
+    "format": "In person",
+    "frequency": "Other",
+    "language": "English",
+    "website": "",
+    "reach": "",
+    "lat": 32.77,
+    "lng": -89.12
+  }
+]
