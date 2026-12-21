@@ -6,7 +6,8 @@ document.addEventListener('click', function (e) {
   e.preventDefault();
   var src = document.getElementById(btn.getAttribute('data-copy-target'));
   if (!src) return;
-  var text = src.innerText.trim();
+  // A hidden full blurb (.sc-blurb-full) keeps its line breaks in textContent.
+  var text = (src.hidden ? src.textContent : src.innerText).trim();
   var label = btn.querySelector('.copy-label') || btn;
   var old = label.textContent;
   function done(ok) { label.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function () { label.textContent = old; }, 2500); }
