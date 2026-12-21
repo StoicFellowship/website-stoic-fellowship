@@ -100,9 +100,9 @@
   </div>
 
   <footer-template></footer-template>
-  <script type="text/plain" id="osl-plain">September Meeting Primer
+  <script type="text/plain" id="osl-plain">On Stoic Living Discussion Series · Guide 9 of 12
 
-On Stoic Living Discussion Series · Guide 9 of 12
+September Meeting Primer
 
 An optional read-ahead and quick reference, about 10 minutes
 
@@ -189,7 +189,10 @@ The Discipline of Action. Training fitting conduct and execution. September’s 
         var text = document.getElementById('osl-plain').textContent;
         var doc = document.getElementById('osl-doc').cloneNode(true);
         var t = doc.querySelector('.osl-tools'); if (t) t.remove();
-        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' + doc.innerHTML;
+        var hk = doc.querySelector('.osl-hook'); if (hk) hk.innerHTML = '<strong>' + hk.innerHTML + '</strong>';
+        var kick = document.querySelector('.page-title .osl-kicker'), sub = document.querySelector('.page-title .osl-sub');
+        var html = (kick ? '<p>' + kick.innerHTML + '</p>' : '') + '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' +
+          (sub ? '<p><em>' + sub.textContent + '</em></p>' : '') + doc.innerHTML;
         function done(ok) { status.textContent = ok ? 'Copied. Paste it wherever you announce the meeting.' : 'Copy didn’t work here. Select the text and copy it instead.'; setTimeout(function () { status.textContent = ''; }, 6000); }
         try {
           if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
