@@ -33,6 +33,7 @@
 const fs = require('fs')
 const path = require('path')
 const { languageLabel } = require('../netlify/functions/utils/languages')
+const { cleanUrl } = require('../netlify/functions/utils/clean-url')
 
 const ROOT = path.join(__dirname, '..')
 const PAGE = path.join(ROOT, 'stoic-groups.html')
@@ -163,21 +164,6 @@ const esc = (s) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
-
-// Notion's url property accepts any text (see CLAUDE.md), so clean it up and
-// drop anything that still isn't a real http(s) address.
-function cleanUrl(raw) {
-  let s = String(raw || '').trim()
-  if (!s) return ''
-  if (!/^https?:\/\//i.test(s)) s = 'https://' + s.replace(/^\/+/, '')
-  try {
-    const u = new URL(s)
-    if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) return ''
-    return u.href
-  } catch {
-    return ''
-  }
-}
 
 // Mapbox place names look like "Philadelphia, Pennsylvania, United States".
 // The last part is the country; the rest is shown on the card.
@@ -318,7 +304,7 @@ function renderJsonLd(stoas) {
     const { place, country } = splitLocation(s.location)
     const org = { '@type': 'Organization', name: s.name, url: `${SITE}${stoaPath(s)}` }
     const url = cleanUrl(s.website)
-    if (url) org.sameAs = url
+    if (/^http/.test(url)) org.sameAs = url
     if (isWide(s) && s.regionServed) org.areaServed = s.regionServed
     if (!isWide(s) && (place || country)) {
       org.address = { '@type': 'PostalAddress' }
@@ -460,7 +446,7 @@ ${
 }`
 
   const org = { '@type': 'Organization', name: s.name, url: `${SITE}${stoaPath(s)}` }
-  if (url) org.sameAs = url
+  if (/^http/.test(url)) org.sameAs = url
   if (isWide(s) && s.regionServed) org.areaServed = s.regionServed
   if (!isWide(s) && (place || country)) {
     org.address = { '@type': 'PostalAddress' }

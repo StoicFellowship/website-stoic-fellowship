@@ -120,7 +120,7 @@ Rules:
 
 ## Spanish Pages
 
-Spanish-language versions of key pages live in `/es/`. If updating English content that has a Spanish counterpart, check `/es/` too.
+The only live Spanish page is `/es/recursos-estoicos.html` (linked from `/resources/study`). If updating that page, check the Spanish one too. The other Spanish pages were retired to `/archive/es/` in 2026-12 and redirect to their English counterparts.
 
 ---
 

@@ -60,6 +60,17 @@
 /events.html  /  301
 /resources.html  /resources/study  301!
 
+# Spanish pages archived to /archive/es/ (2026-12), except /es/recursos-estoicos.
+# Accented paths are listed both percent-encoded and as typed.
+/es/comunidades-estoicas  /stoic-groups  301
+/es/comunidades-estoicas.html  /stoic-groups  301
+/es/equipo  /team  301
+/es/equipo.html  /team  301
+/es/misi%C3%B3n  /mission  301
+/es/misi%C3%B3n.html  /mission  301
+/es/misión  /mission  301
+/es/misión.html  /mission  301
+
 # Downloads moved out of /assets/ into /resources/ (2026-11 file reorg)
 /assets/audio/Stoicism%20101.mp3  /resources/stoicism-101.mp3  301
 /assets/pdfs/Stoicism-101.pdf  /resources/kit/handouts/stoicism-101.pdf  301
