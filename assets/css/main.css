@@ -7383,6 +7383,13 @@ body .icons a {
 .osl-box h2 { margin-top: 0.7em; }
 .osl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 1.5em 0; padding: 0 0 1.2em 0; border-bottom: 1px solid #d5dae0; }
 .osl-tools .button { margin: 0; }
+/* Series line above, and subtitle below, the On Stoic Living primer title */
+header.special.page-title.osl-title:before, header.special.page-title.osl-title:after, header.special.page-title.osl-title > h1 { grid-row: 2; }
+header.page-title .osl-kicker { grid-column: 1 / -1; grid-row: 1; margin: 0 0 0.6em 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #66023c; }
+header.page-title .osl-sub { grid-column: 1 / -1; grid-row: 3; margin: 0.5em 0 0 0; font-size: 16px; font-style: italic; color: #4a5563; }
+/* Hook question at the top of each On Stoic Living primer */
+.osl-doc .osl-hook { margin: 0.2em 0 0.9em 0; padding: 0.1em 0 0.1em 0.8em; border-left: 4px solid #66023c;
+  font-family: 'Archivo', sans-serif; font-size: 28px; font-weight: 700; font-style: italic; line-height: 1.25; color: #66023c; }
 .osl-tools-note { flex-basis: 100%; margin: 0 !important; font-size: 14px; color: #4a5563; }
 .osl-copy-status { font-size: 14px; font-weight: 700; color: #66023c; }
 @media screen and (max-width: 736px) {
