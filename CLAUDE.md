@@ -107,6 +107,13 @@ Rules:
 - **Primer URLs are permanent** — table-card QR codes point at them (through the short links below). Never rename a published file without a 301 in `_redirects`.
 - **Table-card QR codes use short links**, e.g. `/primer/osl-01`, defined in `_redirects` as 301s to the primer page (OSL: `/primer/osl-NN` → `-primer.html`). These are printed and permanent too: never change or remove one.
 
+**Facilitator pages (reorganized 2026-12-24)** — each page has one job:
+- `/run` is how to lead a meeting. It points to Meeting Guides and Facilitator Resources.
+- `/resources/facilitators` has four cards (Meeting Guides, Roundtable, Podcast, Interviews) and a short list of how-to and event guides.
+- `/meeting-guides` is the hub for what to run: `/first-year` (The First Year, new stoas), `/on-stoic-living` (established stoas), `#choose` (all 30 guides by topic, on the same page) and `/topics`.
+- The First Year and On Stoic Living guide cards are copies of the cards on `/meeting-guides`. Change a guide's card in both places.
+- `/first-year#year-two` stays as a pointer, and `/first-year#tsp-…` links forward to `/on-stoic-living#tsp-…`.
+
 **`/archive/`** — retired pages and files; `noindex` via `_headers`, disallowed in `robots.txt`. Retired URLs 301 to the closest live page.
 
 **Not published:** `CLAUDE.md`, `README.md`, `future.md` are stripped by the Netlify build command (see `netlify.toml`).
