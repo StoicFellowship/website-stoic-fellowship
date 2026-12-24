@@ -106,13 +106,14 @@ Rules:
 - Lowercase, hyphens, no spaces in new file names.
 - **Primer URLs are permanent** — table-card QR codes point at them (through the short links below). Never rename a published file without a 301 in `_redirects`.
 - **Table-card QR codes use short links**, e.g. `/primer/osl-01`, defined in `_redirects` as 301s to the primer page (OSL: `/primer/osl-NN` → `-primer.html`). These are printed and permanent too: never change or remove one.
+- **Outside readings can use short links** (`/reading/<slug>`, 302s in `_redirects`), so a printed QR code survives a moved article: change the address in `_redirects`, not the guide.
 
 **Facilitator pages (reorganized 2026-12-24)** — each page has one job:
 - `/run` is how to lead a meeting. It points to Meeting Guides and Facilitator Resources.
 - `/resources/facilitators` has four cards (Meeting Guides, Roundtable, Podcast, Interviews) and a short list of how-to and event guides.
 - `/meeting-guides` is the hub for what to run: `/first-year` (The First Year, new stoas), `/on-stoic-living` (established stoas), `#choose` (Meeting Topics: every guide by topic, with keyword search, on the same page) and `/book-clubs`.
 - Meeting Topics search (`assets/js/guide-search.js`) matches a guide's title, question, reading, group, and the `data-keywords` on its tile. Give every new guide tile everyday keywords.
-- `/book-clubs` has a page per book (`/book-clubs/<book>`) with a reading schedule. Chapter guides for *What Is Stoicism?* are in `resources/kit/guides/what-is-stoicism-book/NN-<slug>/`. When a chapter guide is added, change its row in the schedule from the related guide to the chapter guide.
+- `/book-clubs` has a page per book (`/book-clubs/<book>`) with a reading schedule. Chapter guides are in `resources/kit/guides/<book>-book/NN-<slug>/` (*What Is Stoicism?*, *Breakfast with Seneca*, *How to Be a Stoic*). When a chapter guide is added, change its row in the schedule from the related guide to the chapter guide.
 - Topic Ideas (`/topics`) is retired; its meeting formats are on `/run#formats`.
 - The First Year and On Stoic Living guide cards are copies of the cards on `/meeting-guides`. Change a guide's card in both places.
 - `/first-year#year-two` stays as a pointer, and `/first-year#tsp-…` links forward to `/on-stoic-living#tsp-…`.
