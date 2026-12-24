@@ -45,9 +45,11 @@
 /info/pdf/Hosting%20a%20Stoicon-X%20Event.pdf  /  301
 /info/*  /  301
 
-# Recommended Topics became Topic Ideas at /topics (forced: the old file may still exist)
-/recommended-topics  /topics  301!
-/recommended-topics.html  /topics  301!
+# Topic Ideas (once Recommended Topics) was retired 2026-12; its topics are Meeting Topics on /meeting-guides
+/recommended-topics  /meeting-guides#choose  301!
+/recommended-topics.html  /meeting-guides#choose  301!
+/topics  /meeting-guides#choose  301!
+/topics.html  /meeting-guides#choose  301!
 
 # Interviews moved to Substack (2026-12); old page archived at /archive/interviews.html
 /interviews  https://stoicfellowship.substack.com/t/stoic-fellowship-interviews  301!

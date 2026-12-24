@@ -7181,6 +7181,33 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 }
 #run-paths .pillar-card > .card-label { flex: 0 0 auto; }
 #choose { scroll-margin-top: 130px; }
+
+/* Meeting Topics: keyword search */
+.guide-search { max-width: 480px; margin: 0 auto 1.2em auto; padding: 0 1em; }
+.guide-search[hidden], .guide-jump[hidden], .guide-group[hidden], .guide-tile[hidden] { display: none; }
+.guide-search-status { min-height: 1.5em; margin: 0.6em 0 0 0; font-family: 'Public Sans', sans-serif; font-size: 15px; letter-spacing: normal; text-align: center; color: #4a5563; }
+
+/* Book Clubs: reading schedules */
+.book-section { max-width: 52em; margin: 2.5em auto 0 auto; padding: 0 1em; font-family: 'Public Sans', sans-serif; font-size: 16px; line-height: 1.55; letter-spacing: normal; color: #17202b; scroll-margin-top: 130px; }
+.book-section h2 { margin: 0 0 0.4em 0; font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b; }
+.book-section p { margin: 0 0 0.8em 0; }
+.book-section ul { margin: 0 0 1em 0; padding-left: 1.3em; list-style: disc; }
+.book-section li { margin: 0 0 0.35em 0; padding-left: 0.15em; }
+.book-section strong { font-weight: 700; }
+.book-section .guide-tiles { margin-top: 1em; }
+.book-schedule { width: 100%; margin: 1em 0 0 0; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+.book-schedule th, .book-schedule td { padding: 11px 14px; border-top: 1px solid #e3e7ec; text-align: left; vertical-align: top; }
+.book-schedule thead th { border-top: 0; background: #66023c; color: #fff; font-size: 13.5px; font-weight: 700; line-height: 1.35; vertical-align: bottom; }
+.book-schedule tbody th { font-weight: 700; }
+.book-schedule .bs-num { width: 6.5em; text-align: center; }
+.book-schedule .bs-note { display: block; font-size: 14px; font-weight: 400; color: #4a5563; }
+.book-schedule a { color: #66023c; }
+@media screen and (max-width: 736px) {
+  .book-schedule { font-size: 14.5px; }
+  .book-schedule th, .book-schedule td { padding: 9px 8px; }
+  .book-schedule thead th { font-size: 12px; }
+  .book-schedule .bs-num { width: 4.2em; }
+}
 .guide-jump {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
   max-width: 72em; margin: 0 auto; padding: 0 1em;
@@ -7193,7 +7220,7 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 .guide-jump a span { margin-left: 4px; font-weight: 400; color: #4a5563; }
 .guide-jump a:hover, .guide-jump a:hover span { background: #66023c; color: #fff; }
 
-/* Meeting Guides: the thirty guides by topic */
+/* Meeting Guides: the guides by topic */
 .guide-groups {
   max-width: 56em; margin: 2em auto 0 auto; padding: 0 1em;
   font-family: 'Public Sans', sans-serif; color: #17202b; letter-spacing: normal; text-align: left;

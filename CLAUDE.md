@@ -101,7 +101,7 @@ resources/
 e.g. `guides/anger/anger-primer.pdf`, `guides/on-stoic-living/01-when-your-mind-jumps-to-conclusions/01-when-your-mind-jumps-to-conclusions-guide.pdf`.
 
 Rules:
-- Only true series get a subfolder and number prefixes (OSL). Standalone guides keep plain names; plan order (First Year, Topics) lives on the page, not in file names.
+- Only true series get a subfolder and number prefixes (OSL, and a book's chapter guides). Standalone guides keep plain names; plan order (First Year, Topics) lives on the page, not in file names.
 - No month names in file names. No bundle PDFs for now; each OSL guide folder has one `-all.zip` of its print files (guide PDF + Word, xguide, primer, card) plus a README. Rebuild the zip whenever one of those files changes.
 - Lowercase, hyphens, no spaces in new file names.
 - **Primer URLs are permanent** — table-card QR codes point at them (through the short links below). Never rename a published file without a 301 in `_redirects`.
@@ -110,9 +110,14 @@ Rules:
 **Facilitator pages (reorganized 2026-12-24)** — each page has one job:
 - `/run` is how to lead a meeting. It points to Meeting Guides and Facilitator Resources.
 - `/resources/facilitators` has four cards (Meeting Guides, Roundtable, Podcast, Interviews) and a short list of how-to and event guides.
-- `/meeting-guides` is the hub for what to run: `/first-year` (The First Year, new stoas), `/on-stoic-living` (established stoas), `#choose` (all 30 guides by topic, on the same page) and `/topics`.
+- `/meeting-guides` is the hub for what to run: `/first-year` (The First Year, new stoas), `/on-stoic-living` (established stoas), `#choose` (Meeting Topics: every guide by topic, with keyword search, on the same page) and `/book-clubs`.
+- Meeting Topics search (`assets/js/guide-search.js`) matches a guide's title, question, reading, group, and the `data-keywords` on its tile. Give every new guide tile everyday keywords.
+- `/book-clubs` has a page per book (`/book-clubs/<book>`) with a reading schedule. Chapter guides for *What Is Stoicism?* are in `resources/kit/guides/what-is-stoicism-book/NN-<slug>/`. When a chapter guide is added, change its row in the schedule from the related guide to the chapter guide.
+- Topic Ideas (`/topics`) is retired; its meeting formats are on `/run#formats`.
 - The First Year and On Stoic Living guide cards are copies of the cards on `/meeting-guides`. Change a guide's card in both places.
 - `/first-year#year-two` stays as a pointer, and `/first-year#tsp-…` links forward to `/on-stoic-living#tsp-…`.
+
+**Card icons are links.** On any card with an icon and a button, wrap the icon in `<a class="icon-link" tabindex="-1" aria-hidden="true">` with the same `href` (and `target`) as the button.
 
 **`/archive/`** — retired pages and files; `noindex` via `_headers`, disallowed in `robots.txt`. Retired URLs 301 to the closest live page.
 
