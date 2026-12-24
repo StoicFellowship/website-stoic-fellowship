@@ -6949,6 +6949,8 @@ header.special.section-title h2 {
 .num-step ul { list-style: disc; }
 .num-step ol { list-style: decimal; }
 .num-step li { margin: 0 0 0.35em 0; padding-left: 0.15em; }
+.num-step li[id] { scroll-margin-top: 150px; }
+.num-step li > ul { margin-top: 0.35em; }
 .num-step a { color: #66023c; }
 .num-step strong { font-weight: 700; }
 .num-step em { font-style: italic; }
