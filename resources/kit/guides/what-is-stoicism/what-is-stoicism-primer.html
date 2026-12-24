@@ -21,8 +21,10 @@
   <section id="banner"></section>
 
   <!-- Generated from tsf-what-is-stoicism.md. Edit that content file and rebuild; don't edit this page by hand. -->
-  <header class="special container page-title">
+  <header class="special container page-title osl-title">
+    <p class="osl-kicker">The Stoic Fellowship Meeting Guide · Getting Started</p>
     <h1>Meeting Primer: What Is Stoicism?</h1>
+    <p class="osl-sub">An optional read-ahead and quick reference, about 10 minutes</p>
   </header>
 
   <article class="osl-doc" id="osl-doc">
@@ -32,8 +34,7 @@
       <span class="osl-copy-status" id="osl-copy-status" role="status" aria-live="polite"></span>
       <p class="osl-tools-note">Facilitators: copy this primer into your event page, email, newsletter, or group chat. Links come along with it.</p>
     </div>
-    <p><em>An optional read-ahead and quick reference, about 10 minutes</em></p>
-<p>The Stoic Fellowship Meeting Guide · Getting Started</p>
+    <p class="osl-hook">Can you have a good life on a bad day?</p>
 <p><strong>Guiding Question: What would it mean to live well, whatever happens to you?</strong></p>
 <div class="osl-box"><h2>At the Meeting</h2>
 <ul>
@@ -153,6 +154,8 @@
 
 An optional read-ahead and quick reference, about 10 minutes
 
+Can you have a good life on a bad day?
+
 The Stoic Fellowship Meeting Guide · Getting Started
 
 Guiding Question: What would it mean to live well, whatever happens to you?
@@ -232,7 +235,13 @@ Before the meeting, think about which of the three practices might suit you. Car
         var text = document.getElementById('osl-plain').textContent;
         var doc = document.getElementById('osl-doc').cloneNode(true);
         var t = doc.querySelector('.osl-tools'); if (t) t.remove();
-        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' + doc.innerHTML;
+        // Copied order: title, subtitle, hook (block quote), series line, then the primer
+        var hk = doc.querySelector('.osl-hook'), hook = hk ? hk.innerHTML : ''; if (hk) hk.remove();
+        var kick = document.querySelector('.page-title .osl-kicker'), sub = document.querySelector('.page-title .osl-sub');
+        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' +
+          (sub ? '<p><em>' + sub.textContent + '</em></p>' : '') +
+          (hook ? '<blockquote><p><strong>' + hook + '</strong></p></blockquote>' : '') +
+          (kick ? '<p><em>' + kick.textContent + '</em></p>' : '') + doc.innerHTML;
         function done(ok) { status.textContent = ok ? 'Copied. Paste it wherever you announce the meeting.' : 'Copy didn’t work here. Select the text and copy it instead.'; setTimeout(function () { status.textContent = ''; }, 6000); }
         try {
           if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
