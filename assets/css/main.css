@@ -7187,6 +7187,13 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 .guide-search[hidden], .guide-jump[hidden], .guide-group[hidden], .guide-tile[hidden] { display: none; }
 .guide-search-status { min-height: 1.5em; margin: 0.6em 0 0 0; font-family: 'Public Sans', sans-serif; font-size: 15px; letter-spacing: normal; text-align: center; color: #4a5563; }
 
+/* Book Clubs: square covers on the book cards */
+#run-paths .pillar-card > .book-cover { flex: 0 0 auto; display: block; width: 148px; margin: 0 auto 1.1em auto; border: 0; border-radius: 14px; box-shadow: 0 1px 2px rgba(23, 32, 43, 0.12), 0 6px 16px rgba(23, 32, 43, 0.16); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.book-cover img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(23, 32, 43, 0.1); }
+#run-paths .pillar-card > .book-cover:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(23, 32, 43, 0.14), 0 10px 22px rgba(23, 32, 43, 0.2); }
+.book-cover:focus-visible { outline: 2px solid #66023c; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { #run-paths .pillar-card > .book-cover { transition: none; } #run-paths .pillar-card > .book-cover:hover { transform: none; } }
+
 /* Book Clubs: reading schedules */
 .book-section { max-width: 52em; margin: 2.5em auto 0 auto; padding: 0 1em; font-family: 'Public Sans', sans-serif; font-size: 16px; line-height: 1.55; letter-spacing: normal; color: #17202b; scroll-margin-top: 130px; }
 .book-section h2 { margin: 0 0 0.4em 0; font-family: 'Archivo', sans-serif; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b; }
