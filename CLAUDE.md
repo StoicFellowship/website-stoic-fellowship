@@ -113,6 +113,7 @@ Rules:
 - `/resources/facilitators` has four cards (Meeting Guides, Roundtable, Podcast, Interviews) and a short list of how-to and event guides.
 - `/meeting-guides` is the hub for what to run: `/first-year` (The First Year, new stoas), `/on-stoic-living` (established stoas), `#choose` (Meeting Topics: every guide by topic, with keyword search, on the same page) and `/book-clubs`.
 - Meeting Topics search (`assets/js/guide-search.js`) matches a guide's title, question, reading, group, and the `data-keywords` on its tile. Give every new guide tile everyday keywords.
+- A topic card names matching book club chapters in a `.sc-book` line under its reading. When a topic comes up in a book club but has no guide here, write one with its own short reading; don’t copy the chapter guide.
 - `/book-clubs` has a page per book (`/book-clubs/<book>`) with a reading schedule. Chapter guides are in `resources/kit/guides/<book>-book/NN-<slug>/` (*What Is Stoicism?*, *Breakfast with Seneca*, *How to Be a Stoic*). When a chapter guide is added, change its row in the schedule from the related guide to the chapter guide.
 - Topic Ideas (`/topics`) is retired; its meeting formats are on `/run#formats`.
 - The First Year and On Stoic Living guide cards are copies of the cards on `/meeting-guides`. Change a guide's card in both places.
