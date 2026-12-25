@@ -277,7 +277,7 @@ function buildClusterMarker(group) {
   el.innerHTML = discSvg(
     style,
     34,
-    `<text x="12" y="16" text-anchor="middle" font-family="Dosis, sans-serif" font-size="11" font-weight="700" fill="${style.ink}">${count}</text>`,
+    `<text x="12" y="16" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="700" fill="${style.ink}">${count}</text>`,
     parts.join(', ')
   )
 

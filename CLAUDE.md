@@ -135,6 +135,12 @@ Rules:
 
 **Not published:** `CLAUDE.md`, `README.md`, `future.md` are stripped by the Netlify build command (see `netlify.toml`).
 
+## Fonts and Text Sizes
+
+Two fonts, chosen by Mike in 2026-12, self-hosted in `assets/fonts/`: **Lora** for headings of 24px and up, **Public Sans** for everything else (body, menu, buttons, labels, card titles). Dosis is only for the THE STOIC FELLOWSHIP wordmark and tagline in the header. Don't add other fonts.
+
+Sizes come from the seven `--text-*` variables at the top of `assets/css/main.css` (13, 15, 17, 20, 24, 32, 44px). Use those and `--font-heading` / `--font-body` instead of new values. Only small capitals get letter-spacing. `embed/map.html` keeps its own copy of the map popup sizes.
+
 ## Key Files
 
 - `assets/js/headerFooter.js` / `headerFooterChild.js` — injects the shared nav and footer into every page

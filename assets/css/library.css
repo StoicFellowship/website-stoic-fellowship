@@ -2,8 +2,6 @@
    wrapper scripts/build-library.js puts around the page between the site's
    header and footer. Bump VERSION in that script when this file changes. */
 
-/* The site's two fonts: Lora for headings of about 22px and up, Public Sans for everything else */
-@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('../fonts/lora-latin-wght-normal.woff2') format('woff2'); }
 /* Greek letters only, so the browser fetches these just for pages that need them */
 @font-face { font-family: 'Noto Serif Greek'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/noto-serif-greek-400-normal.woff2') format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
 @font-face { font-family: 'Noto Serif Greek'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/noto-serif-greek-ext-400-normal.woff2') format('woff2'); unicode-range: U+1F00-1FFF; }
