@@ -2049,7 +2049,7 @@ header.special.page-title > h2 {
 
 /* Section-level heading (h2). Sized clearly smaller than the page's own
    h1 title (2em, bold) above it, so the hierarchy reads correctly:
-   page title > section title > author-section-title > body text. */
+   page title > section title > body text. */
 h2.section-title {
   font-family: var(--font-heading);
   font-size: var(--text-section);
@@ -2216,10 +2216,6 @@ header.special.section-title {
   text-align: center;
 }
 
-/* Two evenly spaced rows of author cards on the Study page */
-#primary-texts .row.author-row { margin: 0 0 var(--card-gap) calc(-1 * var(--card-gap)); }
-#primary-texts .row.author-row > * { padding: 0 0 0 var(--card-gap); }
-
 .card header { margin-bottom: 0.6em; }
 .card h3 { margin: 0; }
 .card > p:not(.card-label) { flex: 1 0 auto; max-width: 30em; margin: 0 0 1.4em 0; }
@@ -2236,8 +2232,6 @@ header.special.section-title {
 @media screen and (max-width: 736px) {
   .cards { grid-template-columns: minmax(0, 1fr); }
   .cards-center { --per-row: 1; }
-  #primary-texts .row.author-row { margin-bottom: 0; }
-  #primary-texts .row.author-row > * { margin-bottom: var(--card-gap); }
 }
 
 .section-buttons { text-align: center; }
@@ -5074,94 +5068,6 @@ input[type='file'] {
   word-break: break-word;
 }
 
-/* Resources page: section subtitles above each author-card grid */
-.author-section-title {
-  color: var(--color-heading);
-  font-family: var(--font-heading);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  font-size: var(--text-heading);
-  letter-spacing: normal;
-  margin: 0 0 1.5em 0;
-}
-
-.author-section-title i {
-  color: #66023c;
-}
-
-/* Study page: Primary Texts / Modern Texts */
-.section-heading-row {
-  margin: 0 0 1.5em 0;
-  text-align: center;
-}
-
-.section-heading-row .author-section-title {
-  margin: 0;
-  font-size: var(--text-section);
-  font-weight: 700;
-}
-
-.section-tagline {
-  margin: 0.35em 0 0 0;
-  text-align: center;
-}
-
-/* Resources page: a row of author cards. On wide viewports the row lays
-   its cards out side by side (the site's float-based .row/.Nu grid) and
-   every card in the row should share the row's tallest height, with the
-   quote pinned to the bottom (see .author-quote's auto top margin) and
-   the extra space absorbed above it. On narrow viewports the cards stack
-   to one column and should each be only as tall as their own content, so
-   this overrides the grid's float layout with flex instead, which
-   naturally does both: align-items: stretch equalizes height only among
-   items sharing a row, and a single wrapped item just sizes to itself. */
-.row.author-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  /* Keep the grid's existing left margin/padding pair (set elsewhere, per
-     breakpoint) for the horizontal gutter between side-by-side cards --
-     it works fine here since it's a border-box percentage-width trick,
-     not something flex needs to redo. Also keep the grid's existing
-     negative top margin: it's what cancels this row's own children's
-     top padding, so the row sits flush under whatever precedes it
-     (a heading, or the previous row) instead of adding a second gap on
-     top of margin-bottom below. Overriding it to 0 (an earlier attempt)
-     was the bug: margin-bottom(N) from one row and margin-top(0) on the
-     next no longer collapse against each other, so the next row's own
-     child padding-top(N) added a *second* N-sized gap on top of the
-     first, making the vertical gap between rows read as roughly double
-     the horizontal gap between cards. Leaving margin-top as-is lets
-     margin-bottom(N) collapse against the next row's margin-top(-N) to
-     a net zero between the row boxes, so the only visible gap is that
-     next row's own child padding-top(N) -- exactly matching the
-     horizontal gutter. */
-  margin-bottom: 50px;
-}
-
-.row.author-row:before,
-.row.author-row:after {
-  display: none;
-}
-
-.row.author-row > * {
-  float: none;
-}
-
-@media screen and (max-width: 1680px) {
-  .row.author-row {
-    margin-bottom: 40px;
-  }
-}
-
-@media screen and (max-width: 980px) {
-  .row.author-row {
-    margin-bottom: 30px;
-  }
-}
-
 /* Resources page: author cards (one card per author, multiple works listed) */
 .author-card {
   text-align: left;
@@ -5241,9 +5147,8 @@ input[type='file'] {
   margin: 0;
   /* Tight top/bottom padding so multiple books in one card read as a
      single, cohesive list rather than a series of loosely related
-     rows -- the header above and the quote below (each with more
-     breathing room, see .author-card-head and .author-quote) are what
-     should visually separate, not the books from each other. */
+     rows -- the header above (see .author-card-head) is what should
+     visually separate, not the books from each other. */
   padding: 0.15em 0;
 }
 
@@ -5304,28 +5209,6 @@ input[type='file'] {
 
 .author-card .works .work-link:after {
   content: ' \2192';
-}
-
-.author-card .author-quote {
-  margin: auto 0 0 0;
-  /* A minimum gap above the quote even when the auto top margin has
-     nothing extra to distribute (a card that isn't being stretched
-     taller by a sibling), so the quote still reads as its own section
-     rather than crowding the last book. */
-  padding: 0.75em 0 0 0;
-  border: 0;
-  font-style: italic;
-  font-size: var(--text-body);
-  line-height: 1.4em;
-  color: #555;
-}
-
-.author-card .author-quote:before {
-  content: '\201C';
-}
-
-.author-card .author-quote:after {
-  content: '\201D';
 }
 
 /* Resources page: Logic / Physics / Ethics reading lists */

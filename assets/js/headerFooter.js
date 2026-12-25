@@ -27,7 +27,7 @@ class HeaderTemplate extends HTMLElement {
             <li><a href="/resources/facilitators">Facilitator Resources</a></li>
             <li><a href="/resources/stoicism-101">Stoicism 101</a></li>
             <li><a href="/library">Library</a></li>
-            <li><a href="/resources/study">Books &amp; Articles</a></li>
+            <li><a href="/resources/books-and-articles">Books &amp; Articles</a></li>
             <li><a href="/resources/practice">Exercises &amp; Courses</a></li>
           </ul>
         </li>

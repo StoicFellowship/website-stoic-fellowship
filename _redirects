@@ -10,14 +10,18 @@
 /start-a-stoa  /start  301
 
 # Resources page renamed from /resources/stoicism-resources
-/resources/stoicism-resources  /resources/study  301
+/resources/stoicism-resources  /resources/books-and-articles  301
 
 # Resources page split into four pages (Facilitators/Study/Practice/Organizations);
 # /resources itself is a landing page again (resources/index.html, 2026-12).
 
+# Books & Articles page renamed from /resources/study (2026-12); the ancient texts are in /library
+/resources/study  /resources/books-and-articles  301
+/resources/study.html  /resources/books-and-articles  301
+
 # The four Resources pages moved into /resources/ (2026-11 file reorg)
-/resources-study  /resources/study  301
-/resources-study.html  /resources/study  301
+/resources-study  /resources/books-and-articles  301
+/resources-study.html  /resources/books-and-articles  301
 /resources-practice  /resources/practice  301
 /resources-practice.html  /resources/practice  301
 /resources-facilitators  /resources/facilitators  301

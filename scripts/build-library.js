@@ -29,7 +29,7 @@ const OUT = path.join(ROOT, 'library')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
 const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
 const SITE = 'https://www.stoicfellowship.com'
-const VERSION = '11' // bump when library.css or library.js changes (they are cached for hours)
+const VERSION = '12' // bump when library.css or library.js changes (they are cached for hours)
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
 const { authors, works, related } = readJson('library.json')
@@ -172,7 +172,7 @@ ${reading === undefined ? '' : `    <script src="/assets/js/library.js?v=${VERSI
 `
 }
 // The site's visitor statistics, copied from an existing page so there is one source for it
-const MATOMO = (/ *<!-- Matomo -->[\s\S]*?<!-- End Matomo Code -->/.exec(fs.readFileSync(path.join(ROOT, 'resources/study.html'), 'utf8')) || [''])[0]
+const MATOMO = (/ *<!-- Matomo -->[\s\S]*?<!-- End Matomo Code -->/.exec(fs.readFileSync(path.join(ROOT, 'resources/books-and-articles.html'), 'utf8')) || [''])[0]
 
 function inner({ author, work, chapterId, book, steps, heading, main, tools = '', nav = '', attrs = '' }) {
   return `      <main class="shell">
@@ -346,10 +346,14 @@ const workLine = (x) => {
   return `<li><a href="/library/${w.id}">${esc(w.name)}</a><small>${esc(w.blurb)}</small></li>`
 }
 
+// A favorite line. "to" is its place in the library, though the wording may be from a translation we don't have
+const quote = ({ quote: q }) =>
+  q ? `<blockquote><p>“${esc(q.text)}”</p><cite><a href="/library/${q.to}">${esc(q.name)}</a>, ${esc(q.credit)}</cite></blockquote>` : ''
+
 const authorPage = (a) =>
   indexPage({
     url: a.id, author: a, steps: [['Library', ''], [a.name]], heading: a.name, title: `${a.name} | The Stoic Fellowship Library`, description: a.bio[0],
-    main: `<div class="idx"><p class="soft">${esc(a.dates)}</p>${a.bio.map((t) => `<p>${esc(t)}</p>`).join('')}<h2>Works</h2><ul class="works">${a.works
+    main: `<div class="idx"><p class="soft">${esc(a.dates)}</p>${quote(a)}${a.bio.map((t) => `<p>${esc(t)}</p>`).join('')}<h2>Works</h2><ul class="works">${a.works
       .map((x) => workLine(x))
       .join('')}</ul><p class="soft">More about ${esc(a.name)}: <a href="${esc(a.more.url)}">${esc(a.more.name)}</a></p></div>`,
   })

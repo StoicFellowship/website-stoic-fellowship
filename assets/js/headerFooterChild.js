@@ -42,7 +42,7 @@ class HeaderTemplateChild extends HTMLElement {
                   <a href='/library'>Library</a>
                 </li>
                 <li>
-                  <a href='/resources/study'>Books &amp; Articles</a>
+                  <a href='/resources/books-and-articles'>Books &amp; Articles</a>
                 </li>
                 <li>
                   <a href='/resources/practice'>Exercises &amp; Courses</a>

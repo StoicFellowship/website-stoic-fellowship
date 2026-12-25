@@ -128,6 +128,9 @@ html:not(.lib-many) .lib .who { display: none; }
 .lib .idx { max-width: 68ch; margin-top: 18px; }
 .lib .idx > p { margin: 0 0 16px; }
 .lib .idx > .works + p { margin-top: 18px; }
+.lib .idx blockquote { margin: 0 0 22px; padding: 2px 0 2px 18px; border-left: 3px solid var(--plum); font-style: normal; }
+.lib .idx blockquote p { margin: 0; font: 500 21px/1.5 Lora, 'Noto Serif Greek', Georgia, serif; }
+.lib .idx blockquote cite { display: block; margin-top: 6px; font-size: 15px; font-style: normal; color: var(--soft); }
 .lib .idx h2 { font-size: 24px; margin: 30px 0 8px; }
 .lib .works li { border-top: 1px solid var(--line); padding: 14px 0; font-weight: 700; font-size: 18px; }
 .lib .works small { display: block; font-weight: 400; font-size: 15.5px; line-height: 1.5; margin-top: 2px; }

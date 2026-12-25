@@ -44,13 +44,13 @@ The Netlify build command runs `scripts/build-stoic-groups.js`, which queries th
 
 Copyright-free translations with numbered sections, side-by-side comparison, and a link and citation for every section. Also generated at build time: `scripts/build-library.js` writes the whole `library/` folder (gitignored) and, on Netlify, adds its pages to `sitemap.xml`.
 - Preview locally: `node scripts/build-library.js` (no credentials needed).
-- **To change words or add texts, edit `scripts/library/`, never `library/`.** `library.json` = philosophers (`authors`), bios, works, translations (first in the list is the one shown by default), related passages, "About these texts". `texts/<work>.json` = the texts, one list of sections per translation. A chapter listed in `books` but missing from `chapters` shows as "Coming soon". `books` holds chapter titles, or just the number of chapters where they have none; `titles` does the same for works without books (letters, lectures).
+- **To change words or add texts, edit `scripts/library/`, never `library/`.** `library.json` = philosophers (`authors`), bios, works, translations (first in the list is the one shown by default), related passages, "About these texts", and an optional `quote` shown on the philosopher's page. `texts/<work>.json` = the texts, one list of sections per translation. A chapter listed in `books` but missing from `chapters` shows as "Coming soon". `books` holds chapter titles, or just the number of chapters where they have none; `titles` does the same for works without books (letters, lectures).
 - `"continuous": true` in `library.json` marks works cited by book and section alone (Cicero, Diogenes Laertius). Their sections run through the whole book, and a chapter's id is the number of its first section: chapter `1.15` with three sections is On Duties 1.15–17, at `/library/on-duties/1/15`. Only some books need be present (On Ends 3 and 4).
 - All translations of a chapter must have the same number of sections (the Greek or Latin numbering); the build fails if they don't. An empty section (`""`) is a number missing from the original. The Meditations are one page per book, with the chapters as sections. Musonius has no standard section numbers (see "About these texts" on his page).
 - Addresses: `/library/<author>`, `/library/<work>`, `/library/discourses/<book>/<chapter>#<section>`, `/library/enchiridion/<chapter>#<section>` (the other works follow the same two patterns). **These get cited: never change them without a 301.**
 - The front page (`/library`) is an ordinary page: `page-title`, then a card per philosopher, with no `library.css`. Every card has the same "Life and Works" button to the philosopher's page; works without text are listed as "Coming soon". Four philosophers sit four to a row; with five or six, the cards and the reader's menu both switch to three to a row. Cicero and Diogenes Laertius weren't Stoics; only the works and books about Stoic ideas are included (Mike's choice). Call them philosophers, not authors, on the page (Epictetus didn't write his books down); `authors` in the code and data is only an internal name. Every page below it is the reader, with its own layout.
 - Page styles are in `assets/css/library.css` (scoped to `.lib`), behavior in `assets/js/library.js`. Bump `VERSION` in the build script when either changes (cached 4h).
-- Texts come from Wikisource (proofread pages), stoics.com (Basore's 1928–1935 Loeb translation of Seneca's essays, corrected against scans of volumes 1 and 3; US copyright not renewed), Standard Ebooks (Stewart's older one), Perseus (Greek and Latin, Miller's On Duties and Hicks's Diogenes, CC BY-SA 4.0: keep the credit), LacusCurtius (Rackham's On Ends and On the Nature of the Gods, corrected against scans), Loeb scans (Rackham's Stoic Paradoxes and On Fate; US copyright of the 1933 and 1942 volumes not renewed), the 1807 Carter scan, and Lutz's 1947 Musonius (US copyright not renewed; use only the 1947 text, not Yale's 2020 edition). Don't call a translation "newest"; newer copyrighted ones exist. Arabic numerals only.
+- Texts come from Wikisource (proofread pages), stoics.com (Basore's 1928–1935 Loeb translation of Seneca's essays, corrected against scans of volumes 1 and 3; US copyright not renewed), Standard Ebooks (Stewart's older one), Perseus (Greek and Latin, Miller's On Duties and Hicks's Diogenes, CC BY-SA 4.0: keep the credit), LacusCurtius (Rackham's On Ends and On the Nature of the Gods, corrected against scans), Loeb scans (Rackham's Stoic Paradoxes and On Fate; King's 1927 Tusculan Disputations; US copyright of the 1933 and 1942 volumes not renewed), the 1807 Carter scan, and Lutz's 1947 Musonius (US copyright not renewed; use only the 1947 text, not Yale's 2020 edition). Don't call a translation "newest"; newer copyrighted ones exist. Arabic numerals only.
 
 ## Forms & Backend
 
@@ -88,7 +88,7 @@ Some volunteer applications were reported failing / not appearing in Notion (all
 
 ```
 resources/
-├── study.html  practice.html  facilitators.html  organizations.html   (Resources menu pages)
+├── books-and-articles.html  practice.html  facilitators.html  organizations.html   (Resources menu pages)
 ├── stoicism-101.html  stoicism-101.mp3                              (newcomer summary + audio)
 ├── 24-stoic-spiritual-exercises.pdf
 ├── on-stoic-living/   on-stoic-living.pdf, on-stoic-living.epub   (the full book; stable names, no year or "proof" in them, so links never change when a new export replaces the file)
@@ -121,7 +121,7 @@ Rules:
 - **Outside readings can use short links** (`/reading/<slug>`, 302s in `_redirects`), so a printed QR code survives a moved article: change the address in `_redirects`, not the guide.
 
 **Facilitator pages (reorganized 2026-12-24)** — each page has one job:
-- **Menus** are in `assets/js/headerFooter.js` and its twin `headerFooterChild.js`: change both. `/resources` (`resources/index.html`) is the landing page for the Resources menu, with one card for each menu item in the same order: Facilitator Resources first (our main audience), then Stoicism 101, Library, Books & Articles (`/resources/study`), Exercises & Courses (`/resources/practice`). Stoic Organizations is under About but keeps its address. The podcast is about running a stoa, so it's on Facilitator Resources, not in the menu.
+- **Menus** are in `assets/js/headerFooter.js` and its twin `headerFooterChild.js`: change both. `/resources` (`resources/index.html`) is the landing page for the Resources menu, with one card for each menu item in the same order: Facilitator Resources first (our main audience), then Stoicism 101, Library, Books & Articles (`/resources/books-and-articles`), Exercises & Courses (`/resources/practice`). Stoic Organizations is under About but keeps its address. The podcast is about running a stoa, so it's on Facilitator Resources, not in the menu.
 - `/run` is how to lead a meeting. It points to Meeting Guides and Facilitator Resources.
 - `/resources/facilitators` has four cards (Meeting Guides, Roundtable, Podcast, Interviews) and a short list of how-to and event guides.
 - `/meeting-guides` is the hub for what to run: `/first-year` (The First Year, new stoas), `/on-stoic-living` (established stoas), `#choose` (Meeting Topics: every guide by topic, with keyword search, on the same page) and `/book-clubs`.
@@ -177,7 +177,7 @@ One look for every page. Use these pieces instead of new ones; the variables are
 
 ## Spanish Pages
 
-The only live Spanish page is `/es/recursos-estoicos.html` (linked from `/resources/study`). If updating that page, check the Spanish one too. The other Spanish pages were retired to `/archive/es/` in 2026-12 and redirect to their English counterparts.
+The only live Spanish page is `/es/recursos-estoicos.html` (linked from `/resources/books-and-articles`). If updating that page, check the Spanish one too. The other Spanish pages were retired to `/archive/es/` in 2026-12 and redirect to their English counterparts.
 
 ---
 
