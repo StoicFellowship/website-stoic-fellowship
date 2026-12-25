@@ -67,6 +67,19 @@
 .lib .chs b { color: var(--plum); }
 .lib .chs.ranges a { grid-template-columns: 74px minmax(0, 1fr); }
 .lib .chs.ranges b { white-space: nowrap; }
+/* Chapters grouped under headings that open and close: the numbers line up with the plain rows around them */
+.lib .parts .chs { margin: 0; }
+.lib .parts .chs.ranges a { grid-template-columns: 79px minmax(0, 1fr); }
+.lib .parts summary { display: grid; grid-template-columns: 79px minmax(0, 1fr) 18px; align-items: center; gap: 6px; padding: 7px 6px; border-radius: 6px; cursor: pointer; list-style: none; }
+.lib .parts summary::-webkit-details-marker { display: none; }
+.lib .parts summary b { color: var(--plum); white-space: nowrap; }
+.lib .parts summary::after { content: ''; width: 8px; height: 8px; margin: -4px 0 0 3px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.lib .parts details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.lib .parts summary:hover { background: var(--tint); }
+.lib .parts details .chs { margin: 2px 0 10px 12px; }
+#lib-menu .parts { margin-bottom: 12px; }
+#lib-menu .parts details { border: 0; }
+#lib-menu .parts summary { font-weight: 400; padding: 7px 6px; }
 .lib .chs .off, .lib .chs .off b { color: #5d6773; }
 .lib .chs a:hover { background: var(--tint); }
 .lib .chs a[aria-current], .lib .chs a[aria-current] b { background: var(--plum); color: #fff; }
@@ -136,6 +149,9 @@ html:not(.lib-many) .lib .who { display: none; }
 .lib .works small { display: block; font-weight: 400; font-size: 15.5px; line-height: 1.5; margin-top: 2px; }
 .lib .idx .chs a, .lib .idx .chs .off { padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 0; grid-template-columns: 48px minmax(0, 1fr); }
 .lib .idx .chs.ranges a { grid-template-columns: 84px minmax(0, 1fr); }
+.lib .idx .parts { border-bottom: 1px solid var(--line); }
+.lib .idx .parts .chs.ranges a { grid-template-columns: 92px minmax(0, 1fr); }
+.lib .idx .parts summary { grid-template-columns: 92px minmax(0, 1fr) 18px; padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 0; }
 
 .lib .about { border-top: 4px solid var(--plum); padding: 18px var(--pad) 48px; font-size: 15px; line-height: 1.55; color: var(--soft); }
 .lib .about h2 { font-size: 24px; }

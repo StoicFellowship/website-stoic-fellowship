@@ -29,7 +29,7 @@ const OUT = path.join(ROOT, 'library')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
 const SITEMAP_HOST = 'https://stoicfellowship.com'
 const SITE = 'https://stoicfellowship.com'
-const VERSION = '12' // bump when library.css or library.js changes (they are cached for hours)
+const VERSION = '13' // bump when library.css or library.js changes (they are cached for hours)
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
 const { authors, works, related } = readJson('library.json')
@@ -77,10 +77,14 @@ function chapters(w) {
 // A book is a list of chapter titles, or just the number of chapters if they have none
 const titles = (b) => (typeof b === 'number' ? Array(b).fill('') : b)
 
+// The name shown on pages and in menus. Citations use the plain name: "Lives of the Eminent Philosophers 7.1"
+const fullName = (w) => w.title || w.name
 const listClass = (w) => (w.continuous ? 'chs ranges' : 'chs') // ranges (1.15–17) need a wider first column
 function chapterList(w, book, current) {
-  return chapters(w)
-    .filter((c) => !book || c.book === book)
+  return chapterRows(w, current, chapters(w).filter((c) => !book || c.book === book))
+}
+function chapterRows(w, current, rows) {
+  return rows
     .map((c) => {
       const inner = `<b>${c.ready ? label(w, c.id) : c.id}</b><span>${esc(c.title)}</span>`
       return c.ready
@@ -88,6 +92,23 @@ function chapterList(w, book, current) {
         : `<li><span class="off" title="${SOON}">${inner}</span></li>`
     })
     .join('')
+}
+
+// The chapters of a work with "parts" in library.json, grouped under a heading that opens and closes.
+// "from" is the part's first chapter. A part of one chapter is a plain link.
+function partList(w, current) {
+  const all = chapters(w)
+  const starts = w.parts.map((p) => all.findIndex((c) => c.id === p.from))
+  const end = (c) => firstSection(w, c.id) + sectionCount(w, c.id) - 1
+  return `<div class="parts">${w.parts
+    .map((p, i) => {
+      const rows = all.slice(starts[i], starts[i + 1])
+      const list = `<ol class="${listClass(w)}">${chapterRows(w, current, rows)}</ol>`
+      if (rows.length === 1) return list
+      const open = rows.some((c) => c.id === current) ? ' open' : ''
+      return `<details${open}><summary><b>${p.from}–${end(rows[rows.length - 1])}</b><span>${esc(p.name)}</span></summary>${list}</details>`
+    })
+    .join('')}</div>`
 }
 
 // ---------- Page parts ----------
@@ -102,16 +123,17 @@ function menu(author, work, chapterId, book) {
     .map((x) => {
       if (!x.work) return `<p class="soon"><b>${esc(x.name)}</b><small>${SOON}</small></p>`
       const w = works[x.work]
-      if (many && w !== work) return `<p class="other"><a href="/library/${w.id}">${esc(w.name)}</a></p>`
+      if (many && w !== work) return `<p class="other"><a href="/library/${w.id}">${esc(fullName(w))}</a></p>`
       const nums = bookNumbers(w)
       const on = (work === w && book) || nums[0]
-      const body = nums.length
+      const body = w.parts ? partList(w, work === w ? chapterId : '')
+        : nums.length
         ? `<div class="books">${nums
             .map((n) => `<a href="/library/${w.id}/${n}" data-book="${n}"${n === on ? ' aria-current="true"' : ''}>Book ${n}</a>`)
             .join('')}</div>` +
           nums.map((n) => `<ol class="${listClass(w)}" data-list="${n}"${n === on ? '' : ' hidden'}>${chapterList(w, n, work === w ? chapterId : '')}</ol>`).join('')
         : `<ol class="${listClass(w)}">${chapterList(w, 0, work === w ? chapterId : '')}</ol>`
-      return `<details${work === w ? ' open' : ''}><summary>${esc(w.name)}</summary>${body}</details>`
+      return `<details${work === w ? ' open' : ''}><summary>${esc(fullName(w))}</summary>${body}</details>`
     })
     .join('\n      ')
   return `<nav id="lib-menu" aria-label="Library">
@@ -283,8 +305,8 @@ function chapterPage(w, list, at) {
 ${rel}        <div class="foot">${step(at - 1, 'prev', '', true)}${step(at + 1, 'next', '', true)}</div>
         <div id="lib-pop" role="dialog" aria-labelledby="lib-pt" hidden><div class="ph"><h2 id="lib-pt"></h2><button type="button" id="lib-px">Close</button></div><div class="cp"><b>Link</b><button type="button" data-copy="lib-pu">Copy</button><span id="lib-pu"></span></div><div class="cp"><b>Citation</b><button type="button" data-copy="lib-pc">Copy</button><span id="lib-pc"></span></div></div>`
 
-  const steps = [['Library', ''], [author.name, author.id], [w.name, w.id]]
-  if (c.book) steps.push([`Book ${c.book}`, `${w.id}/${c.book}`])
+  const steps = [['Library', ''], [author.name, author.id], [fullName(w), w.id]]
+  if (c.book && !w.parts) steps.push([`Book ${c.book}`, `${w.id}/${c.book}`])
   steps.push([no])
   const opening = plain(data.texts[t0.id].join(' '))
   return {
@@ -317,16 +339,19 @@ function workPages(w) {
   const size = (rows) =>
     w.continuous ? `${rows.reduce((sum, c) => sum + sectionCount(w, c.id), 0)} sections` : `${rows.length} ${rows.length === 1 ? 'chapter' : 'chapters'}`
   const books = bookNumbers(w).map((n) => [n, size(chapters(w).filter((c) => c.book === n))])
-  const main = books.length
+  const main = w.parts ? partList(w)
+    : books.length
     ? `<ul class="works">${books.map(([n, size]) => `<li><a href="/library/${w.id}/${n}">Book ${n}</a><small>${size}</small></li>`).join('')}</ul>`
     : `<ol class="${listClass(w)}">${chapterList(w, 0)}</ol>`
   const pages = [
     indexPage({
-      url: w.id, author, work: w, steps: [...base, [w.name]], heading: w.name, title: `${w.name} by ${author.name} | The Stoic Fellowship Library`, description: w.intro,
+      url: w.id, author, work: w, steps: [...base, [fullName(w)]], heading: fullName(w), title: `${fullName(w)} by ${author.name} | The Stoic Fellowship Library`, description: w.intro,
       main: `<div class="idx"><p class="soft">${esc(w.intro)}</p>${main}</div>`,
     }),
   ]
-  books.forEach(([n, size]) => {
+  // A work with parts lists every chapter on its own page, so its book's address shows that same page
+  if (w.parts) books.forEach(([n]) => pages.push({ ...pages[0], url: `${w.id}/${n}` }))
+  else books.forEach(([n, size]) => {
     pages.push(
       indexPage({
         url: `${w.id}/${n}`, author, work: w, book: n, steps: [...base, [w.name, w.id], [`Book ${n}`]], heading: `${w.name}, Book ${n}`,
@@ -343,7 +368,7 @@ function workPages(w) {
 const workLine = (x) => {
   const w = works[x.work]
   if (!w) return `<li>${esc(x.name)}<small>${SOON}</small></li>`
-  return `<li><a href="/library/${w.id}">${esc(w.name)}</a><small>${esc(w.blurb)}</small></li>`
+  return `<li><a href="/library/${w.id}">${esc(fullName(w))}</a><small>${esc(w.blurb)}</small></li>`
 }
 
 // A favorite line. "to" is its place in the library, though the wording may be from a translation we don't have

@@ -894,7 +894,7 @@
       "name": "Lives of the Eminent Philosophers",
       "author": "diogenes-laertius",
       "continuous": true,
-      "blurb": "The lives and teachings of the early Stoics. Book 7.",
+      "blurb": "The lives and teachings of the early Stoics, from Zeno to Chrysippus.",
       "intro": "Book 7 is about the Stoics from Zeno to Chrysippus. Its summary of Stoic logic, ethics and physics is one of the fullest that survive.",
       "texts": [
         {
@@ -941,7 +941,38 @@
         "7.177": "Sphaerus",
         "7.179": "Chrysippus",
         "7.189": "The books of Chrysippus"
-      }
+      },
+      "title": "Lives of the Eminent Philosophers (Book 7)",
+      "parts": [
+        {
+          "from": "7.1",
+          "name": "Zeno"
+        },
+        {
+          "from": "7.160",
+          "name": "Ariston"
+        },
+        {
+          "from": "7.165",
+          "name": "Herillus"
+        },
+        {
+          "from": "7.166",
+          "name": "Dionysius"
+        },
+        {
+          "from": "7.168",
+          "name": "Cleanthes"
+        },
+        {
+          "from": "7.177",
+          "name": "Sphaerus"
+        },
+        {
+          "from": "7.179",
+          "name": "Chrysippus"
+        }
+      ]
     }
   },
   "related": {
