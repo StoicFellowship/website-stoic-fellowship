@@ -142,3 +142,6 @@ Webpack/*
 
 # Stoa pages generated at build time by scripts/build-stoic-groups.js
 stoic-groups/
+
+# Library pages generated at build time by scripts/build-library.js
+/library/

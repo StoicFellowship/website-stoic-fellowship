@@ -1,0 +1,181 @@
+{
+  "authors": [
+    {
+      "id": "seneca",
+      "name": "Seneca",
+      "dates": "c. 4 BCE to 65 CE",
+      "bio": [
+        "Lucius Annaeus Seneca was born in Corduba, Spain, and became one of Rome’s leading writers and statesmen. Exiled to Corsica in 41, he was called back in 49 to tutor the young Nero, and later advised him as emperor.",
+        "In 65 he was accused of joining a plot against Nero and was forced to take his own life. His letters to his friend Lucilius show him working on his own character as much as teaching others."
+      ],
+      "more": {
+        "url": "https://plato.stanford.edu/entries/seneca/",
+        "name": "Stanford Encyclopedia of Philosophy"
+      },
+      "works": [
+        {
+          "name": "Moral Letters"
+        },
+        {
+          "name": "Moral Essays"
+        }
+      ]
+    },
+    {
+      "id": "musonius-rufus",
+      "name": "Musonius Rufus",
+      "dates": "c. 30 to about 100 CE",
+      "bio": [
+        "Gaius Musonius Rufus was born in Volsinii, in Italy, and taught Stoic philosophy in Rome. Epictetus was his most famous student. Nero banished him to the island of Gyaros around 65, and he was exiled again under Vespasian.",
+        "He argued that women should study philosophy just as men do. None of his own writings survive, only lectures and sayings that others recorded."
+      ],
+      "more": {
+        "url": "https://iep.utm.edu/musonius/",
+        "name": "Internet Encyclopedia of Philosophy"
+      },
+      "works": [
+        {
+          "name": "Lectures and Fragments"
+        }
+      ]
+    },
+    {
+      "id": "epictetus",
+      "name": "Epictetus",
+      "dates": "c. 50 to about 135 CE",
+      "bio": [
+        "Epictetus was born in Hierapolis, in what is now Turkey, and was enslaved to Epaphroditus, an official at Nero’s court. He studied with Musonius Rufus, gained his freedom and taught in Rome until philosophers were banished from Italy.",
+        "He then opened a school at Nicopolis, in Greece, and taught there until his death. What we have of his teaching comes to us through his student Arrian."
+      ],
+      "more": {
+        "url": "https://plato.stanford.edu/entries/epictetus/",
+        "name": "Stanford Encyclopedia of Philosophy"
+      },
+      "works": [
+        {
+          "work": "discourses"
+        },
+        {
+          "work": "enchiridion"
+        }
+      ],
+      "about": [
+        "The English texts come from proofread copies on Wikisource: <a href=\"https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments\">Oldfather</a>, <a href=\"https://en.wikisource.org/wiki/Epictetus,_The_Discourses_and_Manual,_together_with_Fragments_of_his_Writings\">Matheson</a>, <a href=\"https://en.wikisource.org/wiki/The_Works_of_Epictetus,_His_Discourses,_in_Four_Books,_the_Enchiridion,_and_Fragments\">Higginson</a> and <a href=\"https://en.wikisource.org/wiki/The_Discourses_of_Epictetus;_with_the_Encheiridion_and_Fragments\">Long</a>. A few copying slips were corrected.",
+        "The Greek is Schenkl&rsquo;s 1916 edition from the <a href=\"https://github.com/PerseusDL/canonical-greekLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>).",
+        "Carter&rsquo;s text follows the fourth edition (London: Rivington, 1807), checked page by page against a scan, with her spelling and capitals. In chapter 47 the printer dropped the word &ldquo;not&rdquo;, restored here in brackets from the <a href=\"https://en.wikisource.org/wiki/All_the_Works_of_Epictetus,_Which_Are_Now_Extant/The_Encheiridion\">1759 printing</a>.",
+        "Carter and Higginson print chapter 29 only in the Discourses (3.15), so it is taken from there.",
+        "Every translation carries the section numbers of the Greek text. Each section start was matched to the Greek by meaning, then checked by a script. The numbers have not been compared with the printed editions."
+      ]
+    },
+    {
+      "id": "marcus-aurelius",
+      "name": "Marcus Aurelius",
+      "dates": "121 to 180 CE",
+      "bio": [
+        "Marcus Aurelius was emperor of Rome from 161 until his death in 180, a reign marked by war and plague.",
+        "The Meditations are notes he wrote to himself, at least partly while on military campaign. In them he thanks his teacher Rusticus for introducing him to Epictetus."
+      ],
+      "more": {
+        "url": "https://plato.stanford.edu/entries/marcus-aurelius/",
+        "name": "Stanford Encyclopedia of Philosophy"
+      },
+      "works": [
+        {
+          "name": "Meditations"
+        }
+      ]
+    }
+  ],
+  "works": {
+    "discourses": {
+      "name": "Discourses",
+      "author": "epictetus",
+      "blurb": "His talks with students, recorded by Arrian. Four books survive.",
+      "intro": "Epictetus’s talks with his students, recorded by Arrian. Four books survive of what were probably eight or more.",
+      "texts": [
+        {
+          "id": "oldfather",
+          "name": "W. A. Oldfather",
+          "short": "Oldfather",
+          "date": "1925"
+        },
+        {
+          "id": "long",
+          "name": "George Long",
+          "short": "Long",
+          "date": "1877"
+        },
+        {
+          "id": "greek",
+          "name": "Greek text",
+          "short": "Greek",
+          "date": "ed. H. Schenkl, 1916",
+          "lang": "grc",
+          "credit": "Greek text, ed. H. Schenkl, 1916",
+          "cite": "Greek text ed. H. Schenkl (1916)"
+        }
+      ]
+    },
+    "enchiridion": {
+      "name": "Enchiridion",
+      "author": "epictetus",
+      "blurb": "A short handbook of 53 chapters, drawn from the Discourses.",
+      "intro": "A short handbook of 53 chapters that Arrian drew from the Discourses. The title means “handbook”.",
+      "texts": [
+        {
+          "id": "oldfather",
+          "name": "W. A. Oldfather",
+          "short": "Oldfather",
+          "date": "1928"
+        },
+        {
+          "id": "matheson",
+          "name": "P. E. Matheson",
+          "short": "Matheson",
+          "date": "1916"
+        },
+        {
+          "id": "higginson",
+          "name": "T. W. Higginson",
+          "short": "Higginson",
+          "date": "1890"
+        },
+        {
+          "id": "long",
+          "name": "George Long",
+          "short": "Long",
+          "date": "1877"
+        },
+        {
+          "id": "carter",
+          "name": "Elizabeth Carter",
+          "short": "Carter",
+          "date": "4th ed., 1807"
+        },
+        {
+          "id": "greek",
+          "name": "Greek text",
+          "short": "Greek",
+          "date": "ed. H. Schenkl, 1916",
+          "lang": "grc",
+          "credit": "Greek text, ed. H. Schenkl, 1916",
+          "cite": "Greek text ed. H. Schenkl (1916)"
+        }
+      ]
+    }
+  },
+  "related": {
+    "discourses/1/1": {
+      "to": "enchiridion/1",
+      "name": "Enchiridion 1",
+      "quote": "“Some things are under our control, while others are not under our control.”",
+      "why": "The handbook opens with the same distinction, in short form."
+    },
+    "enchiridion/1": {
+      "to": "discourses/1/1",
+      "name": "Discourses 1.1",
+      "quote": "“The gods have put under our control only the most excellent faculty of all…”",
+      "why": "The longer discussion of the same distinction, with the examples of Lateranus and Agrippinus."
+    }
+  }
+}
