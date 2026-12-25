@@ -13,8 +13,7 @@
 /resources/stoicism-resources  /resources/study  301
 
 # Resources page split into four pages (Facilitators/Study/Practice/Organizations);
-# old /resources is superseded by /resources/study, its closest successor.
-/resources  /resources/study  301!
+# /resources itself is a landing page again (resources/index.html, 2026-12).
 
 # The four Resources pages moved into /resources/ (2026-11 file reorg)
 /resources-study  /resources/study  301
@@ -60,7 +59,7 @@
 /join.html  /find  301
 /events  /  301
 /events.html  /  301
-/resources.html  /resources/study  301!
+/resources.html  /resources  301!
 
 # Spanish pages archived to /archive/es/ (2026-12), except /es/recursos-estoicos.
 # Accented paths are listed both percent-encoded and as typed.

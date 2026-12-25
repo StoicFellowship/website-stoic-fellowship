@@ -30,40 +30,22 @@ class HeaderTemplateChild extends HTMLElement {
               </ul>
             </li>
             <li class='submenu'>
-              <a href='#'>Resources</a>
+              <a href='/resources'>Resources</a>
               <ul>
                 <li>
-                  <a href='/resources/facilitators'>
-                    For Facilitators
-                  </a>
+                  <a href='/resources/facilitators'>Facilitator Resources</a>
                 </li>
                 <li>
-                  <a href='/library'>
-                    Library
-                  </a>
+                  <a href='/resources/stoicism-101'>Stoicism 101</a>
                 </li>
                 <li>
-                  <a href='/resources/study'>
-                    For Study
-                  </a>
+                  <a href='/library'>Library</a>
                 </li>
                 <li>
-                  <a href='/resources/practice'>
-                    For Practice
-                  </a>
+                  <a href='/resources/study'>Books &amp; Articles</a>
                 </li>
                 <li>
-                  <a href='/resources/stoicism-101'>
-                    Stoicism 101
-                  </a>
-                </li>
-                <li>
-                  <a href='/resources/organizations'>
-                    Stoic Organizations
-                  </a>
-                </li>
-                <li>
-                  <a href="https://stoicfellowship.substack.com/podcast" target="_blank">Podcast</a>
+                  <a href='/resources/practice'>Exercises &amp; Courses</a>
                 </li>
               </ul>
             </li>
@@ -75,6 +57,9 @@ class HeaderTemplateChild extends HTMLElement {
                 </li>
                 <li>
                   <a href='/team'>Team</a>
+                </li>
+                <li>
+                  <a href='/resources/organizations'>Stoic Organizations</a>
                 </li>
                 <li>
                   <a href='/contact'>Contact Us</a>

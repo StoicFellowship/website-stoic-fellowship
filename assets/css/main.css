@@ -2752,7 +2752,9 @@ table.default thead {
    Two sizes, set only here. The space around the words looks equal on all four
    sides: capitals leave empty room above and below them inside their line, so
    the top and bottom padding is a smaller number than the sides.
-   Regular: 44px high, the recommended touch size. Small: 36px high. */
+   Regular: 44px high, the recommended touch size. Small: 36px high.
+   Two looks: filled maroon is the main action. Outlined maroon (.small and
+   .alt) is a lesser one, or one repeated many times on a page. */
 
 input[type='button'],
 input[type='submit'],
@@ -2770,9 +2772,9 @@ input[type='reset'],
     background-color 0.2s ease-in-out;
   transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out,
     background-color 0.2s ease-in-out;
-  background: none;
-  border: solid 1px;
-  color: inherit;
+  background: #66023c;
+  border: solid 1px #66023c;
+  color: #fff;
   cursor: pointer;
   display: inline-block;
   font-size: var(--text-small);
@@ -2796,27 +2798,11 @@ input[type='button']:hover,
 input[type='submit']:hover,
 input[type='reset']:hover,
 .button:hover {
-  background: rgba(188, 202, 206, 0.15);
-  border-color: inherit;
+  background: #4a0129;
+  border-color: #4a0129;
+  color: #fff;
   transform: translateY(-2px);
   box-shadow: 0 10px 45px -10px rgba(0, 0, 0, 0.15);
-}
-
-input[type='button'].special,
-input[type='submit'].special,
-input[type='reset'].special,
-.button.special {
-  background: #66023c;
-  border-color: #66023c;
-  color: #fff !important;
-}
-
-input[type='button'].special:hover,
-input[type='submit'].special:hover,
-input[type='reset'].special:hover,
-.button.special:hover {
-  background: #8b0251 !important;
-  border-color: #8b0251 !important;
 }
 
 input[type='button'].fit,
@@ -2848,6 +2834,18 @@ input[type='reset'].small,
   font-size: var(--text-label);
   padding: 8px 14px;
   line-height: 18px;
+}
+
+.button.small,
+.button.alt {
+  background: #fff;
+  border-color: #66023c;
+  color: #66023c;
+}
+.button.small:hover,
+.button.alt:hover {
+  background: #66023c;
+  color: #fff;
 }
 
 /* Wrapper */
@@ -3297,6 +3295,7 @@ header-template-child {
 }
 
 .hero-content .hero-cta {
+  border-color: #fff; /* maroon alone sinks into the dark part of the photo */
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -3924,7 +3923,8 @@ body.index #main {
     background: #1c2021;
     color: #fff;
     font-size: var(--text-body);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.03em; /* the longest name fits on one line */
+    white-space: nowrap;
     text-transform: uppercase;
     padding: 11px 0.75em 1em 0.75em;
   }
@@ -6297,16 +6297,6 @@ input[type='file'] {
 }
 
 /* Ready: filled in the site color so it's obvious the form can be sent */
-#existing-stoa input[type='submit']:not(.is-disabled):not(:disabled) {
-  background: #66023c;
-  border-color: #66023c;
-  color: #fff;
-}
-
-#existing-stoa input[type='submit']:not(.is-disabled):not(:disabled):hover {
-  background: #4d012d;
-}
-
 input[type='submit']:disabled,
 input[type='submit']:disabled:hover,
 input[type='submit'].is-disabled,
@@ -6315,7 +6305,7 @@ input[type='submit'].is-disabled:hover {
   opacity: 0.4;
   transform: none;
   box-shadow: none;
-  background: none;
+  background: #66023c;
 }
 
 .submit-hint {
@@ -6432,12 +6422,6 @@ input[type='submit'].is-disabled:hover {
 
 .terms-dialog-actions .button {
   margin-top: 0;
-}
-
-#terms-agree {
-  background: #66023c;
-  border-color: #66023c;
-  color: #fff;
 }
 
 /* ------------------------------------------------------------------
@@ -7223,7 +7207,7 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
   margin: 0; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em;
   text-transform: uppercase; color: #66023c;
 }
-.resources-band h3 {
+.resources-band h2, .resources-band h3 {
   margin: 2px 0 6px 0; padding: 0; border: 0;
   font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 800;
   letter-spacing: normal; text-transform: none; color: var(--color-heading); line-height: 1.2;
@@ -7397,9 +7381,7 @@ body .icons a {
 @media screen and (max-width: 980px) { .guide-tiles.y2-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen and (max-width: 736px) { .guide-tiles.y2-tiles { grid-template-columns: minmax(0, 1fr); } }
 
-/* Buttons inside numbered steps */
-.num-step .button { white-space: nowrap; color: #66023c; }
-.num-step .button:hover { background: #66023c; color: #fff; }
+.num-step a.button { white-space: nowrap; color: #fff; }
 
 /* ===== Member Stoa Badge page (/member-badge) ===== */
 .badge-downloads {
@@ -7612,7 +7594,7 @@ em { font-style: italic; }
    stoa's page. */
 .stoa-card .stoa-name a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .stoa-card:hover { box-shadow: 0 2px 10px rgba(102, 2, 60, 0.18); }
-.stoa-card:hover .stoa-link { background: #66023c; border-color: #66023c; color: #fff !important; }
+.stoa-card:hover .stoa-link { background: #66023c; color: #fff; }
 .stoa-card:has(a:focus-visible) { outline: 3px solid #66023c; outline-offset: 2px; }
 
 /* One stoa's page (/stoic-groups/<slug>), generated from scripts/templates/stoa-page.html */

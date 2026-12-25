@@ -119,6 +119,7 @@ Rules:
 - **Outside readings can use short links** (`/reading/<slug>`, 302s in `_redirects`), so a printed QR code survives a moved article: change the address in `_redirects`, not the guide.
 
 **Facilitator pages (reorganized 2026-12-24)** — each page has one job:
+- **Menus** are in `assets/js/headerFooter.js` and its twin `headerFooterChild.js`: change both. `/resources` (`resources/index.html`) is the landing page for the Resources menu, with one card for each menu item in the same order: Facilitator Resources first (our main audience), then Stoicism 101, Library, Books & Articles (`/resources/study`), Exercises & Courses (`/resources/practice`). Stoic Organizations is under About but keeps its address. The podcast is about running a stoa, so it's on Facilitator Resources, not in the menu.
 - `/run` is how to lead a meeting. It points to Meeting Guides and Facilitator Resources.
 - `/resources/facilitators` has four cards (Meeting Guides, Roundtable, Podcast, Interviews) and a short list of how-to and event guides.
 - `/meeting-guides` is the hub for what to run: `/first-year` (The First Year, new stoas), `/on-stoic-living` (established stoas), `#choose` (Meeting Topics: every guide by topic, with keyword search, on the same page) and `/book-clubs`.
@@ -161,7 +162,7 @@ One look for every page. Use these pieces instead of new ones; the variables are
 - `--width-panel` (850px): **every form**: `wrapper style3 container special panel`. Labels are on the left, close to their own field.
 - `--width-text` (680px): pages that are only text (`text-page`, `paragraph-center`, primers).
 
-**Buttons** come in two sizes, set once in the "Button" block of `main.css`: `.button` (44px high, 15px text) and `.button small` (36px high, 13px text). The space around the words looks equal on every side, and a button is only as wide as its words, on phones too. Don't give a page its own button padding, height or width.
+**Buttons** come in two sizes, set once in the "Button" block of `main.css`: `.button` (44px high, 15px text) and `.button small` (36px high, 13px text). The space around the words looks equal on every side, and a button is only as wide as its words, on phones too. Filled maroon with white text is the main action; `small` and `alt` are outlined maroon, for a lesser action or one repeated many times on a page. Don't give a page its own button colors, padding, height or width.
 
 **Line breaks:** headings and centered text use `text-wrap: balance`, other text `text-wrap: pretty`, and `main.js` ties together the last two words in cards, so no word is left alone on a last line. Don't fix line breaks with `<br>`. A book's title is in italics inside a sentence but not when it is the title of a page or card. The home page headline is the only text that grows with the window.
 
