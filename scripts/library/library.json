@@ -65,7 +65,8 @@
       ],
       "about": [
         "The English letters come from the proofread copy of Gummere&rsquo;s Loeb edition on <a href=\"https://en.wikisource.org/wiki/Moral_letters_to_Lucilius\">Wikisource</a>. The Latin is from the same edition, in the <a href=\"https://github.com/PerseusDL/canonical-latinLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>).",
-        "The essays come from <a href=\"https://standardebooks.org/ebooks/seneca/dialogues/aubrey-stewart\">Standard Ebooks</a>, which modernizes some spelling. On Clemency and On Benefits are included with the essays.",
+        "John W. Basore&rsquo;s translation of the essays appeared in the Loeb Classical Library in 1928, 1932 and 1935. We found no renewal of the copyright for any of the three volumes, so it is free to use in the United States. The text was typed out by <a href=\"https://www.stoics.com/\">stoics.com</a>; On the Shortness of Life comes from <a href=\"https://en.wikisource.org/wiki/On_the_shortness_of_life\">Wikisource</a>. We corrected typing errors, using scans of the printed books for On Providence, On Firmness, On Anger, On Clemency and On Benefits. Only some of Basore&rsquo;s notes are included.",
+        "Aubrey Stewart&rsquo;s older translation of the essays comes from <a href=\"https://standardebooks.org/ebooks/seneca/dialogues/aubrey-stewart\">Standard Ebooks</a>, which modernizes some spelling. On Clemency and On Benefits are included with the essays.",
         "The letters keep the section numbers printed in the Loeb edition. The essays were published without them, so each section start was matched by a program to the numbered Latin by meaning, and the doubtful ones were read and corrected. A few may still be off by a sentence."
       ]
     },
@@ -344,6 +345,12 @@
       "intro": "Why bad things happen to good people.",
       "texts": [
         {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1928"
+        },
+        {
           "id": "stewart",
           "name": "Aubrey Stewart",
           "short": "Stewart",
@@ -357,6 +364,12 @@
       "blurb": "Why no insult or injury can harm a wise person.",
       "intro": "Why no insult or injury can harm a wise person.",
       "texts": [
+        {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1928"
+        },
         {
           "id": "stewart",
           "name": "Aubrey Stewart",
@@ -372,6 +385,12 @@
       "intro": "What anger is, and how to prevent and calm it. Three books.",
       "texts": [
         {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1928"
+        },
+        {
           "id": "stewart",
           "name": "Aubrey Stewart",
           "short": "Stewart",
@@ -385,6 +404,12 @@
       "blurb": "To a mother grieving for her son.",
       "intro": "To a mother grieving for her son.",
       "texts": [
+        {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1932"
+        },
         {
           "id": "stewart",
           "name": "Aubrey Stewart",
@@ -400,6 +425,12 @@
       "intro": "Why happiness comes from virtue and not from pleasure.",
       "texts": [
         {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1932"
+        },
+        {
           "id": "stewart",
           "name": "Aubrey Stewart",
           "short": "Stewart",
@@ -413,6 +444,12 @@
       "blurb": "Whether a wise person should withdraw from public life.",
       "intro": "Whether a wise person should withdraw from public life.",
       "texts": [
+        {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1932"
+        },
         {
           "id": "stewart",
           "name": "Aubrey Stewart",
@@ -428,6 +465,12 @@
       "intro": "Advice to a restless friend, Serenus.",
       "texts": [
         {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1932"
+        },
+        {
           "id": "stewart",
           "name": "Aubrey Stewart",
           "short": "Stewart",
@@ -441,6 +484,12 @@
       "blurb": "Life is long enough, if we know how to use it.",
       "intro": "Life is long enough, if we know how to use it.",
       "texts": [
+        {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1932"
+        },
         {
           "id": "stewart",
           "name": "Aubrey Stewart",
@@ -456,6 +505,12 @@
       "intro": "To an official at court whose brother has died.",
       "texts": [
         {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1932"
+        },
+        {
           "id": "stewart",
           "name": "Aubrey Stewart",
           "short": "Stewart",
@@ -469,6 +524,12 @@
       "blurb": "To his own mother, written during his exile.",
       "intro": "To his own mother, written during his exile.",
       "texts": [
+        {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1932"
+        },
         {
           "id": "stewart",
           "name": "Aubrey Stewart",
@@ -484,6 +545,12 @@
       "intro": "Advice to the young Nero on mercy. Two books survive.",
       "texts": [
         {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1928"
+        },
+        {
           "id": "stewart",
           "name": "Aubrey Stewart",
           "short": "Stewart",
@@ -497,6 +564,12 @@
       "blurb": "How to give and receive favors well. Seven books.",
       "intro": "How to give and receive favors well. Seven books.",
       "texts": [
+        {
+          "id": "basore",
+          "name": "John W. Basore",
+          "short": "Basore",
+          "date": "1935"
+        },
         {
           "id": "stewart",
           "name": "Aubrey Stewart",
