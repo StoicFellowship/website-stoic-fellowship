@@ -69,7 +69,6 @@
     const many = shown.length > 1, one = cols.find((c) => c.dataset.text === shown[0])
     cols.forEach((c) => (c.hidden = !shown.includes(c.dataset.text)))
     root.classList.toggle('lib-many', many)
-    all('.notes').forEach((n) => (n.hidden = !shown.includes(n.dataset.notes)))
     pick.querySelector('.lo').textContent = many ? `Comparing ${shown.length} texts` : one.dataset.name
     pick.querySelector('.sh').textContent = many ? `${shown.length} texts` : one.dataset.short
     $('lib-by').textContent = many ? '' : one.lang ? `${one.dataset.name}, ${one.querySelector('.who small').textContent}` : `Translated by ${one.dataset.name}, ${one.querySelector('.who small').textContent}`

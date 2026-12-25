@@ -25,7 +25,7 @@ const OUT = path.join(ROOT, 'library')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
 const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
 const SITE = 'https://www.stoicfellowship.com'
-const VERSION = '9' // bump when library.css or library.js changes (they are cached for hours)
+const VERSION = '10' // bump when library.css or library.js changes (they are cached for hours)
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
 const { authors, works, related } = readJson('library.json')
@@ -180,16 +180,18 @@ ${main}
 // Notes are lettered a to z, then aa, ab and so on
 const letter = (n) => (n > 26 ? letter(Math.floor((n - 1) / 26)) : '') + 'abcdefghijklmnopqrstuvwxyz'[(n - 1) % 26]
 
-function inline(s) {
+// `id` is the translation the text belongs to, so that two translations' notes don't share an address
+function inline(s, id) {
   return esc(s)
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/\{\{(\d+)\}\}/g, (_, n) => {
       const l = letter(n)
-      return `<a class="fn" href="#note-${l}" aria-label="Translator’s note ${l}">${l}</a>`
+      return `<a class="fn" href="#note-${id}-${l}" aria-label="Translator’s note ${l}">${l}</a>`
     })
 }
 
-function column(t, secs, first) {
+// One translation: its text, then its own notes (" / " in a note starts a new line)
+function column(t, secs, notes, first) {
   const many = secs.length > 1
   const paras = []
   let p = null
@@ -202,13 +204,18 @@ function column(t, secs, first) {
       if (!p) paras.push((p = []))
       const id = first && !j && no ? ` id="${no}"` : ''
       const num = !j && no ? `<button type="button" class="n" aria-label="Section ${no}: link and citation">[${no}]</button>` : ''
-      p.push(`<span${id} data-s="${no}">${num}${inline(bit.trim())}</span>`)
+      p.push(`<span${id} data-s="${no}">${num}${inline(bit.trim(), t.id)}</span>`)
     })
   })
+  const foot = notes
+    ? `<div class="extra notes"><h2>${esc(t.short)}’s notes</h2><ol>${notes
+        .map((n, i) => `<li id="note-${t.id}-${letter(i + 1)}">${inline(n, t.id).replace(/ \/ /g, '<br />')}</li>`)
+        .join('')}</ol></div>`
+    : ''
   const cite = t.cite || `trans. ${t.name} (${t.date})`
   return `<div class="col" data-text="${t.id}" data-name="${esc(t.name)}" data-short="${esc(t.short)}" data-cite="${esc(cite)}"${t.lang ? ` lang="${t.lang}"` : ''}${first ? '' : ' hidden'}><p class="who" lang="en">${esc(t.name)}<small>${esc(t.date)}</small></p>${paras
     .map((x) => `<p>${x.join(' ')}</p>`)
-    .join('')}</div>`
+    .join('')}${foot}</div>`
 }
 
 function chapterPage(w, list, at) {
@@ -247,22 +254,14 @@ function chapterPage(w, list, at) {
   const nav = `
         <div class="steps">${step(at - 1, 'prev', 'Previous')}${step(at + 1, 'next', 'Next')}</div>`
 
-  const notes = Object.entries(data.notes || {})
-    .map(
-      ([id, list]) =>
-        `        <div class="extra notes" data-notes="${id}"${id === texts[0].id ? '' : ' hidden'}><h2>${esc(texts.find((t) => t.id === id).short)}’s notes</h2><ol>${list
-          .map((n, i) => `<li id="note-${letter(i + 1)}">${inline(n)}</li>`)
-          .join('')}</ol></div>\n`
-    )
-    .join('')
   const r = related[url]
   const rel = r
     ? `        <div class="extra rel"><h2>Related passage</h2><a href="/library/${r.to}"><b>${esc(r.name)}</b>${esc(r.quote)}<span>${esc(r.why)}</span></a></div>\n`
     : ''
   const t0 = texts[0]
   const main = `        <p class="by"><span id="lib-by">${esc(t0.credit || `Translated by ${t0.name}, ${t0.date}`)}</span><button type="button" id="lib-whole">Link and citation</button></p>
-        <div class="cols">${texts.map((t, i) => column(t, data.texts[t.id], !i)).join('\n')}</div>
-${notes}${rel}        <div class="foot">${step(at - 1, 'prev', '', true)}${step(at + 1, 'next', '', true)}</div>
+        <div class="cols">${texts.map((t, i) => column(t, data.texts[t.id], (data.notes || {})[t.id], !i)).join('\n')}</div>
+${rel}        <div class="foot">${step(at - 1, 'prev', '', true)}${step(at + 1, 'next', '', true)}</div>
         <div id="lib-pop" role="dialog" aria-labelledby="lib-pt" hidden><div class="ph"><h2 id="lib-pt"></h2><button type="button" id="lib-px">Close</button></div><div class="cp"><b>Link</b><button type="button" data-copy="lib-pu">Copy</button><span id="lib-pu"></span></div><div class="cp"><b>Citation</b><button type="button" data-copy="lib-pc">Copy</button><span id="lib-pc"></span></div></div>`
 
   const steps = [['Library', ''], [author.name, author.id], [w.name, w.id]]
