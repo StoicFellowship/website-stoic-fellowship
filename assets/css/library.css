@@ -15,7 +15,7 @@
 .lib p, .lib ul, .lib ol { margin: 0; padding: 0; }
 .lib ul, .lib ol { list-style: none; }
 .lib li { padding: 0; }
-.lib h1, .lib h2 { font-family: Lora, Georgia, serif; font-weight: 700; line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: normal; margin: 0; color: var(--ink); text-transform: none; }
+.lib h1, .lib h2 { font-family: Lora, Georgia, serif; font-weight: 700; line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: normal; margin: 0; color: var(--plum); text-transform: none; }
 .lib button { font: 600 16px 'Public Sans', sans-serif; letter-spacing: normal; color: var(--ink); background: #fff; border: 1px solid #8b95a1; border-radius: 8px; min-height: 44px; padding: 0 14px; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .lib :focus-visible { outline: 3px solid #b8437f; outline-offset: 2px; }
 .lib svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -130,7 +130,7 @@ html:not(.lib-many) .lib .who { display: none; }
 .lib .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
 .lib .card .bust { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; margin-bottom: 16px; }
 .lib .card h2 { font-size: 24px; margin-bottom: 6px; }
-.lib .card h2 a { color: var(--ink); text-decoration: none; }
+.lib .card h2 a { color: var(--plum); text-decoration: none; }
 .lib .card h2 a:hover { text-decoration: underline; }
 .lib .card li { padding: 4px 0; color: var(--soft); line-height: 1.5; }
 .lib .card small { display: block; font-size: 14.5px; }

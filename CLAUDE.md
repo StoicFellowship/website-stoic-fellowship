@@ -137,9 +137,9 @@ Rules:
 
 ## Fonts and Text Sizes
 
-Two fonts, chosen by Mike in 2026-12, self-hosted in `assets/fonts/`: **Lora** for headings of 24px and up, **Public Sans** for everything else (body, menu, buttons, labels, card titles). Dosis is only for the THE STOIC FELLOWSHIP wordmark and tagline in the header. Don't add other fonts.
+Two fonts, chosen by Mike in 2026-12, self-hosted in `assets/fonts/`: **Lora** for headings of 24px and up, **Public Sans** for everything else (body, menu, buttons, labels, card titles). **Color:** Lora headings are maroon (`--color-heading`, #66023c); headings and card titles in Public Sans stay dark, because bold maroon at that size means a link. The home page headline over the photo is white. Dosis is only for the THE STOIC FELLOWSHIP wordmark and tagline in the header. Don't add other fonts.
 
-Sizes come from the seven `--text-*` variables at the top of `assets/css/main.css` (13, 15, 17, 20, 24, 32, 44px). Use those and `--font-heading` / `--font-body` instead of new values. Only small capitals get letter-spacing. `embed/map.html` keeps its own copy of the map popup sizes.
+Sizes come from the seven `--text-*` variables at the top of `assets/css/main.css` (13, 15, 17, 20, 24, 32, 44px). Use those and `--font-heading` / `--font-body` instead of new values. **Body text is one size, 17px (`--text-body`), on every page**: page intros, steps, bullets, card text, pink notes, templates and tables. 20px is for small headings, card titles and a true subtitle (`.page-subtitle`: one short italic line under the title, such as a book's author; never an opening paragraph), 15px for facts (place, schedule), filters and buttons, 13px for small capitals, captions and hints. Exceptions: the home page hero and the `/library` reader. Only small capitals get letter-spacing. `embed/map.html` keeps its own copy of the map popup sizes.
 
 ## Page Layout: Cards, Widths and Line Breaks
 
@@ -160,6 +160,8 @@ One look for every page. Use these pieces instead of new ones; the variables are
 - `--width-intro` (920px): centered intros, in lines of equal length.
 - `--width-panel` (850px): **every form**: `wrapper style3 container special panel`. Labels are on the left, close to their own field.
 - `--width-text` (680px): pages that are only text (`text-page`, `paragraph-center`, primers).
+
+**Buttons** come in two sizes, set once in the "Button" block of `main.css`: `.button` (44px high, 15px text) and `.button small` (36px high, 13px text). The space around the words looks equal on every side, and a button is only as wide as its words, on phones too. Don't give a page its own button padding, height or width.
 
 **Line breaks:** headings and centered text use `text-wrap: balance`, other text `text-wrap: pretty`, and `main.js` ties together the last two words in cards, so no word is left alone on a last line. Don't fix line breaks with `<br>`. A book's title is in italics inside a sentence but not when it is the title of a page or card. The home page headline is the only text that grows with the window.
 

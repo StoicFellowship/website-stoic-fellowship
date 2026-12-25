@@ -234,14 +234,17 @@ function renderCard(s) {
     where = based
   }
   const facts = [s.format, s.frequency && s.frequency !== 'Other' ? `Meets ${s.frequency.toLowerCase()}` : '', s.language].filter(Boolean)
-  const url = cleanUrl(s.website)
 
+  // The whole card opens the stoa's page on our site: main.css stretches the
+  // name's link over the card, so the "button" is only a visual cue and screen
+  // readers and keyboards get one link per stoa. The link to the stoa's own
+  // website is on its page.
   return `
           <article class="stoa-card${isNew ? ' stoa-card-new' : ''}">
             <h3 class="stoa-name">${statusIcon(isNew)}<a href="${stoaPath(s)}">${esc(s.name)}</a></h3>
             ${where ? `<p class="stoa-where">${esc(where)}</p>` : ''}
             ${facts.length ? `<p class="stoa-facts">${facts.map(esc).join(' · ')}</p>` : ''}
-            ${url ? `<a class="button small stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
+            <span class="button small stoa-link" aria-hidden="true">See Details</span>
           </article>`
 }
 
@@ -432,7 +435,7 @@ function renderStoaPage(template, s, all) {
         <dl class="stoa-details">
           ${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Status' ? statusIcon(isNew).replace(/ role="img"[^>]*>/, ' aria-hidden="true">') : ''}${esc(v)}</dd></div>`).join('\n          ')}
         </dl>
-        ${url ? `<a class="button stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
+        ${url ? `<a class="button stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit Website: ${esc(s.name)} (opens in a new tab)">Visit Website</a>` : ''}
       </div>
 ${
   nearby.length

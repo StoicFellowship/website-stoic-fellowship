@@ -18,10 +18,11 @@
 :root {
   --font-heading: 'Lora', Georgia, serif;
   --font-body: 'Public Sans', sans-serif;
-  --text-label: 13px; /* small capitals, captions */
-  --text-small: 15px; /* card text, notes */
-  --text-body: 17px;
-  --text-lead: 20px; /* small headings, intro lines */
+  --color-heading: #66023c; /* every Lora heading; headings in Public Sans stay dark */
+  --text-label: 13px; /* small capitals, captions, hints under a field */
+  --text-small: 15px; /* facts, filters, buttons; never sentences to read */
+  --text-body: 17px; /* every sentence, in intros, steps, cards and notes */
+  --text-lead: 20px; /* small headings, card titles and one-line subtitles */
   --text-heading: 24px;
   --text-section: 32px;
   --text-title: 44px;
@@ -1868,6 +1869,7 @@ h6 {
 h1,
 h2 {
   font-family: var(--font-heading);
+  color: var(--color-heading);
   font-variant-numeric: lining-nums;
 }
 
@@ -2065,6 +2067,16 @@ header.special.page-title > p {
   margin: 1.25em 0 0;
 }
 
+/* A true subtitle: one short line that belongs to the title, such as a book's
+   author. An opening paragraph is body text and stays at body size. */
+header.special.page-title > p.page-subtitle,
+header.special.page-title > p.osl-sub {
+  margin-top: 0.5em;
+  font-size: var(--text-lead);
+  font-style: italic;
+  color: #4a5563;
+}
+
 /* Suppress the decorative double lines on a mid-page header.special
    (e.g. a section title that isn't the page's own title block). */
 header.special.no-lines:before,
@@ -2118,12 +2130,6 @@ p, li, dd, .step-card-text, .gt-q {
   text-wrap: balance;
 }
 
-/* The page's opening lines: larger and wider than the text below them */
-.page-title > p,
-.page-title + .paragraph-center {
-  font-size: var(--text-lead);
-}
-
 header.special.page-title > p,
 .page-title + .paragraph-center,
 .section-title + .paragraph-center,
@@ -2138,10 +2144,6 @@ header.special.page-title > p,
   margin-left: auto;
   margin-right: auto;
   padding: 0 var(--gutter);
-}
-
-.page-title > p.page-intro-links {
-  font-size: var(--text-body);
 }
 
 /* ===== Cards =====
@@ -2218,15 +2220,16 @@ header.special.section-title {
 .card h3 { margin: 0; }
 .card > p:not(.card-label) { flex: 1 0 auto; max-width: 30em; margin: 0 0 1.4em 0; }
 
+/* Four cards on a small laptop: keep every button on one line */
+@media screen and (max-width: 1280px) {
+  .card { padding-left: 20px; padding-right: 20px; }
+}
 @media screen and (max-width: 980px) {
   .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards-3 { grid-template-columns: minmax(0, 1fr); }
 }
 @media screen and (max-width: 736px) {
   .cards { grid-template-columns: minmax(0, 1fr); }
-  .page-title > p,
-  .page-title + .paragraph-center,
-  p.team-intro { font-size: var(--text-body); }
   #primary-texts .row.author-row { margin-bottom: 0; }
   #primary-texts .row.author-row > * { margin-bottom: var(--card-gap); }
 }
@@ -2326,6 +2329,7 @@ header.special.section-title {
 
 /* Numbered guide steps (e.g. /start) */
 .step-heading {
+  color: var(--color-heading);
   font-family: var(--font-heading);
   margin: 2.5em var(--margin-text) 0.75em;
   padding-bottom: 0.4em;
@@ -2356,7 +2360,7 @@ header.special.section-title {
 .center {
   text-align: center;
   align-items: center;
-  font-size: var(--text-lead);
+  font-size: var(--text-body);
 }
 
 .hr {
@@ -2744,7 +2748,11 @@ table.default thead {
   color: #fff;
 }
 
-/* Button */
+/* Button
+   Two sizes, set only here. The space around the words looks equal on all four
+   sides: capitals leave empty room above and below them inside their line, so
+   the top and bottom padding is a smaller number than the sides.
+   Regular: 44px high, the recommended touch size. Small: 36px high. */
 
 input[type='button'],
 input[type='submit'],
@@ -2770,9 +2778,12 @@ input[type='reset'],
   font-size: var(--text-small);
   font-weight: 900;
   letter-spacing: 0.06em;
-  min-width: 8em;
-  padding: 0 0.75em;
-  line-height: 3.75em;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  padding: 10.5px 18px;
+  line-height: 21px;
   text-align: center;
   text-decoration: none;
   text-transform: uppercase;
@@ -2835,8 +2846,8 @@ input[type='submit'].small,
 input[type='reset'].small,
 .button.small {
   font-size: var(--text-label);
-  min-width: 14em;
-  padding: 0.5em 0;
+  padding: 8px 14px;
+  line-height: 18px;
 }
 
 /* Wrapper */
@@ -3267,6 +3278,7 @@ header-template-child {
 }
 
 .hero-content h1 {
+  color: #fff;
   font-family: var(--font-heading);
   font-weight: 700;
   /* The one title that grows with the window, to hold its own on the photo */
@@ -3672,17 +3684,6 @@ body.index #main {
     margin-top: 0;
   }
 
-  /* Button */
-
-  input[type='button'].small,
-  input[type='submit'].small,
-  input[type='reset'].small,
-  .button.small {
-    font-size: var(--text-label);
-    min-width: 18em;
-    padding: 0.75em 0;
-  }
-
   /* List */
 
   ul.featured-icons {
@@ -4077,8 +4078,7 @@ body.index #main {
   input[type='submit'],
   input[type='reset'],
   .button {
-    max-width: 20em;
-    width: 100%;
+    max-width: 100%;
   }
 
   input[type='button'].fit,
@@ -4787,12 +4787,12 @@ select {
 
 /* Team page: current team + board emeritus (2026-12) */
 .team-section { padding: 0 1.5rem 4em; }
-.team-intro { max-width: var(--width-intro); font-size: var(--text-lead); margin: 0 auto 0.5em; text-align: center; }
+.team-intro { max-width: var(--width-intro); font-size: var(--text-body); margin: 0 auto 0.5em; text-align: center; }
 .team-group { max-width: var(--width-content); margin: 3.5em auto 0; }
 .team-group > h2.section-title { text-align: center; margin: 0 0 0.25em; }
 .team-group-note {
   max-width: var(--width-text); margin: 0 auto; text-align: center;
-  font-size: var(--text-small); line-height: 1.6em; color: #5a5d5d;
+  font-size: var(--text-body); line-height: 1.6em; color: #5a5d5d;
 }
 
 /* Current team: the same card for everyone, board or volunteer */
@@ -4851,7 +4851,7 @@ select {
   font-size: var(--text-section);
   font-weight: bold;
   margin-bottom: 1rem;
-  color: #222;
+  color: var(--color-heading);
 }
 
 .volunteer-list {
@@ -4880,7 +4880,7 @@ select {
   list-style-type: circle;
   padding-left: 1.25rem;
   margin-top: 0.25rem;
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   color: #444;
 }
 
@@ -5064,6 +5064,7 @@ input[type='file'] {
 
 /* Resources page: section subtitles above each author-card grid */
 .author-section-title {
+  color: var(--color-heading);
   font-family: var(--font-heading);
   display: flex;
   align-items: center;
@@ -5202,7 +5203,7 @@ input[type='file'] {
 
 .author-card .author-desc {
   margin: 0;
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   font-style: italic;
   color: #666;
   line-height: 1.3em;
@@ -5302,7 +5303,7 @@ input[type='file'] {
   padding: 0.75em 0 0 0;
   border: 0;
   font-style: italic;
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   line-height: 1.4em;
   color: #555;
 }
@@ -6045,7 +6046,7 @@ input[type='file'] {
 
 .resource-description {
   margin: 0;
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   line-height: 1.45em;
   color: #555;
 }
@@ -6054,9 +6055,9 @@ input[type='file'] {
 .resource-additional-heading {
   font-size: var(--text-lead);
   font-weight: 700;
-  color: #66023c;
   text-align: center;
   margin: 0 0 1em 0;
+  color: #17202b;
 }
 
 .resource-additional-list {
@@ -6235,7 +6236,7 @@ input[type='file'] {
 }
 
 .choice-text {
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   font-weight: 500;
 }
 
@@ -6258,7 +6259,7 @@ input[type='file'] {
   padding: 0.9em 1.1em;
   border-left: 3px solid #66023c;
   background: rgba(102, 2, 60, 0.04);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   line-height: 1.5em;
 }
 
@@ -6384,6 +6385,7 @@ input[type='submit'].is-disabled:hover {
   margin: 0;
   font-size: var(--text-lead);
   letter-spacing: normal;
+  color: #17202b;
 }
 
 .terms-dialog-close {
@@ -6398,7 +6400,7 @@ input[type='submit'].is-disabled:hover {
 .terms-dialog-body {
   overflow-y: auto;
   padding: 1em 1.4em;
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   line-height: 1.6em;
 }
 
@@ -6620,7 +6622,7 @@ strong.lead-in {
 }
 
 .page-intro-links {
-  font-size: var(--text-small);
+  font-size: var(--text-body);
   text-align: center;
 }
 
@@ -6759,7 +6761,7 @@ header.special.section-title h2 {
   border: 1px dashed rgba(102, 2, 60, 0.4);
   border-radius: 6px;
   background: rgba(102, 2, 60, 0.04);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
 }
 
 .template-block p {
@@ -6801,7 +6803,7 @@ header.special.section-title h2 {
 .session-card .sc-title {
   margin: 0; padding: 0; border: 0;
   font-family: var(--font-heading); font-size: var(--text-section); line-height: 1.05;
-  font-weight: 800; letter-spacing: normal; text-transform: none; color: #17202b;
+  font-weight: 800; letter-spacing: normal; text-transform: none; color: var(--color-heading);
 }
 .session-card .sc-question { margin-top: -8px; font-size: var(--text-body); color: #4a5563; }
 .session-card .sc-pair {
@@ -6809,6 +6811,7 @@ header.special.section-title h2 {
 }
 .session-card .sc-box {
   border-radius: 10px; padding: 14px 18px;
+  font-size: var(--text-body);
   display: flex; flex-direction: column; gap: 4px;
 }
 .session-card .sc-reading { background: #f6e8ef; }
@@ -6886,7 +6889,7 @@ header.special.section-title h2 {
 .session-deck-controls .session-nav {
   -webkit-appearance: none; appearance: none;
   display: inline-flex; align-items: center; gap: 0.5em;
-  height: 44px; min-width: 0; padding: 0 1.1em; margin: 0;
+  height: 44px; min-width: 0; padding: 0 18px; margin: 0;
   border: 1px solid #66023c; border-radius: 999px;
   background: #fff; color: #66023c; box-shadow: none;
   font-family: var(--font-body); font-size: var(--text-small); font-weight: 700;
@@ -6942,7 +6945,7 @@ header.special.section-title h2 {
 .step-card:hover { box-shadow: 0 2px 10px rgba(102, 2, 60, 0.18); color: #17202b; }
 .step-card .step-card-num {
   font-family: var(--font-heading); font-size: var(--text-section); font-weight: 800;
-  line-height: 1; color: #66023c;
+  line-height: 1; color: var(--color-heading);
 }
 .step-card .step-card-label {
   font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em;
@@ -6952,7 +6955,7 @@ header.special.section-title h2 {
   font-family: var(--font-body); font-size: var(--text-body); font-weight: 700;
   line-height: 1.15;
 }
-.step-card .step-card-text { font-size: var(--text-small); color: #3a4452; }
+.step-card .step-card-text { font-size: var(--text-body); color: #3a4452; }
 
 @media screen and (max-width: 980px) {
   .step-cards, .step-cards.step-cards-six, .step-cards.step-cards-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -6986,7 +6989,7 @@ header.special.section-title h2 {
 .num-step:last-child { border-bottom: 1px solid #d5dae0; }
 .num-step .num-step-num {
   font-family: var(--font-heading); font-size: var(--text-title); font-weight: 800;
-  line-height: 1; color: #66023c;
+  line-height: 1; color: var(--color-heading);
 }
 .num-step .num-step-label {
   margin: 0; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em;
@@ -6995,7 +6998,7 @@ header.special.section-title h2 {
 .num-step .num-step-title {
   margin: 2px 0 10px 0; padding: 0; border: 0;
   font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700;
-  line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b;
+  line-height: 1.2; letter-spacing: normal; text-transform: none; color: var(--color-heading);
 }
 .num-step .num-step-sub {
   margin: 1em 0 0.35em 0;
@@ -7015,7 +7018,7 @@ header.special.section-title h2 {
 .num-step .button { margin-top: 0.3em; }
 .num-step .num-step-note {
   margin-top: 0.8em; padding: 12px 16px; border-radius: 10px;
-  background: #f6e8ef; font-size: var(--text-small);
+  background: #f6e8ef; font-size: var(--text-body);
 }
 .num-step .num-step-note p:last-child { margin-bottom: 0; }
 
@@ -7055,7 +7058,7 @@ header.special.section-title h2 {
   line-height: 1.2;
   letter-spacing: normal;
   text-transform: none;
-  color: #17202b;
+  color: var(--color-heading);
 }
 .num-steps-compact { scroll-margin-top: 130px; }
 .num-steps-compact .num-step {
@@ -7068,7 +7071,7 @@ header.special.section-title h2 {
 .num-steps-compact .num-step p:last-child { margin-bottom: 0; }
 .num-steps-compact > .num-step-note {
   margin-top: 16px; padding: 12px 16px; border-radius: 10px;
-  background: #f6e8ef; font-size: var(--text-small);
+  background: #f6e8ef; font-size: var(--text-body);
 }
 .num-steps-compact > .num-step-note p { margin: 0; }
 .num-steps-compact > .num-step-note a { color: #66023c; }
@@ -7088,7 +7091,7 @@ header.special.section-title h2 {
 }
 
 /* Announcement template inside a numbered step */
-.num-step .template-block { margin: 0 0 0.8em 0; font-size: var(--text-small); }
+.num-step .template-block { margin: 0 0 0.8em 0; font-size: var(--text-body); }
 .num-step .template-block p { margin: 0 0 0.3em 0; }
 
 /* The First Year: Gantt-style year timeline */
@@ -7109,7 +7112,7 @@ header.special.section-title h2 {
 .year-timeline .num-steps-heading {
   margin: 2px 0 14px 0; padding: 0; border: 0;
   font-family: var(--font-heading); font-size: var(--text-section); font-weight: 800;
-  line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b;
+  line-height: 1.2; letter-spacing: normal; text-transform: none; color: var(--color-heading);
 }
 .yt-scroll {
   overflow-x: auto;
@@ -7169,7 +7172,7 @@ header.special.section-title h2 {
   flex: 0 0 auto; width: 12px; height: 12px; margin-top: 2px;
   background: #66023c; transform: rotate(45deg); border-radius: 2px;
 }
-.yt-note { margin: 12px 0 0 0; font-size: var(--text-small); color: #4a5563; line-height: 1.5; }
+.yt-note { margin: 12px 0 0 0; font-size: var(--text-body); color: #4a5563; line-height: 1.5; }
 @media screen and (max-width: 736px) {
   .yt-scroll { padding: 14px; }
 }
@@ -7223,7 +7226,7 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 .resources-band h3 {
   margin: 2px 0 6px 0; padding: 0; border: 0;
   font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 800;
-  letter-spacing: normal; text-transform: none; color: #17202b; line-height: 1.2;
+  letter-spacing: normal; text-transform: none; color: var(--color-heading); line-height: 1.2;
 }
 .resources-band p { max-width: var(--width-text); margin: 0; font-size: var(--text-body); line-height: 1.5; }
 .resources-band .button { margin: 0; white-space: nowrap; }
@@ -7256,15 +7259,12 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 @media (prefers-reduced-motion: reduce) { .card > .book-cover { transition: none; } .card > .book-cover:hover { transform: none; } }
 
 /* Book Clubs: reading schedules */
-.book-section { width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content); margin: 2.5em auto 0 auto; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; letter-spacing: normal; color: #17202b; scroll-margin-top: 130px; }
-.book-section h2 { margin: 0 0 0.4em 0; font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b; }
-.book-section > p, .book-section > ul { max-width: var(--width-text); }
-.book-section p { margin: 0 0 0.8em 0; }
-.book-section ul { margin: 0 0 1em 0; padding-left: 1.3em; list-style: disc; }
-.book-section li { margin: 0 0 0.35em 0; padding-left: 0.15em; }
+.book-section { width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content); margin: 4em auto 0 auto; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; letter-spacing: normal; color: #17202b; scroll-margin-top: 130px; }
+.book-section h2 { margin: 0 0 0.5em 0; text-align: center; font-family: var(--font-heading); font-size: var(--text-section); font-weight: 700; line-height: 1.2; letter-spacing: normal; text-transform: none; color: var(--color-heading); }
+.book-section > p { max-width: var(--width-intro); margin: 0 auto 1.5em auto; text-align: center; text-wrap: balance; }
+.book-section > p.book-schedule-note { margin: 1.25em auto 0 auto; }
 .book-section strong { font-weight: 700; }
-.book-section .guide-tiles { margin-top: 1em; }
-.book-schedule { width: 100%; margin: 1em 0 0 0; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+.book-schedule { width: 100%; margin: 0; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
 .book-schedule th, .book-schedule td { padding: 11px 14px; border-top: 1px solid #e3e7ec; text-align: left; vertical-align: top; }
 .book-schedule thead th { border-top: 0; background: #66023c; color: #fff; font-size: var(--text-label); font-weight: 700; line-height: 1.35; vertical-align: bottom; }
 .book-schedule tbody th { font-weight: 700; }
@@ -7297,9 +7297,9 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 .guide-group { padding: 26px 0; border-top: 1px solid #d5dae0; scroll-margin-top: 130px; }
 .guide-group:last-child { border-bottom: 1px solid #d5dae0; }
 .guide-group-head { display: grid; grid-template-columns: 65px minmax(0, 1fr) minmax(0, 700px); gap: 20px; margin-bottom: 16px; }
-.guide-group-head .num-step-num { font-family: var(--font-heading); font-size: var(--text-title); font-weight: 800; line-height: 1; color: #66023c; }
+.guide-group-head .num-step-num { font-family: var(--font-heading); font-size: var(--text-title); font-weight: 800; line-height: 1; color: var(--color-heading); }
 .guide-group-head .num-step-label { margin: 0; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4a5563; }
-.guide-group-head .num-step-title { margin: 2px 0 6px 0; padding: 0; border: 0; font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; letter-spacing: normal; text-transform: none; color: #17202b; }
+.guide-group-head .num-step-title { margin: 2px 0 6px 0; padding: 0; border: 0; font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; letter-spacing: normal; text-transform: none; color: var(--color-heading); }
 .guide-group-desc { margin: 0; font-size: var(--text-body); line-height: 1.5; color: #3a4452; }
 .guide-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
 .guide-tile {
@@ -7316,7 +7316,7 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 .guide-tile[open] > summary { border-bottom: 1px solid #eef1f4; }
 .gt-meta { font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4a5563; }
 .gt-title { font-family: var(--font-body); font-size: var(--text-lead); font-weight: 700; line-height: 1.2; color: #17202b; }
-.gt-q { font-size: var(--text-small); line-height: 1.4; color: #4a5563; }
+.gt-q { font-size: var(--text-body); line-height: 1.4; color: #4a5563; }
 .gt-open { position: absolute; top: 18px; right: 18px; width: 22px; height: 22px; border-radius: 50%; background: #f6e8ef; }
 .gt-open::before {
   content: ''; position: absolute; left: 7px; top: 5px; width: 6px; height: 6px;
@@ -7362,7 +7362,7 @@ body .icons a {
 .year-two .num-steps-heading {
   margin: 2px 0 10px 0; padding: 0; border: 0;
   font-family: var(--font-heading); font-size: var(--text-section); font-weight: 800;
-  line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b;
+  line-height: 1.2; letter-spacing: normal; text-transform: none; color: var(--color-heading);
 }
 .year-two .y2-intro { margin: 0 0 18px 0; font-size: var(--text-body); line-height: 1.55; color: #3a4452; max-width: var(--width-text); }
 .y2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -7397,8 +7397,8 @@ body .icons a {
 @media screen and (max-width: 980px) { .guide-tiles.y2-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media screen and (max-width: 736px) { .guide-tiles.y2-tiles { grid-template-columns: minmax(0, 1fr); } }
 
-/* Buttons inside numbered steps: full-size, with room at the sides */
-.num-step .button { padding: 0 1.6em; white-space: nowrap; color: #66023c; }
+/* Buttons inside numbered steps */
+.num-step .button { white-space: nowrap; color: #66023c; }
 .num-step .button:hover { background: #66023c; color: #fff; }
 
 /* ===== Member Stoa Badge page (/member-badge) ===== */
@@ -7422,7 +7422,7 @@ body .icons a {
 .num-step .badge-name {
   margin: 0; font-family: var(--font-body); font-size: var(--text-body); font-weight: 700; color: #17202b;
 }
-.num-step .badge-desc { margin: 0 0 12px 0; font-size: var(--text-small); color: #3a4452; }
+.num-step .badge-desc { margin: 0 0 12px 0; font-size: var(--text-body); color: #3a4452; }
 .badge-files { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
 .num-step a.badge-file {
   display: flex; flex-direction: column; gap: 2px;
@@ -7483,7 +7483,7 @@ body .icons a {
 .osl-doc h2 {
   margin: 1.6em 0 0.5em 0; padding: 0; border: 0;
   font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; line-height: 1.25;
-  letter-spacing: normal; text-transform: none; color: #66023c;
+  letter-spacing: normal; text-transform: none; color: var(--color-heading);
 }
 .osl-doc h3 { margin: 1.2em 0 0.4em 0; font-size: var(--text-lead); font-weight: 700; letter-spacing: normal; text-transform: none; color: #17202b; }
 .osl-doc p { margin: 0 0 0.9em 0; }
@@ -7494,7 +7494,7 @@ body .icons a {
 .osl-doc li > ol, .osl-doc li > ul { margin-top: 0.4em; }
 .osl-doc blockquote { margin: 0.8em 0 1.1em 0; padding: 0.8em 1.1em; background: #eef2f6; border-left: 4px solid #66023c; font-style: normal; }
 .osl-doc blockquote p:last-child { margin: 0; }
-.osl-doc table { width: 100%; border-collapse: collapse; margin: 0.6em 0 1.4em 0; font-size: var(--text-small); line-height: 1.45; }
+.osl-doc table { width: 100%; border-collapse: collapse; margin: 0.6em 0 1.4em 0; font-size: var(--text-body); line-height: 1.45; }
 .osl-doc th { text-align: left; background: #eef2f6; color: #66023c; font-size: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 10px; }
 .osl-doc td { vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #d5dae0; }
 .osl-doc hr { border: 0; border-top: 1px solid #d5dae0; margin: 2em 0 1em 0; }
@@ -7505,11 +7505,11 @@ body .icons a {
 /* Series line above, and subtitle below, the On Stoic Living primer title */
 header.special.page-title.osl-title:before, header.special.page-title.osl-title:after, header.special.page-title.osl-title > h1 { grid-row: 2; }
 header.page-title .osl-kicker { grid-column: 1 / -1; grid-row: 1; margin: 0 0 0.6em 0; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #66023c; }
-header.page-title .osl-sub { grid-column: 1 / -1; grid-row: 3; margin: 0.5em 0 0 0; font-size: var(--text-body); font-style: italic; color: #4a5563; }
+header.page-title .osl-sub { grid-column: 1 / -1; grid-row: 3; }
 /* Hook question at the top of each On Stoic Living primer */
 .osl-doc .osl-hook { margin: 0.2em 0 0.9em 0; padding: 0.1em 0 0.1em 0.8em; border-left: 4px solid #66023c;
-  font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; font-style: italic; line-height: 1.25; color: #66023c; }
-.osl-tools-note { flex-basis: 100%; margin: 0 !important; font-size: var(--text-small); color: #4a5563; }
+  font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; font-style: italic; line-height: 1.25; color: var(--color-heading); }
+.osl-tools-note { flex-basis: 100%; margin: 0 !important; font-size: var(--text-body); color: #4a5563; }
 .osl-copy-status { font-size: var(--text-small); font-weight: 700; color: #66023c; }
 @media screen and (max-width: 736px) {
   .osl-doc { font-size: var(--text-body); }
@@ -7519,8 +7519,8 @@ header.page-title .osl-sub { grid-column: 1 / -1; grid-row: 3; margin: 0.5em 0 0
   header-template, footer-template, #banner, .roadmap-next, .osl-tools { display: none !important; }
   .osl-doc { max-width: none; font-size: 11pt; }
 }
-.osl-tools .button { padding: 0 1.4em; font-size: var(--text-label); letter-spacing: normal; height: auto; line-height: 2.8em; white-space: nowrap; }
-.osl-tools #osl-copy { background: #66023c; color: #fff; border: 0; box-shadow: none; cursor: pointer; }
+.osl-tools .button { white-space: nowrap; }
+.osl-tools #osl-copy { background: #66023c; color: #fff; border-color: #66023c; box-shadow: none; }
 .osl-tools #osl-copy:hover { background: #4a0129; }
 .osl-doc strong, .osl-doc b { font-weight: 700; color: inherit; }
 .osl-doc em, .osl-doc i:not(.fa) { font-style: italic; }
@@ -7567,7 +7567,7 @@ em { font-style: italic; }
 .stoa-directory { text-align: left; }
 .stoa-key {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px;
-  margin: 0 0 1.5em 0; font-size: var(--text-small); color: #3a4452;
+  margin: 0 0 1.5em 0; font-size: var(--text-body); color: #3a4452;
 }
 .stoa-key p { display: flex; align-items: flex-start; gap: 10px; margin: 0; }
 .stoa-key .stoa-icon { width: 20px; height: 20px; margin-top: 4px; }
@@ -7578,6 +7578,7 @@ em { font-style: italic; }
 }
 .stoa-group { margin-bottom: 2em; }
 .stoa-group h2 {
+  color: var(--color-heading);
   font-family: var(--font-heading);
   font-size: var(--text-heading); margin: 0 0 0.6em 0; padding-bottom: 0.3em;
   border-bottom: 1px solid #d5dae0; scroll-margin-top: 80px;
@@ -7602,15 +7603,17 @@ em { font-style: italic; }
 .stoa-where { margin: 0 0 4px 0; font-size: var(--text-small); color: #3a4452; }
 .stoa-facts { margin: 0 0 10px 0; font-size: var(--text-small); color: #5b6675; }
 .stoa-card .stoa-name .stoa-icon { position: relative; top: 2px; }
-/* "Visit Stoa": same text size as other buttons, but the button hugs the text. */
-.stoa-directory .button.stoa-link {
-  width: auto; min-width: 0; max-width: none; margin-top: auto;
-  padding: 0.55em 1.1em; line-height: 1.4; white-space: nowrap;
-}
+.stoa-directory .button.stoa-link { margin-top: auto; white-space: nowrap; }
 .stoa-card { gap: 0; }
 .stoa-card .stoa-facts { margin-bottom: 14px; }
 .stoa-card .stoa-name a { color: inherit; text-decoration: none; border-bottom: 0; }
 .stoa-card .stoa-name a:hover { color: #66023c; text-decoration: underline; }
+/* The name's link covers the whole card, so a click or tap anywhere opens the
+   stoa's page. */
+.stoa-card .stoa-name a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.stoa-card:hover { box-shadow: 0 2px 10px rgba(102, 2, 60, 0.18); }
+.stoa-card:hover .stoa-link { background: #66023c; border-color: #66023c; color: #fff !important; }
+.stoa-card:has(a:focus-visible) { outline: 3px solid #66023c; outline-offset: 2px; }
 
 /* One stoa's page (/stoic-groups/<slug>), generated from scripts/templates/stoa-page.html */
 .stoa-breadcrumb { margin: 0 0 1em 0; font-size: var(--text-small); color: #5b6675; }
@@ -7636,17 +7639,16 @@ em { font-style: italic; }
 .stoa-carousel-controls button:hover, .stoa-carousel-controls button:focus-visible { background: #66023c; color: #fff; }
 .stoa-count { min-width: 3.5em; font-size: var(--text-small); color: #5b6675; text-align: center; }
 @media screen and (max-width: 736px) { .stoa-slide img { height: 280px; } }
-.stoa-description p { margin: 0 0 0.9em 0; font-size: var(--text-lead); line-height: 1.65; color: #17202b; }
-.stoa-about p { margin: 0 0 0.8em 0; font-size: var(--text-lead); line-height: 1.6; }
+.stoa-description p { margin: 0 0 0.9em 0; font-size: var(--text-body); line-height: 1.65; color: #17202b; }
+.stoa-about p { margin: 0 0 0.8em 0; font-size: var(--text-body); line-height: 1.6; }
 .stoa-details {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px 28px;
   margin: 1.4em 0 1.6em 0; padding: 1.2em 0 0 0; border-top: 1px solid #e3e7ec;
 }
 .stoa-details div { margin: 0; }
 .stoa-details dt { margin: 0; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5b6675; }
-.stoa-details dd { margin: 4px 0 0 0; font-size: var(--text-lead); color: #17202b; }
+.stoa-details dd { margin: 4px 0 0 0; font-size: var(--text-body); color: #17202b; }
 .stoa-details dd .stoa-icon { width: 17px; height: 17px; margin-right: 6px; vertical-align: -2px; }
-.stoa-profile .button.stoa-link { font-size: var(--text-small); }
 .stoa-nearby { margin-top: 1em; }
 @media screen and (max-width: 736px) {
   .stoa-key { grid-template-columns: minmax(0, 1fr); }
