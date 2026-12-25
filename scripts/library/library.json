@@ -220,12 +220,12 @@
         }
       ],
       "about": [
-        "We include only the works, and the books within them, that explain Stoic ideas or argue with them.",
-        "Walter Miller&rsquo;s On Duties (1913) comes from the <a href=\"https://github.com/PerseusDL/canonical-latinLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). H. Rackham&rsquo;s On Ends (1914) and On the Nature of the Gods (1933) come from <a href=\"https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Finibus/home.html\">LacusCurtius</a>, corrected against scans of the printed books.",
+        "We include only the works that explain Stoic ideas or argue with them.",
+        "Walter Miller&rsquo;s On Duties (1913) comes from the <a href=\"https://github.com/PerseusDL/canonical-latinLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). H. Rackham&rsquo;s On Ends (second edition, 1931) and On the Nature of the Gods (1933) come from <a href=\"https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Finibus/home.html\">LacusCurtius</a>, corrected against scans of the printed books.",
         "Rackham&rsquo;s Stoic Paradoxes and On Fate (1942) were read from a <a href=\"https://archive.org/details/in.ernet.dli.2015.186497\">scan</a> of the printed book and checked word by word against a <a href=\"https://archive.org/details/cicero-in-28-volumes.-vol.-4-loeb-349\">second one</a>. The short fragments of On Fate quoted by other writers are left out.",
         "J. E. King&rsquo;s Tusculan Disputations (1927) was read from the only <a href=\"https://archive.org/details/cicero-in-28-volumes.-vol.-18-loeb-141\">scan</a> of the printed book open to us and corrected by hand, so a few scanning errors may remain. King&rsquo;s notes are left out, and some section starts were moved to the nearest sentence.",
-        "C. D. Yonge&rsquo;s translation (1877) and its notes come from the <a href=\"https://www.gutenberg.org/ebooks/14988\">Project Gutenberg</a> edition, which spells Greek words in our letters. It has no section numbers, so each section start was matched to King and the Latin by meaning; a few may be off by a sentence.",
-        "The copyright of translations from 1933 and 1942 had to be renewed. We found no renewal for either volume, so they are free to use in the United States.",
+        "C. D. Yonge&rsquo;s translations of the Tusculan Disputations and On the Nature of the Gods (1877) and their notes come from the <a href=\"https://www.gutenberg.org/ebooks/14988\">Project Gutenberg</a> edition, which spells Greek words in our letters. It has no section numbers, so each section start was matched to King, Rackham and the Latin by meaning; a few may be off by a sentence.",
+        "The copyright of translations from 1931, 1933 and 1942 had to be renewed. We found no renewal for any of these volumes, so they are free to use in the United States.",
         "The Latin of the Stoic Paradoxes is Rackham&rsquo;s own, from the same two scans; the Greek and Latin heading of each paradox is left out. The other Latin texts come from the <a href=\"https://github.com/PerseusDL/canonical-latinLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). They are not always the edition that the translator used, so wording can differ in places.",
         "Cicero is cited by book and section, such as On Duties 1.15, and those are the numbers used here. The pages follow the traditional chapters, and each is named by the sections it holds."
       ],
@@ -729,14 +729,14 @@
       "name": "On Ends",
       "author": "cicero",
       "continuous": true,
-      "blurb": "The Stoic case that only virtue is good, and Cicero’s reply. Books 3 and 4.",
-      "intro": "A debate about what matters most in life. In Book 3 Cato explains Stoic ethics, and in Book 4 Cicero argues against it.",
+      "blurb": "What is the highest good? The Epicurean, Stoic and Academic answers, each put to the test.",
+      "intro": "A debate about what matters most in life. In Book 1 Torquatus defends the Epicurean view that it is pleasure, and in Book 2 Cicero answers him. In Book 3 Cato explains Stoic ethics, and in Book 4 Cicero argues against it. In Book 5 Piso sets out the view of Antiochus and his Academy.",
       "texts": [
         {
           "id": "rackham",
           "name": "H. Rackham",
           "short": "Rackham",
-          "date": "1914"
+          "date": "1931"
         },
         {
           "id": "latin",
@@ -753,14 +753,20 @@
       "name": "On the Nature of the Gods",
       "author": "cicero",
       "continuous": true,
-      "blurb": "The Stoic view of the gods and providence, and a skeptic’s reply. Books 2 and 3.",
-      "intro": "In Book 2 the Stoic Balbus argues that the gods exist and care for the world. In Book 3 the skeptic Cotta answers him; parts of that book are lost.",
+      "blurb": "The Epicurean and Stoic views of the gods and providence, and a skeptic’s replies.",
+      "intro": "In Book 1 Velleius gives the Epicurean view of the gods, and the skeptic Cotta answers him. In Book 2 the Stoic Balbus argues that the gods exist and care for the world. In Book 3 Cotta answers him too; parts of that book are lost.",
       "texts": [
         {
           "id": "rackham",
           "name": "H. Rackham",
           "short": "Rackham",
           "date": "1933"
+        },
+        {
+          "id": "yonge",
+          "name": "C. D. Yonge",
+          "short": "Yonge",
+          "date": "1877"
         },
         {
           "id": "latin",
