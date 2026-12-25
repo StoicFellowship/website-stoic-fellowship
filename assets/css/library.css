@@ -123,18 +123,6 @@ html:not(.lib-many) .lib .who { display: none; }
 .lib .works small { display: block; font-weight: 400; font-size: 15.5px; line-height: 1.5; margin-top: 2px; }
 .lib .idx .chs a, .lib .idx .chs .off { padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 0; grid-template-columns: 48px minmax(0, 1fr); }
 
-/* Front page */
-.lib .home { padding: 36px var(--pad) 64px; }
-.lib .home h1 { font-size: clamp(30px, 4vw, 42px); }
-.lib .home > p { margin: 8px 0 28px; color: var(--soft); }
-.lib .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
-.lib .card .bust { width: 100%; max-width: 220px; height: auto; aspect-ratio: 1; margin-bottom: 16px; }
-.lib .card h2 { font-size: 24px; margin-bottom: 6px; }
-.lib .card h2 a { color: var(--plum); text-decoration: none; }
-.lib .card h2 a:hover { text-decoration: underline; }
-.lib .card li { padding: 4px 0; color: var(--soft); line-height: 1.5; }
-.lib .card small { display: block; font-size: 14.5px; }
-
 .lib .about { border-top: 4px solid var(--plum); padding: 18px var(--pad) 48px; font-size: 15px; line-height: 1.55; color: var(--soft); }
 .lib .about h2 { font-size: 24px; }
 .lib .about ul { list-style: disc; padding-left: 20px; margin-top: 10px; }
@@ -145,13 +133,11 @@ html:not(.lib-many) .lib .who { display: none; }
   .lib { --pad: 40px; }
   .lib .shell { grid-template-columns: 300px minmax(0, 1100px); }
   .lib-shut .lib .shell { grid-template-columns: minmax(0, 1fr); }
-  .lib .cards { max-width: 1240px; }
   .lib .about ul { max-width: 90ch; }
   .lib-shut:not(.lib-many) .lib .body { width: min(100%, 68ch); margin: 0 auto; }
   #lib-menu { position: sticky; top: var(--top); max-height: calc(100vh - var(--top)); overflow-y: auto; }
 }
 @media (max-width: 899px) {
-  .lib .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #lib-menu { display: none; }
   #lib-menu .mhead { display: flex; }
   .lib-drawer, .lib-drawer body { overflow: hidden; }
@@ -159,9 +145,6 @@ html:not(.lib-many) .lib .who { display: none; }
   .lib-drawer #lib-back { display: block; position: fixed; inset: 0; z-index: 10001; background: rgba(23, 32, 43, 0.45); border: 0; border-radius: 0; }
 }
 @media (max-width: 600px) {
-  .lib .cards { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .lib .card { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 18px; align-items: center; }
-  .lib .card .bust { margin: 0; }
   .lib .head { gap: 14px; }
   .lib .head .bust { width: 72px; height: 72px; }
   #lib-pick .lo { display: none; }
@@ -180,7 +163,6 @@ html:not(.lib-many) .lib .who { display: none; }
   .lib .bar { gap: 2px; padding-right: 48px; min-height: 64px; }
   .lib .steps { gap: 0; }
   .lib .steps .ic { width: 40px; }
-  .lib .home h1 { padding-right: 48px; }
   #navButton { pointer-events: none; } /* its box spans the screen and would cover the toolbar */
   #navButton .toggle { pointer-events: auto; }
   .lib-drawer #navButton { display: none; }

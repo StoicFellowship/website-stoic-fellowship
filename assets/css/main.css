@@ -3295,10 +3295,16 @@ header-template-child {
 }
 
 .hero-content .hero-cta {
-  border-color: #fff; /* maroon alone sinks into the dark part of the photo */
+  background: none; /* see-through on the photo (Mike) */
+  border-color: #fff;
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
+}
+
+.hero-content .hero-cta:hover {
+  background: rgba(188, 202, 206, 0.15);
+  border-color: #fff;
 }
 
 .hero-content .hero-cta .chevron-down {
@@ -7236,6 +7242,8 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 .guide-search-status { min-height: 1.5em; margin: 0.6em 0 0 0; font-family: var(--font-body); font-size: var(--text-small); letter-spacing: normal; text-align: center; color: #4a5563; }
 
 /* Book Clubs: square covers on the book cards */
+/* Library front page: a marble bust in place of the icon */
+.card .bust { display: block; width: 148px; height: 148px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(23, 32, 43, 0.1); }
 .card > .book-cover { flex: 0 0 auto; display: block; width: 148px; margin: 0 auto 1.1em auto; border: 0; border-radius: 14px; box-shadow: 0 1px 2px rgba(23, 32, 43, 0.12), 0 6px 16px rgba(23, 32, 43, 0.16); transition: transform 0.18s ease, box-shadow 0.18s ease; }
 .book-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 14px; box-shadow: 0 0 0 1px rgba(23, 32, 43, 0.1); }
 .card > .book-cover:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(23, 32, 43, 0.14), 0 10px 22px rgba(23, 32, 43, 0.2); }

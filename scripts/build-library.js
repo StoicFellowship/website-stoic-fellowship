@@ -24,7 +24,7 @@ const OUT = path.join(ROOT, 'library')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
 const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
 const SITE = 'https://www.stoicfellowship.com'
-const VERSION = '5' // bump when library.css or library.js changes (they are cached for hours)
+const VERSION = '6' // bump when library.css or library.js changes (they are cached for hours)
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
 const { authors, works, related } = readJson('library.json')
@@ -105,7 +105,15 @@ function menu(author, work, chapterId, book) {
 const trail = (steps) =>
   steps.map(([t, to]) => (to === undefined ? `<span aria-current="page">${esc(t)}</span>` : `<a href="/library${to && '/' + to}">${esc(t)}</a>`)).join(' / ')
 
-function layout({ title, description, url, body, about, reading }) {
+const READER_START = `  <script>
+    // Before the page is drawn: scripts are on, and the reader's menu is open or shut
+    document.documentElement.classList.add('lib-js')
+    try { if (JSON.parse(localStorage.getItem('tsf-library')).menu === false) document.documentElement.classList.add('lib-shut') } catch (e) {}
+  </script>
+`
+
+function layout({ title, description, url, body, about, reading, reader = true }) {
+  const aboutTexts = about ? `      <div class="about"><h2>About these texts</h2><ul>${about.map((t) => `<li>${t}</li>`).join('')}</ul></div>\n` : ''
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -115,26 +123,18 @@ function layout({ title, description, url, body, about, reading }) {
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${SITE}/library${url && '/' + url}" />
   <link rel="stylesheet" href="/assets/css/main.css" />
-  <link rel="stylesheet" href="/assets/css/library.css?v=${VERSION}" />
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+${reader ? `  <link rel="stylesheet" href="/assets/css/library.css?v=${VERSION}" />\n` : ''}  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <script>
-    // Before the page is drawn: scripts are on, and the reader's menu is open or shut
-    document.documentElement.classList.add('lib-js')
-    try { if (JSON.parse(localStorage.getItem('tsf-library')).menu === false) document.documentElement.classList.add('lib-shut') } catch (e) {}
-  </script>
-${MATOMO}
+${reader ? READER_START : ''}${MATOMO}
 </head>
 <body class="index">
   <div id="page-wrapper">
     <header-template-child></header-template-child>
 
-    <div class="lib">
-${body}
-${about ? `      <div class="about"><h2>About these texts</h2><ul>${about.map((t) => `<li>${t}</li>`).join('')}</ul></div>\n` : ''}    </div>
+${reader ? `    <div class="lib">\n${body}\n${aboutTexts}    </div>` : body}
 
     <footer-template-child></footer-template-child>
 
@@ -306,19 +306,36 @@ function workPages(w) {
   return pages
 }
 
-const workLine = (x, blurb) => {
+const workLine = (x) => {
   const w = works[x.work]
   if (!w) return `<li>${esc(x.name)}<small>${SOON}</small></li>`
-  return `<li><a href="/library/${w.id}">${esc(w.name)}</a>${blurb ? `<small>${esc(w.blurb)}</small>` : ''}</li>`
+  return `<li><a href="/library/${w.id}">${esc(w.name)}</a><small>${esc(w.blurb)}</small></li>`
 }
 
 const authorPage = (a) =>
   indexPage({
     url: a.id, author: a, steps: [['Library', ''], [a.name]], heading: a.name, title: `${a.name} | The Stoic Fellowship Library`, description: a.bio[0],
     main: `<div class="idx"><p class="soft">${esc(a.dates)}</p>${a.bio.map((t) => `<p>${esc(t)}</p>`).join('')}<h2>Works</h2><ul class="works">${a.works
-      .map((x) => workLine(x, true))
+      .map((x) => workLine(x))
       .join('')}</ul><p class="soft">More about ${esc(a.name)}: <a href="${esc(a.more.url)}">${esc(a.more.name)}</a></p></div>`,
   })
+
+// The front page uses the same pieces as the site's other pages, not the reader's
+const homeCard = (a) => {
+  const ready = a.works.filter((x) => works[x.work])
+  const list = (xs, name) => xs.map(name).join(' and ')
+  const text = ready.length
+    ? list(ready, (x) => `<a href="/library/${x.work}">${esc(works[x.work].name)}</a>`)
+    : `${SOON}: ${list(a.works, (x) => esc(x.name))}`
+  return `
+        <section class="card">
+          <a href="/library/${a.id}" class="icon-link" tabindex="-1" aria-hidden="true">${bust(a)}</a>
+          <p class="card-label">${esc(a.dates)}</p>
+          <header><h3>${esc(a.name)}</h3></header>
+          <p>${text}</p>
+          <a href="/library/${a.id}" class="button${ready.length ? '' : ' alt'}" aria-label="${ready.length ? 'Read' : 'About'} ${esc(a.name)}">${ready.length ? 'Start Reading' : 'About the Author'}</a>
+        </section>`
+}
 
 const homePage = () => ({
   url: '',
@@ -326,9 +343,21 @@ const homePage = () => ({
     title: 'Read the Ancient Stoics Online | The Stoic Fellowship Library',
     description: 'Read the ancient Stoics free online, with numbered sections, translations side by side, and a link and citation for every passage.',
     url: '',
-    body: `      <main class="home"><h1>Read the Stoics</h1><p>Choose a Stoic to start reading.</p><div class="cards">${authors
-      .map((a) => `<div class="card"><a href="/library/${a.id}" aria-label="About ${esc(a.name)}">${bust(a)}</a><div><h2><a href="/library/${a.id}">${esc(a.name)}</a></h2><ul>${a.works.map((x) => workLine(x)).join('')}</ul></div></div>`)
-      .join('')}</div></main>`,
+    reader: false,
+    body: `    <section id="banner"></section>
+
+    <header class="special container page-title">
+      <h1>Library</h1>
+      <p class="paragraph-center">
+        Read the ancient Stoics for free, with translations side by side and
+        a link and citation for every passage. Choose a Stoic to begin.
+      </p>
+    </header>
+
+    <section class="page-block" aria-label="Authors">
+      <div class="cards cards-4">${authors.map(homeCard).join('')}
+      </div>
+    </section>`,
   }),
 })
 

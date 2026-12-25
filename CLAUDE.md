@@ -47,6 +47,7 @@ Copyright-free translations with numbered sections, side-by-side comparison, and
 - **To change words or add texts, edit `scripts/library/`, never `library/`.** `library.json` = authors, bios, works, translations (first in the list is the one shown by default), related passages, "About these texts". `texts/<work>.json` = the texts, one list of sections per translation. A chapter listed in `books` but missing from `chapters` shows as "Coming soon".
 - All translations of a chapter must have the same number of sections (Greek numbering); the build fails if they don't.
 - Addresses: `/library/<author>`, `/library/<work>`, `/library/discourses/<book>/<chapter>#<section>`, `/library/enchiridion/<chapter>#<section>`. **These get cited: never change them without a 301.**
+- The front page (`/library`) is an ordinary page: `page-title`, then `cards cards-4`, with no `library.css`. An author's card gets a filled "Start Reading" button once a work has text; until then it says "Coming soon" with an outlined button. Every page below it is the reader, with its own layout.
 - Page styles are in `assets/css/library.css` (scoped to `.lib`), behavior in `assets/js/library.js`. Bump `VERSION` in the build script when either changes (cached 4h).
 - Texts come from Wikisource (proofread pages), Perseus (Greek, CC BY-SA 4.0: keep the credit) and the 1807 Carter scan. Don't call a translation "newest"; newer copyrighted ones exist. Arabic numerals only.
 
@@ -162,7 +163,7 @@ One look for every page. Use these pieces instead of new ones; the variables are
 - `--width-panel` (850px): **every form**: `wrapper style3 container special panel`. Labels are on the left, close to their own field.
 - `--width-text` (680px): pages that are only text (`text-page`, `paragraph-center`, primers).
 
-**Buttons** come in two sizes, set once in the "Button" block of `main.css`: `.button` (44px high, 15px text) and `.button small` (36px high, 13px text). The space around the words looks equal on every side, and a button is only as wide as its words, on phones too. Filled maroon with white text is the main action; `small` and `alt` are outlined maroon, for a lesser action or one repeated many times on a page. Don't give a page its own button colors, padding, height or width.
+**Buttons** come in two sizes, set once in the "Button" block of `main.css`: `.button` (44px high, 15px text) and `.button small` (36px high, 13px text). The space around the words looks equal on every side, and a button is only as wide as its words, on phones too. Filled maroon with white text is the main action; `small` and `alt` are outlined maroon, for a lesser action or one repeated many times on a page. The one exception is "Choose Your Path" on the home page photo: see-through with a white border. Don't give a page its own button colors, padding, height or width.
 
 **Line breaks:** headings and centered text use `text-wrap: balance`, other text `text-wrap: pretty`, and `main.js` ties together the last two words in cards, so no word is left alone on a last line. Don't fix line breaks with `<br>`. A book's title is in italics inside a sentence but not when it is the title of a page or card. The home page headline is the only text that grows with the window.
 
