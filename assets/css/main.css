@@ -25,6 +25,21 @@
   --text-heading: 24px;
   --text-section: 32px;
   --text-title: 44px;
+
+  /* Three widths for the whole site, all centered on the page.
+     text: every paragraph, list and intro (about 75 to 80 characters a line).
+     panel: a box or numbered list that holds text. With its 85px sides, the
+       text inside lines up with the text column above and below it.
+     content: rows of cards, bands, charts, and the .container. */
+  --width-text: 680px;
+  --width-panel: 850px;
+  --width-content: 1200px;
+  --gutter: 17px; /* smallest space left at the edges of the screen */
+  --margin-text: max(var(--gutter), calc(50% - var(--width-text) / 2));
+}
+
+@media screen and (max-width: 1280px) {
+  :root { --width-content: 960px; }
 }
 
 @media screen and (max-width: 736px) {
@@ -206,7 +221,7 @@ body {
 }
 
 .container {
-  width: 1400px;
+  width: var(--width-content);
 }
 
 @media screen and (max-width: 1680px) {
@@ -229,7 +244,7 @@ body {
   }
 
   .container {
-    width: 1200px;
+    width: var(--width-content);
   }
 
   #map {
@@ -259,7 +274,7 @@ body {
   }
 
   .container {
-    width: 960px;
+    width: var(--width-content);
   }
 
   #map {
@@ -2046,8 +2061,7 @@ header.special.page-title > br {
 }
 
 header.special.page-title > p {
-  max-width: 46em; /* keeps the lines readable on wide screens */
-  text-wrap: balance;
+  max-width: var(--width-text);
   justify-self: center;
   margin: 1.25em 0 0;
 }
@@ -2079,6 +2093,42 @@ footer.major {
   padding-top: 3em;
 }
 
+/* No single word left alone on a last line: headings are split into even
+   lines, text keeps its full width but moves a word or two down. */
+h1, h2, h3, h4, .step-card-title, .gt-title, .sc-question, .button {
+  text-wrap: balance;
+}
+
+p, li, dd, .step-card-text, .gt-q {
+  text-wrap: pretty;
+}
+
+/* Centered text (page intros, short notes) is split into even lines too,
+   because a short last line shows more when it is centered. */
+.page-title > p,
+.roadmap-next p,
+.team-intro,
+.team-group-note,
+.resource-library-intro,
+.section-title + .paragraph-center,
+.page-title + .paragraph-center,
+.page-title + .paragraph-center > p,
+.paragraph-center.intro {
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* A panel that holds text. Every form goes in one, so its fields are as wide
+   as the text column and never stretch across a wide screen. */
+.container.panel {
+  max-width: var(--width-panel);
+}
+
+/* Field labels start where their fields start */
+.container.panel form > h3 {
+  text-align: left;
+}
+
 /* Nick CSS Additions */
 
 .map {
@@ -2086,18 +2136,39 @@ footer.major {
   margin-right: 20%;
 }
 
-/* 20% margins, or more on wide screens so lines stay readable */
+/* The text column */
 .paragraph-center {
-  margin-left: max(20%, calc(50% - 23em));
-  margin-right: max(20%, calc(50% - 23em));
+  margin-left: var(--margin-text);
+  margin-right: var(--margin-text);
+}
+
+.center .paragraph-center {
+  font-size: var(--text-body);
 }
 
 .paragraph-center-list {
-  margin-left: max(20%, calc(50% - 23em));
-  margin-right: max(20%, calc(50% - 23em));
+  margin-left: var(--margin-text);
+  margin-right: var(--margin-text);
   padding-left: 1.75em; /* keep bullets inside the text column, indented under headings */
   list-style: circle;
   list-style-position: outside;
+}
+
+/* No room for the lines beside the title on a phone */
+@media screen and (max-width: 736px) {
+  header.special.page-title {
+    grid-template-columns: 0 minmax(0, 1fr) 0;
+    column-gap: 0;
+  }
+  header.special.page-title:before,
+  header.special.page-title:after {
+    display: none;
+  }
+}
+
+/* Same space under the title whether or not the intro is inside the header */
+.page-title:not(:has(> p)):has(+ .paragraph-center) {
+  margin-bottom: 1.25em;
 }
 
 /* Pull an intro sentence closer to the list it introduces */
@@ -2117,7 +2188,7 @@ footer.major {
 /* Numbered guide steps (e.g. /start) */
 .step-heading {
   font-family: var(--font-heading);
-  margin: 2.5em 20% 0.75em 20%;
+  margin: 2.5em var(--margin-text) 0.75em;
   padding-bottom: 0.4em;
   border-bottom: 1px solid #ddd;
   font-size: var(--text-heading);
@@ -2137,7 +2208,7 @@ footer.major {
 }
 
 .step-subheading {
-  margin: 0 20% 0.75em 20%;
+  margin: 0 var(--margin-text) 0.75em;
   font-size: var(--text-body);
   font-weight: 700;
   letter-spacing: normal;
@@ -2152,8 +2223,8 @@ footer.major {
 .hr {
   display: block;
   border-top: 1px solid #ccc;
-  margin-left: 20%;
-  margin-right: 20%;
+  margin-left: var(--margin-text);
+  margin-right: var(--margin-text);
   margin-top: 50px;
   margin-bottom: 50px;
 }
@@ -3051,21 +3122,24 @@ header-template-child {
 .hero-content {
   color: #fff;
   text-align: left;
-  max-width: 620px;
+  box-sizing: border-box;
+  max-width: max(620px, 46vw);
   padding: 3em 3.5em 4em 3.5em;
 }
 
 .hero-content h1 {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: var(--text-title);
+  /* The one title that grows with the window, to hold its own on the photo */
+  font-size: clamp(var(--text-title), 3.5vw, 80px);
   line-height: 1.15;
   margin: 0 0 0.4em 0;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
 }
 
 .hero-content p {
-  font-size: var(--text-body);
+  max-width: 30em;
+  font-size: clamp(var(--text-body), 1.3vw, 28px);
   line-height: 1.5;
   margin: 0 0 1.5em 0;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
@@ -3837,8 +3911,15 @@ body.index #main {
     top: 1.5em;
   }
 
-  header p {
+  header p,
+  .pillar-card p,
+  #three-doors p {
     text-align: center;
+  }
+
+  /* the explanation above the register form reads as text, not as an intro */
+  header.container .paragraph-center p {
+    text-align: left;
   }
 
   footer.major {
@@ -3889,18 +3970,6 @@ body.index #main {
     text-transform: lowercase;
     margin-left: 0em;
     margin-right: 0em;
-  }
-
-  .paragraph-center,
-  .paragraph-center-list {
-    margin-left: 10%;
-    margin-right: 10%;
-  }
-
-  .step-heading,
-  .step-subheading {
-    margin-left: 10%;
-    margin-right: 10%;
   }
 
   /* Wrapper */
@@ -4087,7 +4156,7 @@ body.index #main {
 
 /* Glossary Styling */
 .glossary {
-  max-width: 800px;
+  max-width: var(--width-text);
   margin: auto;
 }
 
@@ -4582,11 +4651,11 @@ select {
 
 /* Team page: current team + board emeritus (2026-12) */
 .team-section { padding: 0 1.5rem 4em; }
-.team-intro { max-width: 44em; margin: 0 auto 0.5em; text-align: center; }
-.team-group { max-width: 1240px; margin: 3.5em auto 0; }
+.team-intro { max-width: var(--width-text); margin: 0 auto 0.5em; text-align: center; }
+.team-group { max-width: var(--width-content); margin: 3.5em auto 0; }
 .team-group > h2.section-title { text-align: center; margin: 0 0 0.25em; }
 .team-group-note {
-  max-width: 40em; margin: 0 auto; text-align: center;
+  max-width: var(--width-text); margin: 0 auto; text-align: center;
   font-size: var(--text-small); line-height: 1.6em; color: #5a5d5d;
 }
 
@@ -5227,7 +5296,7 @@ input[type='file'] {
 .resource-library-intro {
   text-align: center;
   color: #666;
-  max-width: 640px;
+  max-width: var(--width-text);
   margin: 0 auto 1.75em auto;
   font-size: var(--text-body);
 }
@@ -5868,7 +5937,7 @@ input[type='file'] {
 }
 
 .resource-additional-list {
-  max-width: 760px;
+  max-width: var(--width-text);
   margin: 0 auto;
 }
 
@@ -5913,21 +5982,27 @@ input[type='file'] {
    three pillar cards (Roundtable / Podcast / Interviews). Kept as small
    button chips rather than a plain link list so it reads as one more
    deliberate section of the page instead of a leftover list of documents. */
+.facilitator-guides h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 .facilitator-guides-intro {
-  margin: 0.35em 0 1.5em 0;
-  font-style: italic;
-  color: #999;
+  text-align: center;
+  margin: 0.5em 0 1.25em 0;
   font-size: var(--text-body);
 }
 
 .facilitator-guides-list {
-  max-width: 36em;
+  max-width: var(--width-text);
   margin: 0 auto;
-  padding-left: 1.75em;
-  list-style: circle;
+  padding-left: 1.3em;
+  list-style: disc;
   text-align: left;
-  font-size: var(--text-small);
-  line-height: 1.6em;
+  font-size: var(--text-body);
 }
 
 .facilitator-guides-list li {
@@ -6111,7 +6186,7 @@ input[type='file'] {
 }
 
 .registration-choice {
-  max-width: 40em;
+  max-width: var(--width-text);
   margin: 0 auto 1em auto;
   text-align: left;
 }
@@ -6356,9 +6431,9 @@ input[type='submit'].is-disabled:hover {
 ------------------------------------------------------------------- */
 
 .video-figure {
-  max-width: 860px;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--width-panel);
   margin: 0 auto 3em auto;
-  padding: 0 1em;
 }
 
 .video-embed {
@@ -6456,7 +6531,7 @@ a.video-embed:focus-visible {
 
 /* Roadmap "at a glance" checklist and closing hand-off (/start) */
 .roadmap-glance {
-  max-width: 46em;
+  max-width: var(--width-text);
   margin: 0 auto 1em auto;
   padding: 1.1em 1.6em 1.2em;
   border: 1px solid #ddd;
@@ -6500,7 +6575,7 @@ a.video-embed:focus-visible {
 }
 
 .roadmap-next {
-  max-width: 34em;
+  max-width: var(--width-text);
   margin: 3em auto 2em auto;
   padding: 1.2em 1.6em;
   border-radius: 8px;
@@ -6632,7 +6707,7 @@ header.special.section-title h2 {
 /* "Back to roadmap" / "Back to contents" links at the end of each step */
 .back-to-roadmap {
   max-width: none;
-  margin: -1em 20% 0 20%;
+  margin: -1em var(--margin-text) 0;
   text-align: right;
   font-size: var(--text-label);
 }
@@ -6648,13 +6723,6 @@ header.special.section-title h2 {
 .back-to-roadmap .fa {
   margin-left: 0.25em;
   font-size: 0.9em;
-}
-
-@media screen and (max-width: 736px) {
-  .back-to-roadmap {
-    margin-left: 10%;
-    margin-right: 10%;
-  }
 }
 
 /* Meeting Guides: the four path cards (First Year / On Stoic Living /
@@ -6688,7 +6756,7 @@ header.special.section-title h2 {
 
 /* The First Year: each month's guiding question */
 .month-question {
-  margin: 0 20% 1em 20%;
+  margin: 0 var(--margin-text) 1em;
   color: #66023c;
   font-size: var(--text-body);
   font-style: italic;
@@ -6696,7 +6764,7 @@ header.special.section-title h2 {
 
 /* The First Year: milestone call-outs between months */
 .milestone-callout {
-  margin: 2em 20% 0 20%;
+  margin: 2em var(--margin-text) 0;
   padding: 0.9em 1.2em;
   border-left: 4px solid #66023c;
   border-radius: 6px;
@@ -6718,7 +6786,7 @@ header.special.section-title h2 {
 
 /* Get the Word Out: fill-in announcement template */
 .template-block {
-  margin: 0 20% 1.5em 20%;
+  margin: 0 var(--margin-text) 1.5em;
   padding: 1em 1.3em;
   border: 1px dashed rgba(102, 2, 60, 0.4);
   border-radius: 6px;
@@ -6732,15 +6800,6 @@ header.special.section-title h2 {
 
 .template-block p:last-child {
   margin-bottom: 0;
-}
-
-@media screen and (max-width: 736px) {
-  .month-question,
-  .milestone-callout,
-  .template-block {
-    margin-left: 10%;
-    margin-right: 10%;
-  }
 }
 
 /* ===== Kit components: session cards (The First Year), step cards and
@@ -6824,9 +6883,9 @@ header.special.section-title h2 {
 
 .session-deck {
   scroll-margin-top: 130px; /* clear the fixed site header when jumping to #month-N */
-  max-width: 52em;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--width-panel);
   margin: 2em auto 0 auto;
-  padding: 0 1em;
 }
 .session-deck-bar {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -6896,11 +6955,11 @@ header.special.section-title h2 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  max-width: 60em;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--width-content);
   margin: 0 auto 1em auto;
-  padding: 0 1em;
 }
-.step-cards.step-cards-six { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 52em; }
+.step-cards.step-cards-six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .step-card {
   display: flex; flex-direction: column; gap: 6px;
   padding: 18px 18px 20px 18px;
@@ -6940,9 +6999,9 @@ header.special.section-title h2 {
 
 /* Big-number steps, styled after the Five Socratic Moves card */
 .num-steps {
-  max-width: 46em;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--width-panel);
   margin: 2em auto 0 auto;
-  padding: 0 1em;
   color: #17202b;
   font-family: var(--font-body);
   font-size: var(--text-body);
@@ -6952,9 +7011,10 @@ header.special.section-title h2 {
 }
 .num-step {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  /* 65 + 20 = the 85px side of a panel, so the text sits on the text column */
+  grid-template-columns: 65px minmax(0, 1fr);
   gap: 20px;
-  padding: 24px 0;
+  padding: 24px 85px 24px 0;
   border-top: 1px solid #d5dae0;
   scroll-margin-top: 130px;
 }
@@ -6995,7 +7055,7 @@ header.special.section-title h2 {
 .num-step .num-step-note p:last-child { margin-bottom: 0; }
 
 @media screen and (max-width: 736px) {
-  .num-step { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .num-step { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding-right: 0; }
   .num-step .num-step-num { font-family: var(--font-heading); font-size: var(--text-section); }
   .num-step .num-step-title { font-family: var(--font-heading); font-size: var(--text-heading); }
 }
@@ -7027,9 +7087,8 @@ header.special.section-title h2 {
 }
 .num-steps-compact { scroll-margin-top: 130px; }
 .num-steps-compact .num-step {
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: 14px;
-  padding: 12px 0;
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 .num-steps-compact .num-step:last-of-type { border-bottom: 1px solid #d5dae0; }
 .num-steps-compact .num-step-num { font-family: var(--font-heading); font-size: var(--text-section); }
@@ -7045,7 +7104,7 @@ header.special.section-title h2 {
 .step-card em { font-style: italic; }
 
 /* Five navigation cards (Get the Word Out) */
-.step-cards.step-cards-five { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 64em; }
+.step-cards.step-cards-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media screen and (max-width: 1100px) {
   .step-cards.step-cards-five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -7063,9 +7122,9 @@ header.special.section-title h2 {
 /* The First Year: Gantt-style year timeline */
 .year-timeline {
   scroll-margin-top: 130px;
-  max-width: 56em;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--width-content);
   margin: 2.5em auto 0 auto;
-  padding: 0 1em;
   font-family: var(--font-body);
   color: #17202b;
   letter-spacing: normal;
@@ -7144,7 +7203,7 @@ header.special.section-title h2 {
 }
 
 /* Co-facilitator role card: a session card with a sign-up strip */
-.role-card { max-width: 52em; margin: 1.5em auto 0 auto; }
+.role-card { width: calc(100% - 2 * var(--gutter)); max-width: var(--width-panel); margin: 1.5em auto 0 auto; }
 .session-card .rc-trial .sc-seg { min-width: 120px; }
 .session-card .rc-commit {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
@@ -7182,7 +7241,8 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 /* Run a Stoa: Facilitator Resources band (for every level) */
 .resources-band {
   display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 24px; align-items: center;
-  max-width: 60em; margin: 0 auto 1em auto; padding: 22px 28px;
+  width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content);
+  margin: 0 auto 1em auto; padding: 22px 28px;
   border-radius: 14px; background: #fff; border-left: 6px solid #66023c;
   box-shadow: 0 1px 3px rgba(23, 32, 43, 0.12);
   font-family: var(--font-body); color: #17202b; text-align: left; letter-spacing: normal;
@@ -7197,10 +7257,10 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
   font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 800;
   letter-spacing: normal; text-transform: none; color: #17202b; line-height: 1.2;
 }
-.resources-band p { margin: 0; font-size: var(--text-body); line-height: 1.5; }
+.resources-band p { max-width: var(--width-text); margin: 0; font-size: var(--text-body); line-height: 1.5; }
 .resources-band .button { margin: 0; white-space: nowrap; }
 @media screen and (max-width: 736px) {
-  .resources-band { grid-template-columns: 64px minmax(0, 1fr); margin: 0 1em 1em 1em; padding: 18px; }
+  .resources-band { grid-template-columns: 64px minmax(0, 1fr); padding: 18px; }
   .resources-band img { width: 64px; height: 64px; }
   .resources-band .button { grid-column: 1 / -1; justify-self: start; }
 }
@@ -7229,7 +7289,7 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 @media (prefers-reduced-motion: reduce) { #run-paths .pillar-card > .book-cover { transition: none; } #run-paths .pillar-card > .book-cover:hover { transform: none; } }
 
 /* Book Clubs: reading schedules */
-.book-section { max-width: 52em; margin: 2.5em auto 0 auto; padding: 0 1em; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; letter-spacing: normal; color: #17202b; scroll-margin-top: 130px; }
+.book-section { width: calc(100% - 2 * var(--gutter)); max-width: var(--width-panel); margin: 2.5em auto 0 auto; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; letter-spacing: normal; color: #17202b; scroll-margin-top: 130px; }
 .book-section h2 { margin: 0 0 0.4em 0; font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b; }
 .book-section p { margin: 0 0 0.8em 0; }
 .book-section ul { margin: 0 0 1em 0; padding-left: 1.3em; list-style: disc; }
@@ -7251,7 +7311,7 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 }
 .guide-jump {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-  max-width: 72em; margin: 0 auto; padding: 0 1em;
+  width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content); margin: 0 auto;
 }
 .guide-jump a {
   padding: 8px 16px; border: 1.5px solid #66023c; border-radius: 999px; background: #fff;
@@ -7263,7 +7323,7 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 
 /* Meeting Guides: the guides by topic */
 .guide-groups {
-  max-width: 56em; margin: 2em auto 0 auto; padding: 0 1em;
+  width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content); margin: 2em auto 0 auto;
   font-family: var(--font-body); color: #17202b; letter-spacing: normal; text-align: left;
 }
 .guide-group { padding: 26px 0; border-top: 1px solid #d5dae0; scroll-margin-top: 130px; }
@@ -7326,7 +7386,7 @@ body .icons a {
 
 /* On Stoic Living page: guides by quarter */
 .year-two {
-  scroll-margin-top: 130px; max-width: 56em; margin: 3em auto 0 auto; padding: 0 1em;
+  scroll-margin-top: 130px; width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content); margin: 3em auto 0 auto;
   font-family: var(--font-body); color: #17202b; letter-spacing: normal; text-align: left;
 }
 .year-two .num-steps-eyebrow {
@@ -7337,7 +7397,7 @@ body .icons a {
   font-family: var(--font-heading); font-size: var(--text-section); font-weight: 800;
   line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b;
 }
-.year-two .y2-intro { margin: 0 0 18px 0; font-size: var(--text-body); line-height: 1.55; color: #3a4452; max-width: none; }
+.year-two .y2-intro { margin: 0 0 18px 0; font-size: var(--text-body); line-height: 1.55; color: #3a4452; max-width: var(--width-text); }
 .y2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .y2-quarter {
   background: #fff; border-radius: 12px; border-top: 4px solid #66023c;
@@ -7449,7 +7509,7 @@ body .icons a {
 
 /* On Stoic Living web documents (Meeting Primer, expanded guide) */
 .osl-doc {
-  max-width: 46em; margin: 0 auto 2.5em auto; padding: 0 1.25em;
+  width: calc(100% - 2 * var(--gutter)); max-width: var(--width-text); margin: 0 auto 2.5em auto;
   font-family: var(--font-body); font-size: var(--text-body); line-height: 1.65; color: #17202b;
   text-align: left; letter-spacing: normal;
 }
@@ -7589,7 +7649,7 @@ em { font-style: italic; }
 /* One stoa's page (/stoic-groups/<slug>), generated from scripts/templates/stoa-page.html */
 .stoa-breadcrumb { margin: 0 0 1em 0; font-size: var(--text-small); color: #5b6675; }
 .stoa-breadcrumb span { margin: 0 4px; }
-.stoa-profile { max-width: 780px; margin: 0 auto 2.5em auto; }
+.stoa-profile { max-width: var(--width-text); margin: 0 auto 2.5em auto; }
 /* Group photo(s) at the top of a stoa page; several become a carousel. */
 .stoa-photo { margin: 0 0 1.6em 0; }
 .stoa-photo img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: 12px; }

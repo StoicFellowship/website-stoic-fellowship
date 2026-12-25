@@ -141,6 +141,16 @@ Two fonts, chosen by Mike in 2026-12, self-hosted in `assets/fonts/`: **Lora** f
 
 Sizes come from the seven `--text-*` variables at the top of `assets/css/main.css` (13, 15, 17, 20, 24, 32, 44px). Use those and `--font-heading` / `--font-body` instead of new values. Only small capitals get letter-spacing. `embed/map.html` keeps its own copy of the map popup sizes.
 
+## Widths and Line Breaks
+
+Three centered widths, set at the top of `assets/css/main.css`. Use them instead of new values:
+
+- `--width-text` (680px): every paragraph, list and page intro. In a full-width page, use the `paragraph-center` class or `--margin-text`.
+- `--width-panel` (850px): a box or numbered list that holds text. Its 85px sides put the text inside on the same column as the text above and below. Add the class `panel` to a `wrapper style3 container`. **Every form goes in a panel**, with its labels on the left.
+- `--width-content` (1200px, 960px on small laptops): rows of cards, bands, charts and `.container`.
+
+Text directly under a centered title is centered; everything else is left-aligned. Headings and centered text use `text-wrap: balance`, other text `text-wrap: pretty`, so no single word is left on a last line. Don't fix line breaks with `<br>`. A book's title is in italics inside a sentence but not when it is the title of a page or card. The home page headline is the only text that grows with the window.
+
 ## Key Files
 
 - `assets/js/headerFooter.js` / `headerFooterChild.js` — injects the shared nav and footer into every page
