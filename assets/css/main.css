@@ -28,12 +28,14 @@
 
   /* Three widths for the whole site, all centered on the page.
      text: every paragraph, list and intro (about 75 to 80 characters a line).
-     panel: a box or numbered list that holds text. With its 85px sides, the
-       text inside lines up with the text column above and below it.
-     content: rows of cards, bands, charts, and the .container. */
+     panel: a form. With its 85px sides, the fields line up with the text column.
+     content: everything else: cards, numbered steps, charts, tables, and the
+       .container. */
   --width-text: 680px;
+  --width-intro: 920px; /* centered opening lines, never more than a few */
   --width-panel: 850px;
   --width-content: 1200px;
+  --card-gap: 20px;
   --gutter: 17px; /* smallest space left at the edges of the screen */
   --margin-text: max(var(--gutter), calc(50% - var(--width-text) / 2));
 }
@@ -1781,8 +1783,6 @@ html {
 }
 
 #three-doors {
-  /* Leave a bit of the page background visible above the white card
-     instead of butting it right up against the header. */
   scroll-margin-top: calc(var(--header-h, 114px) + 40px);
 }
 
@@ -2061,7 +2061,6 @@ header.special.page-title > br {
 }
 
 header.special.page-title > p {
-  max-width: var(--width-text);
   justify-self: center;
   margin: 1.25em 0 0;
 }
@@ -2110,6 +2109,7 @@ p, li, dd, .step-card-text, .gt-q {
 .team-intro,
 .team-group-note,
 .resource-library-intro,
+.center > .paragraph-center,
 .section-title + .paragraph-center,
 .page-title + .paragraph-center,
 .page-title + .paragraph-center > p,
@@ -2117,6 +2117,145 @@ p, li, dd, .step-card-text, .gt-q {
   text-align: center;
   text-wrap: balance;
 }
+
+/* The page's opening lines: larger and wider than the text below them */
+.page-title > p,
+.page-title + .paragraph-center {
+  font-size: var(--text-lead);
+}
+
+header.special.page-title > p,
+.page-title + .paragraph-center,
+.section-title + .paragraph-center,
+.paragraph-center.intro {
+  max-width: var(--width-intro);
+}
+
+.page-title + .paragraph-center,
+.section-title + .paragraph-center,
+.paragraph-center.intro {
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--gutter);
+}
+
+.page-title > p.page-intro-links {
+  font-size: var(--text-body);
+}
+
+/* ===== Cards =====
+   White means one thing: an item to open, or a form to fill in. Each item is
+   its own card, straight on the page background. Never put a white box around
+   a group of cards, or around text. */
+.page-block {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--width-content);
+  margin: 0 auto 4em auto;
+}
+
+.page-block > .step-cards {
+  width: 100%;
+}
+
+/* Every section starts the same distance below the last one */
+header.special.section-title {
+  margin: 4em auto 1.25em auto;
+  padding-top: 0;
+}
+.section-title + .paragraph-center {
+  margin-bottom: 1.75em;
+}
+
+.wrapper.container.panel {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--gutter)) !important; /* .container is !important on phones */
+  box-shadow: 0 1px 3px rgba(23, 32, 43, 0.12);
+}
+
+.map-legend + .panel {
+  margin-top: 4em;
+}
+
+.cards {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+.cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.card,
+.step-card,
+.guide-tile,
+.stoa-card,
+.author-card,
+.resources-band,
+.team-card,
+.container.panel {
+  border: 0;
+  border-top: 4px solid #66023c;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(23, 32, 43, 0.12);
+}
+
+.card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+/* Two evenly spaced rows of author cards on the Study page */
+#primary-texts .row.author-row { margin: 0 0 var(--card-gap) calc(-1 * var(--card-gap)); }
+#primary-texts .row.author-row > * { padding: 0 0 0 var(--card-gap); }
+
+.card header { margin-bottom: 0.6em; }
+.card h3 { margin: 0; }
+.card > p:not(.card-label) { flex: 1 0 auto; max-width: 30em; margin: 0 0 1.4em 0; }
+
+@media screen and (max-width: 980px) {
+  .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards-3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (max-width: 736px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .page-title > p,
+  .page-title + .paragraph-center,
+  p.team-intro { font-size: var(--text-body); }
+  #primary-texts .row.author-row { margin-bottom: 0; }
+  #primary-texts .row.author-row > * { margin-bottom: var(--card-gap); }
+}
+
+.section-buttons { text-align: center; }
+
+/* Text-only pages (Privacy Policy, Terms) */
+.text-page {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--width-text);
+  margin: 0 auto 4em auto;
+}
+.text-page ol { margin: 0 0 2em 0; padding-left: 1.4em; list-style: decimal; }
+.text-page li { margin-bottom: 0.4em; }
+
+/* Forms. Each label sits close to its own field and well away from the one
+   before it. */
+.container.panel form h3 {
+  margin: 1.75em 0 0.4em 0;
+  font-size: var(--text-body);
+  line-height: 1.4;
+}
+.container.panel form > h3:first-of-type { margin-top: 0; }
+.container.panel form p + h3:first-of-type { margin-top: 1.75em; }
+.container.panel form br { display: none; }
+.container.panel form input:not([type='submit']),
+.container.panel form select,
+.container.panel form textarea { margin-bottom: 0; }
+.container.panel form input[type='submit'] { margin-top: 2em; }
 
 /* A panel that holds text. Every form goes in one, so its fields are as wide
    as the text column and never stretch across a wide screen. */
@@ -3912,8 +4051,8 @@ body.index #main {
   }
 
   header p,
-  .pillar-card p,
-  #three-doors p {
+  .page-block > p,
+  .card p {
     text-align: center;
   }
 
@@ -4520,11 +4659,8 @@ select {
 }
 
 .team-card {
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
   padding: 1rem;
   cursor: pointer;
-  background: white;
   transition: transform 0.2s ease;
   width: 400px;
 }
@@ -4651,7 +4787,7 @@ select {
 
 /* Team page: current team + board emeritus (2026-12) */
 .team-section { padding: 0 1.5rem 4em; }
-.team-intro { max-width: var(--width-text); margin: 0 auto 0.5em; text-align: center; }
+.team-intro { max-width: var(--width-intro); font-size: var(--text-lead); margin: 0 auto 0.5em; text-align: center; }
 .team-group { max-width: var(--width-content); margin: 3.5em auto 0; }
 .team-group > h2.section-title { text-align: center; margin: 0 0 0.25em; }
 .team-group-note {
@@ -4661,7 +4797,7 @@ select {
 
 /* Current team: the same card for everyone, board or volunteer */
 #team-current {
-  display: grid; gap: 1.5rem; padding: 2rem 0 0;
+  display: grid; gap: var(--card-gap); padding: 2rem 0 0;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 #team-current .team-card { width: auto; text-align: center; }
@@ -4942,29 +5078,21 @@ input[type='file'] {
   color: #66023c;
 }
 
-/* Primary Texts / Modern Texts section headers: the title sits left, a
-   short italic tagline sits right. Both live in their own white "wrapper
-   style3" box (see the resources-study.html sections), so this row is
-   the box's own header rather than a page-wide heading. */
+/* Study page: Primary Texts / Modern Texts */
 .section-heading-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35em 1.5em;
   margin: 0 0 1.5em 0;
+  text-align: center;
 }
 
 .section-heading-row .author-section-title {
-  justify-content: flex-start;
   margin: 0;
+  font-size: var(--text-section);
+  font-weight: 700;
 }
 
 .section-tagline {
-  margin: 0 0 0 auto;
-  font-style: italic;
-  color: #999;
-  font-size: var(--text-body);
+  margin: 0.35em 0 0 0;
+  text-align: center;
 }
 
 /* Resources page: a row of author cards. On wide viewports the row lays
@@ -5024,11 +5152,7 @@ input[type='file'] {
 /* Resources page: author cards (one card per author, multiple works listed) */
 .author-card {
   text-align: left;
-  background: #faf8f4;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  border-radius: 14px;
   padding: 1.5em 1.6em;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -5295,8 +5419,7 @@ input[type='file'] {
 
 .resource-library-intro {
   text-align: center;
-  color: #666;
-  max-width: var(--width-text);
+  max-width: var(--width-intro);
   margin: 0 auto 1.75em auto;
   font-size: var(--text-body);
 }
@@ -5379,7 +5502,7 @@ input[type='file'] {
   position: sticky;
   top: var(--header-h, 0px);
   z-index: 14;
-  background: #fff;
+  background: #f3f6fa; /* the page color, so cards pass under it */
   padding: 0.6em 0 0.9em 0;
 }
 
@@ -5436,9 +5559,9 @@ input[type='file'] {
   gap: 0.5em;
   margin: 0 auto 1.25em auto;
   padding: 0.75em 1.25em;
-  background: #faf8f4;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  border-radius: 14px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(23, 32, 43, 0.12);
 }
 
 .study-filters-group {
@@ -5978,42 +6101,6 @@ input[type='file'] {
   }
 }
 
-/* Resources for Facilitators: "Facilitator Guides" sub-section beneath the
-   three pillar cards (Roundtable / Podcast / Interviews). Kept as small
-   button chips rather than a plain link list so it reads as one more
-   deliberate section of the page instead of a leftover list of documents. */
-.facilitator-guides h2 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--text-section);
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.facilitator-guides-intro {
-  text-align: center;
-  margin: 0.5em 0 1.25em 0;
-  font-size: var(--text-body);
-}
-
-.facilitator-guides-list {
-  max-width: var(--width-text);
-  margin: 0 auto;
-  padding-left: 1.3em;
-  list-style: disc;
-  text-align: left;
-  font-size: var(--text-body);
-}
-
-.facilitator-guides-list li {
-  padding-left: 0.25em;
-  margin-bottom: 0.75em;
-}
-
-.facilitator-guides-list a {
-  font-weight: 700;
-}
-
 .facilitator-guides-links {
   display: flex;
   flex-wrap: wrap;
@@ -6023,81 +6110,6 @@ input[type='file'] {
 
 .facilitator-guides-links .button.small {
   margin-top: 0;
-}
-
-/* Resources for Facilitators: the three pillar cards (Roundtable / Podcast /
-   Interviews) at the top of the page. The row is switched from the theme's
-   default float grid to flexbox so the three columns stretch to equal
-   height, then each card is its own flex column with the blurb set to grow
-   -- that pins every card's button to the same baseline regardless of small
-   differences in blurb length, title wrapping, etc. Scoped to this section
-   only so the homepage's Find/Start/Run a Stoa cards are unaffected. */
-#facilitator-pillars .row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-}
-
-#facilitator-pillars .row:before,
-#facilitator-pillars .row:after {
-  content: none;
-}
-
-#facilitator-pillars .row > div {
-  display: flex;
-}
-
-#facilitator-pillars .pillar-card {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-#facilitator-pillars .pillar-card > p {
-  flex: 1 0 auto;
-}
-
-/* Resources for Practicing Stoicism: the two pillar cards (Stoic Exercises /
-   Stoicism 101). Same equal-height-column technique as the Facilitators
-   page, scoped separately so the two pages stay independent. Each card's
-   blurb carries the explicit .pillar-card-blurb class (rather than a bare
-   "> p" selector) because the Stoicism 101 card has a second, short
-   paragraph below its button (the audio-version link) that must stay a
-   fixed size rather than growing too. */
-#practice-pillars .row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-}
-
-#practice-pillars .row:before,
-#practice-pillars .row:after {
-  content: none;
-}
-
-#practice-pillars .row > div {
-  display: flex;
-}
-
-#practice-pillars .pillar-card {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-#practice-pillars .pillar-card-blurb {
-  flex: 1 0 auto;
-}
-
-.practice-links-intro {
-  margin: 0.35em 0 1.5em 0;
-  font-style: italic;
-  color: #999;
-  font-size: var(--text-body);
 }
 
 /* Small "Listen to the audio version" trigger line under the Stoicism 101
@@ -6575,7 +6587,9 @@ a.video-embed:focus-visible {
 }
 
 .roadmap-next {
-  max-width: var(--width-text);
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--width-content);
   margin: 3em auto 2em auto;
   padding: 1.2em 1.6em;
   border-radius: 8px;
@@ -6588,7 +6602,12 @@ a.video-embed:focus-visible {
 }
 
 .roadmap-next p {
-  margin: 0;
+  max-width: var(--width-text);
+  margin: 0 auto;
+}
+
+.roadmap-next .buttons {
+  margin: 1em 0 0 0;
 }
 
 strong.lead-in {
@@ -6603,28 +6622,6 @@ strong.lead-in {
 .page-intro-links {
   font-size: var(--text-small);
   text-align: center;
-}
-
-/* Homepage four doors: equal-height cards with buttons aligned along the
-   bottom, and a clean 2x2 grid on tablets (no float staggering). */
-#three-doors .four-doors {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-#three-doors .four-doors > div {
-  display: flex;
-}
-
-#three-doors .four-doors section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-#three-doors .four-doors section p {
-  flex: 1 0 auto;
 }
 
 /* Study filters footer: "Show more topics" and "More Filters" on one line,
@@ -6723,35 +6720,6 @@ header.special.section-title h2 {
 .back-to-roadmap .fa {
   margin-left: 0.25em;
   font-size: 0.9em;
-}
-
-/* Meeting Guides: the four path cards (First Year / On Stoic Living /
-   Choose a Guide / Topic Ideas). Same equal-height technique as #facilitator-pillars. */
-#run-paths .row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-}
-
-#run-paths .row:before,
-#run-paths .row:after {
-  content: none;
-}
-
-#run-paths .row > div {
-  display: flex;
-}
-
-#run-paths .pillar-card {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-
-#run-paths .pillar-card > p {
-  flex: 1 0 auto;
 }
 
 /* The First Year: each month's guiding question */
@@ -6884,7 +6852,7 @@ header.special.section-title h2 {
 .session-deck {
   scroll-margin-top: 130px; /* clear the fixed site header when jumping to #month-N */
   width: calc(100% - 2 * var(--gutter));
-  max-width: var(--width-panel);
+  max-width: var(--width-content);
   margin: 2em auto 0 auto;
 }
 .session-deck-bar {
@@ -6954,24 +6922,20 @@ header.special.section-title h2 {
 .step-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--card-gap);
   width: calc(100% - 2 * var(--gutter));
   max-width: var(--width-content);
   margin: 0 auto 1em auto;
 }
-.step-cards.step-cards-six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.step-cards.step-cards-six, .step-cards.step-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.step-cards.step-cards-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .step-card {
   display: flex; flex-direction: column; gap: 6px;
   padding: 18px 18px 20px 18px;
-  border-top: 6px solid #66023c;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(23, 32, 43, 0.12);
   color: #17202b;
   font-family: var(--font-body);
   text-align: left;
   text-decoration: none;
-  border-bottom: 0;
   line-height: 1.4;
   letter-spacing: normal;
 }
@@ -6991,16 +6955,16 @@ header.special.section-title h2 {
 .step-card .step-card-text { font-size: var(--text-small); color: #3a4452; }
 
 @media screen and (max-width: 980px) {
-  .step-cards, .step-cards.step-cards-six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-cards, .step-cards.step-cards-six, .step-cards.step-cards-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media screen and (max-width: 480px) {
-  .step-cards, .step-cards.step-cards-six { grid-template-columns: minmax(0, 1fr); }
+  .step-cards, .step-cards.step-cards-six, .step-cards.step-cards-three, .step-cards.step-cards-two { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Big-number steps, styled after the Five Socratic Moves card */
 .num-steps {
   width: calc(100% - 2 * var(--gutter));
-  max-width: var(--width-panel);
+  max-width: var(--width-content);
   margin: 2em auto 0 auto;
   color: #17202b;
   font-family: var(--font-body);
@@ -7011,10 +6975,11 @@ header.special.section-title h2 {
 }
 .num-step {
   display: grid;
-  /* 65 + 20 = the 85px side of a panel, so the text sits on the text column */
-  grid-template-columns: 65px minmax(0, 1fr);
+  /* number, title, text: together they fill the page width, and the text
+     keeps a readable length */
+  grid-template-columns: 65px minmax(0, 1fr) minmax(0, 700px);
   gap: 20px;
-  padding: 24px 85px 24px 0;
+  padding: 32px 0;
   border-top: 1px solid #d5dae0;
   scroll-margin-top: 130px;
 }
@@ -7054,8 +7019,15 @@ header.special.section-title h2 {
 }
 .num-step .num-step-note p:last-child { margin-bottom: 0; }
 
+@media screen and (max-width: 1280px) {
+  .num-step, .guide-groups .guide-group-head { grid-template-columns: 65px minmax(0, 1fr) minmax(0, 600px); }
+}
+@media screen and (max-width: 980px) {
+  .num-step, .guide-groups .guide-group-head { grid-template-columns: 65px minmax(0, 1fr); row-gap: 8px; }
+  .num-step-body { grid-column: 2; }
+}
 @media screen and (max-width: 736px) {
-  .num-step { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding-right: 0; }
+  .num-step { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 12px; }
   .num-step .num-step-num { font-family: var(--font-heading); font-size: var(--text-section); }
   .num-step .num-step-title { font-family: var(--font-heading); font-size: var(--text-heading); }
 }
@@ -7203,7 +7175,7 @@ header.special.section-title h2 {
 }
 
 /* Co-facilitator role card: a session card with a sign-up strip */
-.role-card { width: calc(100% - 2 * var(--gutter)); max-width: var(--width-panel); margin: 1.5em auto 0 auto; }
+.role-card { width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content); margin: 1.5em auto 0 auto; }
 .session-card .rc-trial .sc-seg { min-width: 120px; }
 .session-card .rc-commit {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
@@ -7234,17 +7206,13 @@ header.special.section-title h2 {
 }
 .level-badge .level-dots i.on { background: #66023c; }
 header.special.page-title p.level-badge { display: flex; width: fit-content; margin: 0.4em auto 0.8em auto; }
-#run-paths .pillar-card > .level-badge { flex: 0 0 auto; }
 #each-meeting { margin-top: 2em; }
-#run-paths .pillar-card .level-badge { margin: 0.6em 0 0 0; }
 
 /* Run a Stoa: Facilitator Resources band (for every level) */
 .resources-band {
   display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 24px; align-items: center;
   width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content);
   margin: 0 auto 1em auto; padding: 22px 28px;
-  border-radius: 14px; background: #fff; border-left: 6px solid #66023c;
-  box-shadow: 0 1px 3px rgba(23, 32, 43, 0.12);
   font-family: var(--font-body); color: #17202b; text-align: left; letter-spacing: normal;
 }
 .resources-band img { width: 96px; height: 96px; }
@@ -7273,7 +7241,6 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
   margin: 0.6em 0 0 0; font-family: var(--font-body); font-size: var(--text-label); font-weight: 700;
   letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; color: #66023c;
 }
-#run-paths .pillar-card > .card-label { flex: 0 0 auto; }
 #choose { scroll-margin-top: 130px; }
 
 /* Meeting Topics: keyword search */
@@ -7282,15 +7249,16 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 .guide-search-status { min-height: 1.5em; margin: 0.6em 0 0 0; font-family: var(--font-body); font-size: var(--text-small); letter-spacing: normal; text-align: center; color: #4a5563; }
 
 /* Book Clubs: square covers on the book cards */
-#run-paths .pillar-card > .book-cover { flex: 0 0 auto; display: block; width: 148px; margin: 0 auto 1.1em auto; border: 0; border-radius: 14px; box-shadow: 0 1px 2px rgba(23, 32, 43, 0.12), 0 6px 16px rgba(23, 32, 43, 0.16); transition: transform 0.18s ease, box-shadow 0.18s ease; }
-.book-cover img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(23, 32, 43, 0.1); }
-#run-paths .pillar-card > .book-cover:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(23, 32, 43, 0.14), 0 10px 22px rgba(23, 32, 43, 0.2); }
+.card > .book-cover { flex: 0 0 auto; display: block; width: 148px; margin: 0 auto 1.1em auto; border: 0; border-radius: 14px; box-shadow: 0 1px 2px rgba(23, 32, 43, 0.12), 0 6px 16px rgba(23, 32, 43, 0.16); transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.book-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 14px; box-shadow: 0 0 0 1px rgba(23, 32, 43, 0.1); }
+.card > .book-cover:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(23, 32, 43, 0.14), 0 10px 22px rgba(23, 32, 43, 0.2); }
 .book-cover:focus-visible { outline: 2px solid #66023c; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { #run-paths .pillar-card > .book-cover { transition: none; } #run-paths .pillar-card > .book-cover:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card > .book-cover { transition: none; } .card > .book-cover:hover { transform: none; } }
 
 /* Book Clubs: reading schedules */
-.book-section { width: calc(100% - 2 * var(--gutter)); max-width: var(--width-panel); margin: 2.5em auto 0 auto; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; letter-spacing: normal; color: #17202b; scroll-margin-top: 130px; }
+.book-section { width: calc(100% - 2 * var(--gutter)); max-width: var(--width-content); margin: 2.5em auto 0 auto; font-family: var(--font-body); font-size: var(--text-body); line-height: 1.55; letter-spacing: normal; color: #17202b; scroll-margin-top: 130px; }
 .book-section h2 { margin: 0 0 0.4em 0; font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; line-height: 1.2; letter-spacing: normal; text-transform: none; color: #17202b; }
+.book-section > p, .book-section > ul { max-width: var(--width-text); }
 .book-section p { margin: 0 0 0.8em 0; }
 .book-section ul { margin: 0 0 1em 0; padding-left: 1.3em; list-style: disc; }
 .book-section li { margin: 0 0 0.35em 0; padding-left: 0.15em; }
@@ -7328,15 +7296,14 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 }
 .guide-group { padding: 26px 0; border-top: 1px solid #d5dae0; scroll-margin-top: 130px; }
 .guide-group:last-child { border-bottom: 1px solid #d5dae0; }
-.guide-group-head { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; margin-bottom: 16px; }
+.guide-group-head { display: grid; grid-template-columns: 65px minmax(0, 1fr) minmax(0, 700px); gap: 20px; margin-bottom: 16px; }
 .guide-group-head .num-step-num { font-family: var(--font-heading); font-size: var(--text-title); font-weight: 800; line-height: 1; color: #66023c; }
 .guide-group-head .num-step-label { margin: 0; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4a5563; }
 .guide-group-head .num-step-title { margin: 2px 0 6px 0; padding: 0; border: 0; font-family: var(--font-heading); font-size: var(--text-heading); font-weight: 700; letter-spacing: normal; text-transform: none; color: #17202b; }
 .guide-group-desc { margin: 0; font-size: var(--text-body); line-height: 1.5; color: #3a4452; }
-.guide-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.guide-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); }
 .guide-tile {
-  background: #fff; border-radius: 12px; border-top: 4px solid #66023c;
-  box-shadow: 0 1px 3px rgba(23, 32, 43, 0.12); scroll-margin-top: 130px;
+  scroll-margin-top: 130px;
 }
 .guide-tile[open] { grid-column: 1 / -1; }
 .guide-tile > summary {
@@ -7359,7 +7326,7 @@ header.special.page-title p.level-badge { display: flex; width: fit-content; mar
 .guide-tile .session-card { box-shadow: none; border-radius: 0 0 12px 12px; }
 @media screen and (max-width: 736px) {
   .guide-tiles { grid-template-columns: minmax(0, 1fr); }
-  .guide-group-head { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .guide-groups .guide-group-head { grid-template-columns: 40px minmax(0, 1fr); gap: 8px 12px; }
   .guide-group-head .num-step-num { font-family: var(--font-heading); font-size: var(--text-section); }
 }
 
@@ -7616,13 +7583,12 @@ em { font-style: italic; }
   border-bottom: 1px solid #d5dae0; scroll-margin-top: 80px;
 }
 .stoa-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--card-gap);
 }
 .stoa-card {
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: flex-start;
-  padding: 18px; border: 1px solid #d5dae0; border-top: 4px solid #66023c;
-  border-radius: 12px; background: #fff;
+  padding: 18px;
 }
 .stoa-card-new { border-top-color: #247a78; }
 /* Status icon beside the stoa name: maroon star = member, teal sprout = new. */

@@ -75,7 +75,7 @@
 
   // In narrow cards, keep the last two words together so none is left alone
   // on the last line (CSS text-wrap can't always manage it there).
-  $('.pillar-card p, #three-doors p, .step-card-text, .field-definitions li').each(function () {
+  $('.page-title > p, .section-title + p, .card p, .step-card-text, .field-definitions li').each(function () {
     const text = this.lastChild
     if (text && text.nodeType === Node.TEXT_NODE)
       text.data = text.data.trimEnd().replace(/(\S+\s+\S+)\s+(\S+)$/, '$1\u00a0$2')

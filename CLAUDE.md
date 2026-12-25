@@ -141,15 +141,27 @@ Two fonts, chosen by Mike in 2026-12, self-hosted in `assets/fonts/`: **Lora** f
 
 Sizes come from the seven `--text-*` variables at the top of `assets/css/main.css` (13, 15, 17, 20, 24, 32, 44px). Use those and `--font-heading` / `--font-body` instead of new values. Only small capitals get letter-spacing. `embed/map.html` keeps its own copy of the map popup sizes.
 
-## Widths and Line Breaks
+## Page Layout: Cards, Widths and Line Breaks
 
-Three centered widths, set at the top of `assets/css/main.css`. Use them instead of new values:
+One look for every page. Use these pieces instead of new ones; the variables are at the top of `assets/css/main.css`.
 
-- `--width-text` (680px): every paragraph, list and page intro. In a full-width page, use the `paragraph-center` class or `--margin-text`.
-- `--width-panel` (850px): a box or numbered list that holds text. Its 85px sides put the text inside on the same column as the text above and below. Add the class `panel` to a `wrapper style3 container`. **Every form goes in a panel**, with its labels on the left.
-- `--width-content` (1200px, 960px on small laptops): rows of cards, bands, charts and `.container`.
+**Order of a page:** `page-title` header with its centered intro, then sections. Each section after the first starts with `<header class="special container no-lines section-title"><h2>` and, if it needs one, a one or two sentence `<p class="paragraph-center">` right after it.
 
-Text directly under a centered title is centered; everything else is left-aligned. Headings and centered text use `text-wrap: balance`, other text `text-wrap: pretty`, so no single word is left on a last line. Don't fix line breaks with `<br>`. A book's title is in italics inside a sentence but not when it is the title of a page or card. The home page headline is the only text that grows with the window.
+**White means one thing: an item to open, or a form.** Never put a white box around a group of cards or around text; those sit on the page background inside `<section class="page-block">`. All cards share one style (white, 4px maroon top edge, 12px corners, 20px gaps):
+
+- `cards cards-2/3/4` with `<section class="card">`: icon, title, a sentence or two, a button.
+- `step-cards` (plus `-two`, `-three`, `-five`, `-six`) with `<a class="step-card">`: short links without an icon; the whole card is the link.
+- `guide-tile`, `stoa-card`, `author-card`, `team-card`, `resources-band` (a single wide item).
+- `roadmap-next`: the tinted "what next" note at the end of a page.
+
+**Widths**, all centered:
+
+- `--width-content` (1200px, 960px on small laptops): everything unless listed below. Numbered steps (`num-step`) fill it with three columns: number, title, text. The markup is `num-step-num`, `num-step-head`, `num-step-body`.
+- `--width-intro` (920px): centered intros, in lines of equal length.
+- `--width-panel` (850px): **every form**: `wrapper style3 container special panel`. Labels are on the left, close to their own field.
+- `--width-text` (680px): pages that are only text (`text-page`, `paragraph-center`, primers).
+
+**Line breaks:** headings and centered text use `text-wrap: balance`, other text `text-wrap: pretty`, and `main.js` ties together the last two words in cards, so no word is left alone on a last line. Don't fix line breaks with `<br>`. A book's title is in italics inside a sentence but not when it is the title of a page or card. The home page headline is the only text that grows with the window.
 
 ## Key Files
 
