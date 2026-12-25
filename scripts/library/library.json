@@ -223,6 +223,7 @@
         "Walter Miller&rsquo;s On Duties (1913) comes from the <a href=\"https://github.com/PerseusDL/canonical-latinLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). H. Rackham&rsquo;s On Ends (1914) and On the Nature of the Gods (1933) come from <a href=\"https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Finibus/home.html\">LacusCurtius</a>, corrected against scans of the printed books.",
         "Rackham&rsquo;s Stoic Paradoxes and On Fate (1942) were read from a <a href=\"https://archive.org/details/in.ernet.dli.2015.186497\">scan</a> of the printed book and checked word by word against a <a href=\"https://archive.org/details/cicero-in-28-volumes.-vol.-4-loeb-349\">second one</a>. The short fragments of On Fate quoted by other writers are left out.",
         "J. E. King&rsquo;s Tusculan Disputations (1927) was read from the only <a href=\"https://archive.org/details/cicero-in-28-volumes.-vol.-18-loeb-141\">scan</a> of the printed book open to us and corrected by hand, so a few scanning errors may remain. King&rsquo;s notes are left out, and some section starts were moved to the nearest sentence.",
+        "C. D. Yonge&rsquo;s translation (1877) and its notes come from the <a href=\"https://www.gutenberg.org/ebooks/14988\">Project Gutenberg</a> edition, which spells Greek words in our letters. It has no section numbers, so each section start was matched to King and the Latin by meaning; a few may be off by a sentence.",
         "The copyright of translations from 1933 and 1942 had to be renewed. We found no renewal for either volume, so they are free to use in the United States.",
         "The Latin of the Stoic Paradoxes is Rackham&rsquo;s own, from the same two scans; the Greek and Latin heading of each paradox is left out. The other Latin texts come from the <a href=\"https://github.com/PerseusDL/canonical-latinLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). They are not always the edition that the translator used, so wording can differ in places.",
         "Cicero is cited by book and section, such as On Duties 1.15, and those are the numbers used here. The pages follow the traditional chapters, and each is named by the sections it holds."
@@ -765,6 +766,12 @@
           "name": "J. E. King",
           "short": "King",
           "date": "1927"
+        },
+        {
+          "id": "yonge",
+          "name": "C. D. Yonge",
+          "short": "Yonge",
+          "date": "1877"
         },
         {
           "id": "latin",
