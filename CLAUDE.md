@@ -9,6 +9,7 @@ Static HTML/CSS/JS site for The Stoic Fellowship. No build step — edit files d
 - Hosted on **Netlify**, published from repo root (see `netlify.toml`)
 - Routing is controlled by **`_redirects`** — check there first if a URL isn't resolving
 - Netlify Functions live in `netlify/functions/` and are bundled with esbuild
+- The official address is **`https://stoicfellowship.com`**, without `www`. Use it in canonical tags, the sitemap and copied links. Every new page needs a `<link rel="canonical">`. The www-to-root redirect belongs in Cloudflare, not `_redirects`
 - Response headers are set in **`_headers`** (currently only the framing policy for `/embed/*`)
 
 ### Embeddable map
@@ -19,7 +20,7 @@ Static HTML/CSS/JS site for The Stoic Fellowship. No build step — edit files d
 - Framing is restricted by `frame-ancestors` in `_headers`. To allow a new host, add its origin there. Don't add `X-Frame-Options` — its `ALLOW-FROM` directive is dead and some browsers treat it as `DENY`.
 - Height is controlled by the embedding page's `<iframe>`, not by us — the page fills 100% of whatever frame it's given. **Mighty Networks strips the `style` height**, so the working snippet uses the `height` attribute:
   ```html
-  <iframe src="https://www.stoicfellowship.com/embed/map"
+  <iframe src="https://stoicfellowship.com/embed/map"
           width="100%" height="420" style="border:0; display:block;"
           loading="lazy" title="Map of Stoic communities"></iframe>
   ```

@@ -40,14 +40,14 @@ const PAGE = path.join(ROOT, 'stoic-groups.html')
 const STOA_TEMPLATE = path.join(__dirname, 'templates', 'stoa-page.html')
 const STOA_DIR = path.join(ROOT, 'stoic-groups')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
-const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
+const SITEMAP_HOST = 'https://stoicfellowship.com'
 const NEARBY_MAX = 6
 const PHOTO_MAX = 8 // per stoa
 const PHOTO_MAX_BYTES = 20 * 1024 * 1024
 // On Netlify, serve photos through Netlify's Image CDN so large phone photos
 // are resized and compressed automatically. Locally, link the files directly.
 const USE_IMAGE_CDN = process.env.NETLIFY === 'true'
-const SITE = 'https://www.stoicfellowship.com'
+const SITE = 'https://stoicfellowship.com'
 const LISTED_STATUSES = ['Member Stoa', 'New Stoa']
 
 // Status icons: maroon star = member stoa (same as the map marker), teal tea

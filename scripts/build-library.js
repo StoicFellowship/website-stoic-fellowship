@@ -27,8 +27,8 @@ const ROOT = path.join(__dirname, '..')
 const DATA = path.join(__dirname, 'library')
 const OUT = path.join(ROOT, 'library')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
-const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
-const SITE = 'https://www.stoicfellowship.com'
+const SITEMAP_HOST = 'https://stoicfellowship.com'
+const SITE = 'https://stoicfellowship.com'
 const VERSION = '12' // bump when library.css or library.js changes (they are cached for hours)
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
@@ -424,7 +424,7 @@ function check() {
 function updateSitemap(urls) {
   const own = new RegExp(`\\s*<url>\\s*<loc>${SITEMAP_HOST}/library(/[^<]*)?</loc>\\s*</url>`, 'g')
   const xml = fs.readFileSync(SITEMAP, 'utf8').replace(own, '')
-  const add = urls.map((u) => `    <url>\n        <loc>${SITEMAP_HOST}/library${u && '/' + u}</loc>\n    </url>\n`).join('\n')
+  const add = urls.map((u) => `    <url>\n        <loc>${SITEMAP_HOST}${u}</loc>\n    </url>\n`).join('\n')
   fs.writeFileSync(SITEMAP, xml.replace('</urlset>', add + '\n</urlset>'))
 }
 
@@ -436,7 +436,9 @@ for (const p of pages) {
   const parent = p.url === '' || pages.some((q) => q.url.startsWith(p.url + '/'))
   const file = path.join(OUT, parent ? path.join(p.url, 'index.html') : p.url + '.html')
   fs.mkdirSync(path.dirname(file), { recursive: true })
-  fs.writeFileSync(file, p.html)
+  // Netlify sends a folder's address to the one ending in "/", so name that one as the official address
+  p.address = `/library${p.url && '/' + p.url}${parent ? '/' : ''}`
+  fs.writeFileSync(file, parent ? p.html.replace(/(<link rel="canonical" href="[^"]*?)\/?"/, '$1/"') : p.html)
 }
-if (process.env.NETLIFY === 'true') updateSitemap(pages.map((p) => p.url))
+if (process.env.NETLIFY === 'true') updateSitemap(pages.map((p) => p.address))
 console.log(`library: wrote ${pages.length} pages`)
