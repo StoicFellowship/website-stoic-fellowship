@@ -7499,9 +7499,13 @@ em { font-style: italic; }
 .stoa-card:has(a:focus-visible) { outline: 3px solid #66023c; outline-offset: 2px; }
 
 /* One stoa's page (/stoic-groups/<slug>), generated from scripts/templates/stoa-page.html */
-.stoa-breadcrumb { margin: 0 0 1em 0; font-size: var(--text-small); color: #5b6675; }
+.stoa-breadcrumb { max-width: var(--width-text); margin: 0 auto 1em auto; font-size: var(--text-small); color: #5b6675; }
 .stoa-breadcrumb span { margin: 0 4px; }
 .stoa-profile { max-width: var(--width-text); margin: 0 auto 2.5em auto; }
+.stoa-details .stoa-website { grid-column: 1 / -1; }
+.stoa-website dd { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.stoa-website svg { flex: 0 0 auto; width: 18px; height: 18px; color: #66023c; }
+.stoa-help { margin: 0.8em 0 0 0; font-size: var(--text-body); color: #5b6675; }
 /* Group photo(s) at the top of a stoa page; several become a carousel. */
 .stoa-photo { margin: 0 0 1.6em 0; }
 .stoa-photo img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: 12px; }

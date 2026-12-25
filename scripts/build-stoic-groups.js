@@ -342,8 +342,10 @@ function whereLine(s) {
   return based
 }
 
-// A few plain sentences built from the Notion fields, so every page has
-// readable text even without a description. Membership isn't stated: every
+// A few plain sentences built from the Notion fields. Only the last one (how
+// to get in touch) is shown on the page, since the details list already says
+// the rest; the full text is used as the search description when a stoa has
+// no description of its own. Membership isn't stated: every
 // stoa listed here is a member (or a new stoa).
 function aboutText(s) {
   const { place } = splitLocation(s.location)
@@ -367,9 +369,14 @@ function aboutText(s) {
   if (line !== `${subject} meets`) out.push(line + '.')
 
   out.push(
-    cleanUrl(s.website)
-      ? 'Newcomers are welcome. Visit the stoa\'s website for meeting times and how to join.'
-      : 'Newcomers are welcome. To get in touch, use the form on <a href="/find#find-local">Find a Stoa</a> and we\'ll help you connect.'
+    /^mailto:/.test(cleanUrl(s.website))
+      ? (() => {
+          const email = esc(cleanUrl(s.website).replace(/^mailto:/, '').split('?')[0])
+          return `Contact the stoa facilitator at <a href="mailto:${email}">${email}</a> for meeting times and how to join.`
+        })()
+      : cleanUrl(s.website)
+      ? 'Visit the stoa\'s website for meeting times and how to join.'
+      : 'To get in touch, use the form on <a href="/find#join-a-stoa-form">Find a Stoa</a> and we\'ll help you connect.'
   )
   return out
 }
@@ -382,6 +389,33 @@ function nearbyStoas(s, all) {
     .filter((o) => !isWide(o) && country && splitLocation(o.location).country === country)
     .sort((a, b) => distanceKm(s, a) - distanceKm(s, b) || byName(a, b))
     .slice(0, NEARBY_MAX)
+}
+
+// "https://www.meetup.com/philly-stoics/?ref=x" -> "meetup.com/philly-stoics"
+function shortUrl(url) {
+  try {
+    const u = new URL(url)
+    const short = (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/+$/, '')
+    return short.length > 48 ? short.slice(0, 47) + '…' : short
+  } catch {
+    return url
+  }
+}
+
+const LINK_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.07 0l3.54-3.54a5 5 0 0 0-7.07-7.07l-1.24 1.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10a5 5 0 0 0-7.07 0l-3.54 3.54a5 5 0 0 0 7.07 7.07l1.24-1.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+const MAIL_ICON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+// The Notion "Website" field holds either a web address or, for a stoa with
+// no website, an email address (cleanUrl turns that into mailto:).
+function websiteRow(url, name) {
+  if (/^mailto:/.test(url)) {
+    const email = url.replace(/^mailto:/, '').split('?')[0]
+    return `<div class="stoa-website"><dt>Email</dt><dd>${MAIL_ICON}<a href="mailto:${esc(email)}" aria-label="Email ${esc(name)}: ${esc(email)}">${esc(email)}</a></dd></div>`
+  }
+  return `<div class="stoa-website"><dt>Website</dt><dd>${LINK_ICON}<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(name)} website: ${esc(shortUrl(url))} (opens in a new tab)">${esc(shortUrl(url))}</a></dd></div>`
 }
 
 function renderStoaPage(template, s, all) {
@@ -407,6 +441,7 @@ function renderStoaPage(template, s, all) {
     s.frequency && s.frequency !== 'Other' ? ['Meets', s.frequency] : null,
     lang ? ['Language', lang] : null,
     s.founded ? ['Founded', s.founded] : null,
+    url ? ['Website', url] : null,
   ].filter(Boolean)
 
   // The stoa's own description, split into paragraphs on blank lines/newlines.
@@ -434,12 +469,12 @@ function renderStoaPage(template, s, all) {
       <div class="stoa-profile">${renderPhotos(s)}
         ${descriptionHtml ? `<div class="stoa-description">\n          ${descriptionHtml}\n        </div>` : ''}
         <div class="stoa-about">
-          ${aboutText(s).map((t) => `<p>${t.includes('<a ') ? t : esc(t)}</p>`).join('\n          ')}
+          <p>${aboutText(s).slice(-1)[0]}</p>
         </div>
         <dl class="stoa-details">
-          ${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Status' ? statusIcon(isNew).replace(/ role="img"[^>]*>/, ' aria-hidden="true">') : ''}${esc(v)}</dd></div>`).join('\n          ')}
+          ${facts.map(([k, v]) => k === 'Website' ? websiteRow(v, s.name) : `<div><dt>${esc(k)}</dt><dd>${k === 'Status' ? statusIcon(isNew).replace(/ role="img"[^>]*>/, ' aria-hidden="true">') : ''}${esc(v)}</dd></div>`).join('\n          ')}
         </dl>
-        ${url ? `<a class="button stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit Website: ${esc(s.name)} (opens in a new tab)">Visit Website</a>` : ''}
+        ${url ? `<p class="stoa-help">Can't reach them? <a href="/find#join-a-stoa-form">Let us know</a> and we'll help you connect.</p>` : ''}
       </div>
 ${
   nearby.length
