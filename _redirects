@@ -135,6 +135,42 @@
 /resources/kit/guides/how-to-be-a-stoic-part-one/*  /book-clubs/how-to-be-a-stoic  301
 /resources/kit/guides/how-to-be-a-stoic-part-two/*  /book-clubs/how-to-be-a-stoic  301
 
+# Musonius's Lectures and Fragments became two works (2026-12). Fragments are 22 to 53; the rest are lectures.
+/library/lectures-and-fragments  /library/musonius-rufus  301
+/library/lectures-and-fragments/22  /library/musonius-fragments/22  301
+/library/lectures-and-fragments/23  /library/musonius-fragments/23  301
+/library/lectures-and-fragments/24  /library/musonius-fragments/24  301
+/library/lectures-and-fragments/25  /library/musonius-fragments/25  301
+/library/lectures-and-fragments/26  /library/musonius-fragments/26  301
+/library/lectures-and-fragments/27  /library/musonius-fragments/27  301
+/library/lectures-and-fragments/28  /library/musonius-fragments/28  301
+/library/lectures-and-fragments/29  /library/musonius-fragments/29  301
+/library/lectures-and-fragments/30  /library/musonius-fragments/30  301
+/library/lectures-and-fragments/31  /library/musonius-fragments/31  301
+/library/lectures-and-fragments/32  /library/musonius-fragments/32  301
+/library/lectures-and-fragments/33  /library/musonius-fragments/33  301
+/library/lectures-and-fragments/34  /library/musonius-fragments/34  301
+/library/lectures-and-fragments/35  /library/musonius-fragments/35  301
+/library/lectures-and-fragments/36  /library/musonius-fragments/36  301
+/library/lectures-and-fragments/37  /library/musonius-fragments/37  301
+/library/lectures-and-fragments/38  /library/musonius-fragments/38  301
+/library/lectures-and-fragments/39  /library/musonius-fragments/39  301
+/library/lectures-and-fragments/40  /library/musonius-fragments/40  301
+/library/lectures-and-fragments/41  /library/musonius-fragments/41  301
+/library/lectures-and-fragments/42  /library/musonius-fragments/42  301
+/library/lectures-and-fragments/43  /library/musonius-fragments/43  301
+/library/lectures-and-fragments/44  /library/musonius-fragments/44  301
+/library/lectures-and-fragments/45  /library/musonius-fragments/45  301
+/library/lectures-and-fragments/46  /library/musonius-fragments/46  301
+/library/lectures-and-fragments/47  /library/musonius-fragments/47  301
+/library/lectures-and-fragments/48  /library/musonius-fragments/48  301
+/library/lectures-and-fragments/49  /library/musonius-fragments/49  301
+/library/lectures-and-fragments/50  /library/musonius-fragments/50  301
+/library/lectures-and-fragments/51  /library/musonius-fragments/51  301
+/library/lectures-and-fragments/52  /library/musonius-fragments/52  301
+/library/lectures-and-fragments/53  /library/musonius-fragments/53  301
+/library/lectures-and-fragments/*  /library/musonius-lectures/:splat  301
+
 # Stoa pages (/stoic-groups/<slug>) are generated at build time from Notion.
 # A stoa that is no longer listed has no page; send its old link to the hub.
 # Not forced, so pages that exist are served normally.
