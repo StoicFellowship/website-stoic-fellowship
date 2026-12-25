@@ -118,7 +118,7 @@
     const s = e.dataset.s && e.dataset.s !== '0' ? e.dataset.s : ''
     const col = e.closest('.col') || cols.find((c) => c.dataset.text === shown[0])
     if (e.dataset.s) group(e).forEach((x) => x.classList.add('hit'))
-    const ref = read.dataset.ref + (s && '.' + s)
+    const ref = s ? read.dataset.base + s : read.dataset.ref
     $('lib-pt').textContent = ref
     $('lib-pu').textContent = read.dataset.url + (s && '#' + s)
     $('lib-pc').textContent = `${read.dataset.author}, ${ref}, ${col.dataset.cite}.`

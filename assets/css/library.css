@@ -65,6 +65,8 @@
 .lib .chs a, .lib .chs .off { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 6px; padding: 7px 6px; border-radius: 6px; text-decoration: none; color: var(--ink); }
 .lib .chs a, .lib .col p a.fn { font-weight: 400; } /* not running text, so not bold like the site's other links */
 .lib .chs b { color: var(--plum); }
+.lib .chs.ranges a { grid-template-columns: 74px minmax(0, 1fr); }
+.lib .chs.ranges b { white-space: nowrap; }
 .lib .chs .off, .lib .chs .off b { color: #5d6773; }
 .lib .chs a:hover { background: var(--tint); }
 .lib .chs a[aria-current], .lib .chs a[aria-current] b { background: var(--plum); color: #fff; }
@@ -130,6 +132,7 @@ html:not(.lib-many) .lib .who { display: none; }
 .lib .works li { border-top: 1px solid var(--line); padding: 14px 0; font-weight: 700; font-size: 18px; }
 .lib .works small { display: block; font-weight: 400; font-size: 15.5px; line-height: 1.5; margin-top: 2px; }
 .lib .idx .chs a, .lib .idx .chs .off { padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 0; grid-template-columns: 48px minmax(0, 1fr); }
+.lib .idx .chs.ranges a { grid-template-columns: 84px minmax(0, 1fr); }
 
 .lib .about { border-top: 4px solid var(--plum); padding: 18px var(--pad) 48px; font-size: 15px; line-height: 1.55; color: var(--soft); }
 .lib .about h2 { font-size: 24px; }

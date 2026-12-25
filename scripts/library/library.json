@@ -147,6 +147,81 @@
         "The Greek is Leopold&rsquo;s edition from the <a href=\"https://github.com/PerseusDL/canonical-greekLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>).",
         "Each book is one page, and the numbers are the traditional chapters, so Meditations 2.1 is Book 2, chapter 1. Where Haines and Long divide chapters differently, they follow the Greek."
       ]
+    },
+    {
+      "id": "cicero",
+      "name": "Cicero",
+      "dates": "106 to 43 BCE",
+      "bio": [
+        "Marcus Tullius Cicero was a Roman statesman and orator, and consul in 63 BCE. He studied with the Stoic Diodotus, who later lived in his house, and heard the Stoic Posidonius lecture in Rhodes.",
+        "He was not a Stoic himself but a follower of the skeptical Academy, which weighed the arguments on every side. The writings of the early Stoics are almost entirely lost, so his accounts and criticisms of their ideas are among our best sources. He was killed in 43 BCE on the orders of Mark Antony and his allies."
+      ],
+      "more": {
+        "url": "https://plato.stanford.edu/entries/cicero/",
+        "name": "Stanford Encyclopedia of Philosophy"
+      },
+      "card": [
+        {
+          "to": "on-duties",
+          "name": "On Duties"
+        },
+        {
+          "to": "on-ends",
+          "name": "On Ends"
+        },
+        {
+          "to": "cicero",
+          "name": "more"
+        }
+      ],
+      "works": [
+        {
+          "work": "on-duties"
+        },
+        {
+          "work": "on-ends"
+        },
+        {
+          "work": "stoic-paradoxes"
+        },
+        {
+          "work": "on-the-nature-of-the-gods"
+        },
+        {
+          "work": "on-fate"
+        }
+      ],
+      "about": [
+        "We include only the works, and the books within them, that explain Stoic ideas or argue with them.",
+        "Walter Miller&rsquo;s On Duties (1913) comes from the <a href=\"https://github.com/PerseusDL/canonical-latinLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). H. Rackham&rsquo;s On Ends (1914) and On the Nature of the Gods (1933) come from <a href=\"https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/de_Finibus/home.html\">LacusCurtius</a>, corrected against scans of the printed books.",
+        "Rackham&rsquo;s Stoic Paradoxes and On Fate (1942) were read from a <a href=\"https://archive.org/details/in.ernet.dli.2015.186497\">scan</a> of the printed book and checked word by word against a <a href=\"https://archive.org/details/cicero-in-28-volumes.-vol.-4-loeb-349\">second one</a>. The short fragments of On Fate quoted by other writers are left out.",
+        "The copyright of translations from 1933 and 1942 had to be renewed. We found no renewal for either volume, so they are free to use in the United States.",
+        "The Latin texts come from the <a href=\"https://github.com/PerseusDL/canonical-latinLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>). They are not always the edition that the translator used, so wording can differ in places.",
+        "Cicero is cited by book and section, such as On Duties 1.15, and those are the numbers used here. The pages follow the traditional chapters, and each is named by the sections it holds."
+      ]
+    },
+    {
+      "id": "diogenes-laertius",
+      "name": "Diogenes Laertius",
+      "dates": "Probably 3rd century CE",
+      "bio": [
+        "Almost nothing is known about Diogenes Laertius beyond his book, a history of Greek philosophers from Thales to Epicurus. He probably wrote it in the first half of the 200s.",
+        "He was a collector of other people’s writings more than a philosopher, and there is no sign that he was a Stoic. Many of the books he quotes are lost, which makes him a main source for the lives and teachings of Zeno, Cleanthes and Chrysippus."
+      ],
+      "more": {
+        "url": "https://iep.utm.edu/diogenes_laertius/",
+        "name": "Internet Encyclopedia of Philosophy"
+      },
+      "works": [
+        {
+          "work": "lives-of-the-eminent-philosophers"
+        }
+      ],
+      "about": [
+        "R. D. Hicks&rsquo;s translation (Loeb Classical Library, 1925) and the Greek text printed with it come from the <a href=\"https://github.com/PerseusDL/canonical-greekLit\">Perseus Digital Library</a> (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>).",
+        "We include Book 7, on the Stoics. The book breaks off partway through the list of Chrysippus&rsquo;s writings.",
+        "The Lives are cited by book and section, such as 7.87. The division into pages and the page titles are ours."
+      ]
     }
   ],
   "works": {
@@ -577,6 +652,179 @@
           "date": "1887"
         }
       ]
+    },
+    "on-duties": {
+      "name": "On Duties",
+      "author": "cicero",
+      "continuous": true,
+      "blurb": "How to do what is right, drawn largely from the Stoics.",
+      "intro": "Written in 44 BCE as a long letter to his son Marcus. Books 1 and 2 follow the Stoic Panaetius, and all three ask what we owe to one another.",
+      "texts": [
+        {
+          "id": "miller",
+          "name": "Walter Miller",
+          "short": "Miller",
+          "date": "1913"
+        },
+        {
+          "id": "latin",
+          "name": "Latin text",
+          "short": "Latin",
+          "date": "ed. W. Miller, 1913",
+          "lang": "la",
+          "credit": "Latin text, ed. W. Miller, 1913",
+          "cite": "Latin text ed. W. Miller (1913)"
+        }
+      ]
+    },
+    "on-ends": {
+      "name": "On Ends",
+      "author": "cicero",
+      "continuous": true,
+      "blurb": "The Stoic case that only virtue is good, and Cicero’s reply. Books 3 and 4.",
+      "intro": "A debate about what matters most in life. In Book 3 Cato explains Stoic ethics, and in Book 4 Cicero argues against it.",
+      "texts": [
+        {
+          "id": "rackham",
+          "name": "H. Rackham",
+          "short": "Rackham",
+          "date": "1914"
+        },
+        {
+          "id": "latin",
+          "name": "Latin text",
+          "short": "Latin",
+          "date": "ed. T. Schiche, 1915",
+          "lang": "la",
+          "credit": "Latin text, ed. T. Schiche, 1915",
+          "cite": "Latin text ed. T. Schiche (1915)"
+        }
+      ]
+    },
+    "on-the-nature-of-the-gods": {
+      "name": "On the Nature of the Gods",
+      "author": "cicero",
+      "continuous": true,
+      "blurb": "The Stoic view of the gods and providence, and a skeptic’s reply. Books 2 and 3.",
+      "intro": "In Book 2 the Stoic Balbus argues that the gods exist and care for the world. In Book 3 the skeptic Cotta answers him; parts of that book are lost.",
+      "texts": [
+        {
+          "id": "rackham",
+          "name": "H. Rackham",
+          "short": "Rackham",
+          "date": "1933"
+        },
+        {
+          "id": "latin",
+          "name": "Latin text",
+          "short": "Latin",
+          "date": "ed. O. Plasberg, 1917",
+          "lang": "la",
+          "credit": "Latin text, ed. O. Plasberg, 1917",
+          "cite": "Latin text ed. O. Plasberg (1917)"
+        }
+      ]
+    },
+    "stoic-paradoxes": {
+      "name": "Stoic Paradoxes",
+      "author": "cicero",
+      "continuous": true,
+      "blurb": "Six surprising Stoic claims, such as “only the wise man is free.”",
+      "intro": "Cicero takes six Stoic claims that sound absurd to most people and defends each one in plain, forceful language.",
+      "texts": [
+        {
+          "id": "rackham",
+          "name": "H. Rackham",
+          "short": "Rackham",
+          "date": "1942"
+        }
+      ],
+      "titles": {
+        "1": "Preface",
+        "6": "Paradox 1: Only what is morally noble is good",
+        "16": "Paradox 2: The possession of virtue is sufficient for happiness",
+        "20": "Paradox 3: Transgressions are equal and right actions equal",
+        "27": "Paradox 4: Every foolish man is mad",
+        "33": "Paradox 5: Only the wise man is free, and every foolish man is a slave",
+        "42": "Paradox 6: The wise man alone is rich"
+      }
+    },
+    "on-fate": {
+      "name": "On Fate",
+      "author": "cicero",
+      "continuous": true,
+      "blurb": "Whether our choices are free if everything has a cause.",
+      "intro": "A discussion of fate and free choice, including the view of Chrysippus. The beginning, the end and some parts between are lost.",
+      "texts": [
+        {
+          "id": "rackham",
+          "name": "H. Rackham",
+          "short": "Rackham",
+          "date": "1942"
+        },
+        {
+          "id": "latin",
+          "name": "Latin text",
+          "short": "Latin",
+          "date": "ed. C. F. W. Müller, 1915",
+          "lang": "la",
+          "credit": "Latin text, ed. C. F. W. Müller, 1915",
+          "cite": "Latin text ed. C. F. W. Müller (1915)"
+        }
+      ]
+    },
+    "lives-of-the-eminent-philosophers": {
+      "name": "Lives of the Eminent Philosophers",
+      "author": "diogenes-laertius",
+      "continuous": true,
+      "blurb": "The lives and teachings of the early Stoics. Book 7.",
+      "intro": "Book 7 is about the Stoics from Zeno to Chrysippus. Its summary of Stoic logic, ethics and physics is one of the fullest that survive.",
+      "texts": [
+        {
+          "id": "hicks",
+          "name": "R. D. Hicks",
+          "short": "Hicks",
+          "date": "1925"
+        },
+        {
+          "id": "greek",
+          "name": "Greek text",
+          "short": "Greek",
+          "date": "ed. R. D. Hicks, 1925",
+          "lang": "grc",
+          "credit": "Greek text, ed. R. D. Hicks, 1925",
+          "cite": "Greek text ed. R. D. Hicks (1925)"
+        }
+      ],
+      "titles": {
+        "7.1": "Zeno of Citium: his life",
+        "7.13": "Zeno: his habits and sayings",
+        "7.27": "Zeno: his death, books and students",
+        "7.39": "The parts of philosophy",
+        "7.42": "Logic and dialectic",
+        "7.49": "Impressions and knowledge",
+        "7.55": "Language and style",
+        "7.63": "Statements",
+        "7.76": "Arguments",
+        "7.84": "Ethics: living in agreement with nature",
+        "7.90": "Virtue",
+        "7.94": "What is good",
+        "7.104": "Things indifferent, and duties",
+        "7.110": "The emotions",
+        "7.117": "The wise person",
+        "7.132": "Physics: the principles and the elements",
+        "7.138": "The cosmos",
+        "7.147": "God, nature and fate",
+        "7.151": "The heavens, the weather and the earth",
+        "7.156": "The soul",
+        "7.160": "Ariston",
+        "7.165": "Herillus",
+        "7.166": "Dionysius the Renegade",
+        "7.168": "Cleanthes",
+        "7.177": "Sphaerus",
+        "7.179": "Chrysippus",
+        "7.189": "The books of Chrysippus"
+      }
     }
   },
   "related": {
