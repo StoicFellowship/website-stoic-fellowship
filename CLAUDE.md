@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Static HTML/CSS/JS site for The Stoic Fellowship. No build step — edit files directly and they deploy as-is (one exception: the `/stoic-groups` directory is generated from Notion at build time; see below). Published from the repo root via Netlify.
+Static HTML/CSS/JS site for The Stoic Fellowship. No build step — edit files directly and they deploy as-is (two exceptions, both generated at build time: the `/stoic-groups` directory, from Notion, and the `/library` of Stoic texts; see below). Published from the repo root via Netlify.
 
 ## Deployment
 
@@ -28,7 +28,7 @@ Static HTML/CSS/JS site for The Stoic Fellowship. No build step — edit files d
 
 ### Stoic Groups directory (`/stoic-groups`)
 
-The one exception to "no build step". The Netlify build command runs `scripts/build-stoic-groups.js`, which queries the Notion stoa DB for **Status = Member Stoa or New Stoa** (Active Stoas are left off on purpose) and:
+The Netlify build command runs `scripts/build-stoic-groups.js`, which queries the Notion stoa DB for **Status = Member Stoa or New Stoa** (Active Stoas are left off on purpose) and:
 - fills in `stoic-groups.html` between its `<!-- STOAS:...:START/END -->` markers (cards grouped by country; Notion `Reach` = Regional/Global go in a group at the top; blank Reach = Local);
 - writes one page per stoa to `stoic-groups/<slug>.html` from `scripts/templates/stoa-page.html` (served at `/stoic-groups/<slug>`; folder is generated only and gitignored). Slug = Notion `Slug` column if set, else the stoa's name;
 - adds those pages to `sitemap.xml`.
@@ -39,6 +39,16 @@ The one exception to "no build step". The Netlify build command runs `scripts/bu
 - Only public fields are read (never Facilitator, Email, IP). `Description` and `Founding Year` show on the stoa pages only, not on the hub cards.
 - Group photos: Notion `Group Photo` (Files & media, up to 8) are downloaded during the build into `stoic-groups/photos/` (Notion file links expire after an hour) and served through Netlify's Image CDN (`/.netlify/images`) for resizing. One photo = a figure; several = a scroll-snap carousel. Optional `Photo Caption` text column = alt text + caption. A photo that fails to download is skipped, never fails the build. Photos vanish automatically when a stoa leaves the list, since the folder is rebuilt each deploy.
 - Local preview with made-up data: `node scripts/build-stoic-groups.js --sample scripts/stoic-groups-sample.json` (rewrites `stoic-groups.html` and `sitemap.xml`; don't commit those results).
+
+### Library of Stoic texts (`/library`)
+
+Copyright-free translations with numbered sections, side-by-side comparison, and a link and citation for every section. Also generated at build time: `scripts/build-library.js` writes the whole `library/` folder (gitignored) and, on Netlify, adds its pages to `sitemap.xml`.
+- Preview locally: `node scripts/build-library.js` (no credentials needed).
+- **To change words or add texts, edit `scripts/library/`, never `library/`.** `library.json` = authors, bios, works, translations (first in the list is the one shown by default), related passages, "About these texts". `texts/<work>.json` = the texts, one list of sections per translation. A chapter listed in `books` but missing from `chapters` shows as "Coming soon".
+- All translations of a chapter must have the same number of sections (Greek numbering); the build fails if they don't.
+- Addresses: `/library/<author>`, `/library/<work>`, `/library/discourses/<book>/<chapter>#<section>`, `/library/enchiridion/<chapter>#<section>`. **These get cited: never change them without a 301.**
+- Page styles are in `assets/css/library.css` (scoped to `.lib`), behavior in `assets/js/library.js`. Bump `VERSION` in the build script when either changes (cached 4h).
+- Texts come from Wikisource (proofread pages), Perseus (Greek, CC BY-SA 4.0: keep the credit) and the 1807 Carter scan. Don't call a translation "newest"; newer copyrighted ones exist. Arabic numerals only.
 
 ## Forms & Backend
 

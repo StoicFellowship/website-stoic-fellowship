@@ -38,6 +38,11 @@ class HeaderTemplateChild extends HTMLElement {
                   </a>
                 </li>
                 <li>
+                  <a href='/library'>
+                    Library
+                  </a>
+                </li>
+                <li>
                   <a href='/resources/study'>
                     For Study
                   </a>

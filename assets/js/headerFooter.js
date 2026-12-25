@@ -28,6 +28,9 @@ class HeaderTemplate extends HTMLElement {
               <a href="/resources/facilitators">For Facilitators</a>
             </li>
             <li>
+              <a href="/library">Library</a>
+            </li>
+            <li>
               <a href="/resources/study">For Study</a>
             </li>
             <li>
