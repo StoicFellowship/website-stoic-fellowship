@@ -13,7 +13,8 @@
 // can be read, linked to and searched without JavaScript.
 //
 // Marks used in the texts: *emphasis*, {{1}} = translator's note 1,
-// a blank line = new paragraph, a line break = line of verse.
+// a blank line = new paragraph, a line break = line of verse. An empty section is one
+// that is missing from the original; its number is skipped.
 
 const fs = require('fs')
 const path = require('path')
@@ -24,7 +25,7 @@ const OUT = path.join(ROOT, 'library')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
 const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
 const SITE = 'https://www.stoicfellowship.com'
-const VERSION = '8' // bump when library.css or library.js changes (they are cached for hours)
+const VERSION = '9' // bump when library.css or library.js changes (they are cached for hours)
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
 const { authors, works, related } = readJson('library.json')
@@ -54,14 +55,15 @@ const plain = (s) => s.replace(/\{\{\d+\}\}|\*/g, '').replace(/\s+/g, ' ').trim(
 // Every chapter of a work in reading order. "ready" is false until its text is added.
 function chapters(w) {
   const row = (id, title) => ({ id, title, ready: !!w.chapters[id] })
-  if (w.books) return w.books.flatMap((b, i) => b.map((t, j) => ({ ...row(`${i + 1}.${j + 1}`, t), book: i + 1 })))
+  // A chapter without a title is listed by its opening words (after its heading, if it has one)
+  const opening = (id) => plain(w.chapters[id].texts[w.texts[0].id][0].replace(/^\*[^*]+\*\n\n/, '')).split(' ').slice(0, 8).join(' ').replace(/[,;:.]$/, '') + '…'
+  if (w.books) return w.books.flatMap((b, i) => titles(b).map((t, j) => ((id) => ({ ...row(id, t || opening(id)), book: i + 1 }))(`${i + 1}.${j + 1}`)))
   return Object.keys(w.chapters)
-    .sort((a, b) => a - b)
-    .map((id) => {
-      const words = plain(w.chapters[id].texts[w.texts[0].id][0]).split(' ')
-      return row(id, words.slice(0, 8).join(' ').replace(/[,;:.]$/, '') + '…')
-    })
+    .sort((a, b) => parseInt(a) - parseInt(b) || (a > b ? 1 : -1)) // 10, 10a, 11
+    .map((id) => row(id, (w.titles && w.titles[id]) || opening(id)))
 }
+// A book is a list of chapter titles, or just the number of chapters if they have none
+const titles = (b) => (typeof b === 'number' ? Array(b).fill('') : b)
 
 function chapterList(w, book, current) {
   const rows = chapters(w).filter((c) => !book || c.book === book)
@@ -81,10 +83,13 @@ function menu(author, work, chapterId, book) {
   const faces = authors
     .map((a) => `<a href="/library/${a.id}"${a === author ? ' aria-current="true"' : ''}>${bust(a)}<span>${esc(a.name)}</span></a>`)
     .join('')
+  // With many works, only the one being read is spread out; the others are links to their own pages
+  const many = author.works.length > 4
   const lists = author.works
     .map((x) => {
       if (!x.work) return `<p class="soon"><b>${esc(x.name)}</b><small>${SOON}</small></p>`
       const w = works[x.work]
+      if (many && w !== work) return `<p class="other"><a href="/library/${w.id}">${esc(w.name)}</a></p>`
       const on = (work === w && book) || 1
       const body = w.books
         ? `<div class="books">${w.books
@@ -172,11 +177,14 @@ ${main}
 
 // ---------- Texts ----------
 
+// Notes are lettered a to z, then aa, ab and so on
+const letter = (n) => (n > 26 ? letter(Math.floor((n - 1) / 26)) : '') + 'abcdefghijklmnopqrstuvwxyz'[(n - 1) % 26]
+
 function inline(s) {
   return esc(s)
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/\{\{(\d+)\}\}/g, (_, n) => {
-      const l = 'abcdefghijklmnopqrstuvwxyz'[n - 1]
+      const l = letter(n)
       return `<a class="fn" href="#note-${l}" aria-label="Translator’s note ${l}">${l}</a>`
     })
 }
@@ -187,7 +195,7 @@ function column(t, secs, first) {
   let p = null
   secs.forEach((s, i) => {
     const no = many ? i + 1 : 0
-    if (t.lang) p = null // the Greek starts a new line at each section
+    if (t.lang === 'grc') p = null // the Greek starts a new line at each section
     s.split('\n\n').forEach((bit, j) => {
       if (j) p = null
       if (!bit.trim()) return
@@ -210,7 +218,13 @@ function chapterPage(w, list, at) {
   const url = chapterPath(w, c.id)
   const texts = w.texts.filter((t) => data.texts[t.id])
   const ref = `${w.name} ${c.id}`
-  const heading = w.books ? `${c.id} ${c.title}` : ref
+  // "1.1 Of the things…", "Letter 1: On saving time", "Meditations, Book 2", "Enchiridion 5"
+  const heading =
+    w.books && typeof w.books[0] !== 'number' ? `${c.id} ${c.title}`
+    : w.titles && w.titles[c.id] ? `${w.unit} ${c.id}: ${c.title}`
+    : w.untitled ? `${w.untitled} ${c.id}`
+    : w.unit ? `${w.name}, ${w.unit} ${c.id}`
+    : ref
 
   const picks = texts
     .map(
@@ -237,7 +251,7 @@ function chapterPage(w, list, at) {
     .map(
       ([id, list]) =>
         `        <div class="extra notes" data-notes="${id}"${id === texts[0].id ? '' : ' hidden'}><h2>${esc(texts.find((t) => t.id === id).short)}’s notes</h2><ol>${list
-          .map((n, i) => `<li id="note-${'abcdefghijklmnopqrstuvwxyz'[i]}">${inline(n)}</li>`)
+          .map((n, i) => `<li id="note-${letter(i + 1)}">${inline(n)}</li>`)
           .join('')}</ol></div>\n`
     )
     .join('')
@@ -258,7 +272,7 @@ ${notes}${rel}        <div class="foot">${step(at - 1, 'prev', '', true)}${step(
   return {
     url,
     html: layout({
-      title: `${author.name}, ${w.name} ${c.id}${w.books ? ': ' + c.title : ''} | The Stoic Fellowship Library`,
+      title: `${author.name}, ${heading === ref || !heading.startsWith(w.name) ? ref : heading}${heading.endsWith(c.title) ? ': ' + c.title : ''} | The Stoic Fellowship Library`,
       description: opening.length > 155 ? opening.slice(0, 155).replace(/\s\S*$/, '') + '…' : opening,
       url,
       reading: true,
@@ -281,9 +295,9 @@ const indexPage = (o) => ({
 function workPages(w) {
   const author = authorOf(w)
   const base = [['Library', ''], [author.name, author.id]]
-  const count = (n) => `${n} chapters`
+  const count = (n) => `${n} ${n === 1 ? 'chapter' : 'chapters'}`
   const main = w.books
-    ? `<ul class="works">${w.books.map((b, i) => `<li><a href="/library/${w.id}/${i + 1}">Book ${i + 1}</a><small>${count(b.length)}</small></li>`).join('')}</ul>`
+    ? `<ul class="works">${w.books.map((b, i) => `<li><a href="/library/${w.id}/${i + 1}">Book ${i + 1}</a><small>${count(titles(b).length)}</small></li>`).join('')}</ul>`
     : `<ol class="chs">${chapterList(w, 0)}</ol>`
   const pages = [
     indexPage({
@@ -296,8 +310,8 @@ function workPages(w) {
     pages.push(
       indexPage({
         url: `${w.id}/${n}`, author, work: w, book: n, steps: [...base, [w.name, w.id], [`Book ${n}`]], heading: `${w.name}, Book ${n}`,
-        title: `${author.name}, ${w.name}, Book ${n} | The Stoic Fellowship Library`, description: `The ${b.length} chapters of Book ${n} of the ${w.name} of ${author.name}.`,
-        main: `<div class="idx"><p class="soft">${count(b.length)}</p><ol class="chs">${chapterList(w, n)}</ol></div>`,
+        title: `${author.name}, ${w.name}, Book ${n} | The Stoic Fellowship Library`, description: `The ${titles(b).length} chapters of Book ${n} of the ${w.name} of ${author.name}.`,
+        main: `<div class="idx"><p class="soft">${count(titles(b).length)}</p><ol class="chs">${chapterList(w, n)}</ol></div>`,
       })
     )
   })
@@ -324,8 +338,10 @@ const authorPage = (a) =>
 // Every philosopher gets the same button, whether or not their texts are ready
 const homeCard = (a) => {
   const ready = a.works.filter((x) => works[x.work])
-  const list = (xs, name) => xs.map(name).join(' and ')
-  const text = ready.length
+  const list = (xs, name) => xs.map(name).join(', ').replace(/, ([^,]*)$/, ' and $1')
+  const text = a.card
+    ? list(a.card, (x) => `<a href="/library/${x.to}">${esc(x.name)}</a>`)
+    : ready.length
     ? list(ready, (x) => `<a href="/library/${x.work}">${esc(works[x.work].name)}</a>`)
     : `${SOON}: ${list(a.works, (x) => esc(x.name))}`
   return `

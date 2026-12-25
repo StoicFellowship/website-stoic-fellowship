@@ -52,9 +52,12 @@
 #lib-menu .who4 .bust { width: 52px; height: 52px; }
 #lib-menu .who4 a:hover { background: var(--tint); }
 #lib-menu .who4 a[aria-current], #lib-menu .books a[aria-current] { background: var(--plum); color: #fff; }
-#lib-menu details, #lib-menu .soon { border-top: 1px solid var(--line); }
+#lib-menu details, #lib-menu .soon, #lib-menu .other { border-top: 1px solid var(--line); }
 #lib-menu summary { font-weight: 700; padding: 11px 4px; cursor: pointer; }
 #lib-menu .soon { padding: 11px 4px; }
+#lib-menu .other { margin: 0; }
+#lib-menu .other a { display: block; padding: 11px 4px; font-weight: 700; text-decoration: none; color: var(--ink); }
+#lib-menu .other a:hover { background: var(--tint); }
 #lib-menu .soon small { display: block; font-size: 14.5px; }
 #lib-menu .books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 8px; }
 #lib-menu .books a { display: grid; place-items: center; min-height: 40px; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); border: 1px solid #8b95a1; border-radius: 8px; }
