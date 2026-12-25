@@ -129,7 +129,7 @@
 
 # Outside readings printed in meeting guides (QR codes). If a reading moves, change its address here;
 # never remove the short link.
-/reading/making-progress  https://stoicismtoday.substack.com/p/how-to-make-progress-in-stoicism  302
+/reading/making-progress  https://modernstoicism.com/how-to-make-progress-in-stoicism-some-advice-from-seneca-by-david-fideler/  302
 
 # Two-part How to Be a Stoic guides replaced by chapter guides (2026-12)
 /resources/kit/guides/how-to-be-a-stoic-part-one/*  /book-clubs/how-to-be-a-stoic  301

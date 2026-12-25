@@ -4462,6 +4462,10 @@ dd {
   color: #5A4E54;
 }
 .map-legend-formats .map-legend-item { gap: 6px; }
+.map-legend-note {
+  margin: 14px 0 0;
+  text-align: center;
+}
 
 /* New stoas (Status "New Stoa" in Notion; see map.js NEW_STOA_ICON): a soft
    teal halo pulses behind the marker so newly registered stoas stand out. */

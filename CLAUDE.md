@@ -122,6 +122,7 @@ Rules:
 
 **Facilitator pages (reorganized 2026-12-24)** — each page has one job:
 - **Menus** are in `assets/js/headerFooter.js` and its twin `headerFooterChild.js`: change both. `/resources` (`resources/index.html`) is the landing page for the Resources menu, with one card for each menu item in the same order: Facilitator Resources first (our main audience), then Stoicism 101, Library, Books & Articles (`/resources/books-and-articles`), Exercises & Courses (`/resources/practice`). Stoic Organizations is under About but keeps its address. The podcast is about running a stoa, so it's on Facilitator Resources, not in the menu.
+- The front page has three doors: Find, Start and Run a Stoa. Registering is not a door and not in the menu (Mike, 2026-12-25: people who only want a listing aren't the audience). `/register` is linked from `/run`, `/start` (top and step 3), `/get-the-word-out`, and under the map key on `/find`.
 - `/run` is how to lead a meeting. It points to Meeting Guides and Facilitator Resources.
 - `/resources/facilitators` has four cards (Meeting Guides, Roundtable, Podcast, Interviews) and a short list of how-to and event guides.
 - `/meeting-guides` is the hub for what to run: `/first-year` (The First Year, new stoas), `/on-stoic-living` (established stoas), `#choose` (Meeting Topics: every guide by topic, with keyword search, on the same page) and `/book-clubs`.

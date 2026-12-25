@@ -22,9 +22,6 @@ class HeaderTemplateChild extends HTMLElement {
                   <a href='/start'>Start a group</a>
                 </li>
                 <li>
-                  <a href='/register'>Register a group</a>
-                </li>
-                <li>
                   <a href='/run'>Run a group</a>
                 </li>
               </ul>

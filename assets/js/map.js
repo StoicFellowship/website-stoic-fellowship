@@ -143,7 +143,7 @@ function discSvg(style, size, inner, label) {
 function formatLabel(stoa) {
   const format = formatOf({ ...stoa, paid: false })
   if (format === 'wide') return String(stoa.reach).trim().toLowerCase() === 'global' ? 'Global' : 'Regional'
-  return { inperson: 'In person', hybrid: 'In person + online', online: 'Online' }[format]
+  return { inperson: 'In person', hybrid: 'Hybrid', online: 'Online' }[format]
 }
 
 const STOA_ICON_SIZE = 30
