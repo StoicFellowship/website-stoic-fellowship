@@ -35,6 +35,7 @@ The Netlify build command runs `scripts/build-stoic-groups.js`, which queries th
 - Then `scripts/` is deleted from the build output so it isn't published.
 - Needs `NOTION_API_KEY` and `NOTION_STOA_DB_ID` available to **Builds** in Netlify. A Notion error fails the build on purpose, so the last good deploy stays live.
 - Notion changes show up on the next deploy. `netlify/functions/nightly-rebuild.js` (scheduled `@daily` in `netlify.toml`) triggers one via the `BUILD_HOOK_URL` env var.
+- `stoic-groups.html` and `scripts/templates/stoa-page.html` load `main.css?v=<date>`: bump that date when you change their styles, or browsers may show the new page with a cached old stylesheet. Inline icons also carry width/height so a stale stylesheet can't blow them up.
 - `_redirects` sends `/stoic-groups/*` for stoas no longer listed to the hub (not forced, so existing pages win).
 - Only public fields are read (never Facilitator, Email, IP). `Description` and `Founding Year` show on the stoa pages only, not on the hub cards.
 - Group photos: Notion `Group Photo` (Files & media, up to 8) are downloaded during the build into `stoic-groups/photos/` (Notion file links expire after an hour) and served through Netlify's Image CDN (`/.netlify/images`) for resizing. One photo = a figure; several = a scroll-snap carousel. Optional `Photo Caption` text column = alt text + caption. A photo that fails to download is skipped, never fails the build. Photos vanish automatically when a stoa leaves the list, since the folder is rebuilt each deploy.

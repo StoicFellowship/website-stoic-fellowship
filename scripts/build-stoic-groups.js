@@ -55,13 +55,13 @@ const LISTED_STATUSES = ['Member Stoa', 'New Stoa']
 // so colour is never the only signal.
 const STOA_ICONS = {
   member:
-    '<svg viewBox="160 150 396 378" aria-hidden="true" focusable="false"><polygon fill="#66023c" points="358.3,156.83 407.74,290.27 549.9,296.03 438.31,384.34 476.72,521.35 358.3,442.46 239.81,521.35 278.23,384.34 166.63,296.03 308.8,290.27"/></svg>',
+    '<svg width="18" height="18" viewBox="160 150 396 378" aria-hidden="true" focusable="false"><polygon fill="#66023c" points="358.3,156.83 407.74,290.27 549.9,296.03 438.31,384.34 476.72,521.35 358.3,442.46 239.81,521.35 278.23,384.34 166.63,296.03 308.8,290.27"/></svg>',
   new:
-    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5C4 11.5 9.5 4.5 20 4c.4 9.8-6.3 16-15.5 15.5z" fill="#247a78"/><path d="M6 18L15.5 8.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M4.6 19.4L2.8 21.2" stroke="#247a78" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5C4 11.5 9.5 4.5 20 4c.4 9.8-6.3 16-15.5 15.5z" fill="#247a78"/><path d="M6 18L15.5 8.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M4.6 19.4L2.8 21.2" stroke="#247a78" stroke-width="1.8" stroke-linecap="round"/></svg>',
   // Previous New Stoa symbol (sprout, matches the map marker). To switch
   // back, use this as `new` above and in the key in stoic-groups.html:
   newSprout:
-    '<svg viewBox="5 5 14 14" aria-hidden="true" focusable="false"><path d="M12 18v-7" stroke="#247a78" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#247a78"/><path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#247a78"/></svg>',
+    '<svg width="18" height="18" viewBox="5 5 14 14" aria-hidden="true" focusable="false"><path d="M12 18v-7" stroke="#247a78" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#247a78"/><path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#247a78"/></svg>',
 }
 
 const statusIcon = (isNew) => {
@@ -403,10 +403,10 @@ function shortUrl(url) {
 }
 
 const LINK_ICON =
-  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.07 0l3.54-3.54a5 5 0 0 0-7.07-7.07l-1.24 1.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10a5 5 0 0 0-7.07 0l-3.54 3.54a5 5 0 0 0 7.07 7.07l1.24-1.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.07 0l3.54-3.54a5 5 0 0 0-7.07-7.07l-1.24 1.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10a5 5 0 0 0-7.07 0l-3.54 3.54a5 5 0 0 0 7.07 7.07l1.24-1.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 const MAIL_ICON =
-  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 // The Notion "Website" field holds either a web address or, for a stoa with
 // no website, an email address (cleanUrl turns that into mailto:).
