@@ -7475,7 +7475,7 @@ em { font-style: italic; }
   padding: 18px;
 }
 .stoa-card-new { border-top-color: #247a78; }
-/* Status icon beside the stoa name: maroon star = member, teal sprout = new. */
+/* Status icon beside the stoa name: maroon star = member, teal tea leaf = new. */
 .stoa-icon { display: inline-block; flex: 0 0 auto; width: 18px; height: 18px; }
 .stoa-icon svg { display: block; width: 100%; height: 100%; }
 .stoa-card .stoa-name {

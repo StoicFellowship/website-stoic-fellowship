@@ -50,13 +50,17 @@ const USE_IMAGE_CDN = process.env.NETLIFY === 'true'
 const SITE = 'https://www.stoicfellowship.com'
 const LISTED_STATUSES = ['Member Stoa', 'New Stoa']
 
-// Status icons, the same symbols as the map markers: maroon star = member
-// stoa, teal sprout = new stoa. Each carries a text label for screen readers,
+// Status icons: maroon star = member stoa (same as the map marker), teal tea
+// leaf = new stoa (the map still uses a sprout). Each carries a text label for screen readers,
 // so colour is never the only signal.
 const STOA_ICONS = {
   member:
     '<svg viewBox="160 150 396 378" aria-hidden="true" focusable="false"><polygon fill="#66023c" points="358.3,156.83 407.74,290.27 549.9,296.03 438.31,384.34 476.72,521.35 358.3,442.46 239.81,521.35 278.23,384.34 166.63,296.03 308.8,290.27"/></svg>',
   new:
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5C4 11.5 9.5 4.5 20 4c.4 9.8-6.3 16-15.5 15.5z" fill="#247a78"/><path d="M6 18L15.5 8.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M4.6 19.4L2.8 21.2" stroke="#247a78" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  // Previous New Stoa symbol (sprout, matches the map marker). To switch
+  // back, use this as `new` above and in the key in stoic-groups.html:
+  newSprout:
     '<svg viewBox="5 5 14 14" aria-hidden="true" focusable="false"><path d="M12 18v-7" stroke="#247a78" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#247a78"/><path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#247a78"/></svg>',
 }
 
