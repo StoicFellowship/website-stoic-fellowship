@@ -24,7 +24,7 @@ const OUT = path.join(ROOT, 'library')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
 const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
 const SITE = 'https://www.stoicfellowship.com'
-const VERSION = '1' // bump when library.css or library.js changes (they are cached for hours)
+const VERSION = '3' // bump when library.css or library.js changes (they are cached for hours)
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
 const { authors, works, related } = readJson('library.json')
