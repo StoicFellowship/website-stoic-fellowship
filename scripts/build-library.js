@@ -3,7 +3,7 @@
 // Runs in the Netlify build (see netlify.toml), or by hand to preview:
 //   node scripts/build-library.js
 //
-// Reads  scripts/library/library.json        authors, works, translations, related passages
+// Reads  scripts/library/library.json        philosophers ("authors" in the code), works, translations, related passages
 //        scripts/library/texts/<work>.json   the texts, one list of numbered sections per translation
 // Writes library/                            generated only, never committed (it is in .gitignore)
 // On Netlify it also adds the pages to sitemap.xml.
@@ -24,7 +24,7 @@ const OUT = path.join(ROOT, 'library')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
 const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
 const SITE = 'https://www.stoicfellowship.com'
-const VERSION = '6' // bump when library.css or library.js changes (they are cached for hours)
+const VERSION = '8' // bump when library.css or library.js changes (they are cached for hours)
 
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
 const { authors, works, related } = readJson('library.json')
@@ -320,7 +320,8 @@ const authorPage = (a) =>
       .join('')}</ul><p class="soft">More about ${esc(a.name)}: <a href="${esc(a.more.url)}">${esc(a.more.name)}</a></p></div>`,
   })
 
-// The front page uses the same pieces as the site's other pages, not the reader's
+// The front page uses the same pieces as the site's other pages, not the reader's.
+// Every philosopher gets the same button, whether or not their texts are ready
 const homeCard = (a) => {
   const ready = a.works.filter((x) => works[x.work])
   const list = (xs, name) => xs.map(name).join(' and ')
@@ -333,9 +334,12 @@ const homeCard = (a) => {
           <p class="card-label">${esc(a.dates)}</p>
           <header><h3>${esc(a.name)}</h3></header>
           <p>${text}</p>
-          <a href="/library/${a.id}" class="button${ready.length ? '' : ' alt'}" aria-label="${ready.length ? 'Read' : 'About'} ${esc(a.name)}">${ready.length ? 'Start Reading' : 'About the Author'}</a>
+          <a href="/library/${a.id}" class="button" aria-label="Life and works of ${esc(a.name)}">Life and Works</a>
         </section>`
 }
+
+// Four in a row; five or six go three to a row, with a short last row centered
+const rows = authors.length === 5 || authors.length === 6 ? 'cards-center' : 'cards-4'
 
 const homePage = () => ({
   url: '',
@@ -350,12 +354,12 @@ const homePage = () => ({
       <h1>Library</h1>
       <p class="paragraph-center">
         Read the ancient Stoics for free, with translations side by side and
-        a link and citation for every passage. Choose a Stoic to begin.
+        a link and citation for every passage. Choose a philosopher to begin.
       </p>
     </header>
 
-    <section class="page-block" aria-label="Authors">
-      <div class="cards cards-4">${authors.map(homeCard).join('')}
+    <section class="page-block" aria-label="Philosophers">
+      <div class="cards ${rows}">${authors.map(homeCard).join('')}
       </div>
     </section>`,
   }),

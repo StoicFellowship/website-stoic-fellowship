@@ -2188,6 +2188,10 @@ header.special.section-title {
 .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+/* Three to a row, with a short last row centered under the others */
+.cards-center { --per-row: 3; display: flex; flex-wrap: wrap; justify-content: center; }
+.cards-center > .card { flex: 0 0 calc((100% - (var(--per-row) - 1) * var(--card-gap)) / var(--per-row)); }
+
 .card,
 .step-card,
 .guide-tile,
@@ -2227,9 +2231,11 @@ header.special.section-title {
 @media screen and (max-width: 980px) {
   .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards-3 { grid-template-columns: minmax(0, 1fr); }
+  .cards-center { --per-row: 2; }
 }
 @media screen and (max-width: 736px) {
   .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards-center { --per-row: 1; }
   #primary-texts .row.author-row { margin-bottom: 0; }
   #primary-texts .row.author-row > * { margin-bottom: var(--card-gap); }
 }

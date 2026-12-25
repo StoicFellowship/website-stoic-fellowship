@@ -46,6 +46,8 @@
 #lib-menu .mtop { position: sticky; top: 0; z-index: 1; background: #fff; padding: 14px 0 12px; }
 #lib-menu .mhead { display: none; justify-content: space-between; align-items: center; font: 700 18px 'Public Sans', sans-serif; margin-bottom: 6px; }
 #lib-menu .who4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+/* More than four philosophers: three to a row, so the names still fit */
+#lib-menu .who4:has(a:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #lib-menu .who4 a { border-radius: 8px; padding: 6px 2px; font-weight: 600; font-size: 13px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none; color: var(--ink); }
 #lib-menu .who4 .bust { width: 52px; height: 52px; }
 #lib-menu .who4 a:hover { background: var(--tint); }
@@ -114,7 +116,7 @@ html:not(.lib-many) .lib .who { display: none; }
 #lib-pop .cp span { grid-column: 1 / -1; overflow-wrap: anywhere; user-select: all; }
 #lib-pop .cp button { min-width: 92px; color: var(--plum); border-color: var(--plum); }
 
-/* Author, work and book pages */
+/* Philosopher, work and book pages */
 .lib .idx { max-width: 68ch; margin-top: 18px; }
 .lib .idx > p { margin: 0 0 16px; }
 .lib .idx > .works + p { margin-top: 18px; }
@@ -131,10 +133,15 @@ html:not(.lib-many) .lib .who { display: none; }
 @media (min-width: 900px) {
   /* The menu keeps to the left margin, under the logo, however wide the window is */
   .lib { --pad: 40px; }
-  .lib .shell { grid-template-columns: 300px minmax(0, 1100px); }
+  .lib .shell { grid-template-columns: 300px minmax(0, 1fr); }
   .lib-shut .lib .shell { grid-template-columns: minmax(0, 1fr); }
   .lib .about ul { max-width: 90ch; }
-  .lib-shut:not(.lib-many) .lib .body { width: min(100%, 68ch); margin: 0 auto; }
+  /* The reading column stays in the middle of the window, so the menu seems to float
+     beside it: 168px is half of the menu and its gap (300 + 36). On a window too narrow
+     for that, the column moves over just enough to clear the menu. */
+  .lib .body { --col: 68ch; width: min(100%, var(--col)); margin-left: max(0px, (100% - var(--col)) / 2 - 168px); }
+  .lib-many .lib .body { --col: 1446px; } /* two columns of 68ch; three share the same width */
+  .lib-shut .lib .body { margin: 0 auto; }
   #lib-menu { position: sticky; top: var(--top); max-height: calc(100vh - var(--top)); overflow-y: auto; }
 }
 @media (max-width: 899px) {
