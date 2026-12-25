@@ -6730,6 +6730,11 @@ header.special.section-title h2 {
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
   font-size: var(--text-label); color: #4a5563;
 }
+/* Book club meetings on the same topic: a book icon and short titles beside the "After:" line */
+.session-card .sc-books { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; }
+.session-card .sc-books .fa { color: #66023c; }
+.session-card .sc-books a { font-style: italic; }
+.session-card .sc-books a:not(:last-child)::after { content: '·'; display: inline-block; margin-left: 7px; color: #4a5563; }
 .session-card .sc-pdf { font-weight: 700; text-decoration: none; }
 .session-card .sc-pdf:hover { text-decoration: underline; }
 
