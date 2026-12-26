@@ -183,7 +183,7 @@
       "dates": "106 to 43 BCE",
       "bio": [
         "Marcus Tullius Cicero was a Roman statesman and orator, and consul in 63 BCE. He studied with the Stoic Diodotus, who later lived in his house, and heard the Stoic Posidonius lecture in Rhodes.",
-        "He was not a Stoic himself but a follower of the skeptical Academy, which weighed the arguments on every side. The writings of the early Stoics are almost entirely lost, so his accounts and criticisms of their ideas are among our best sources. He was killed in 43 BCE on the orders of Mark Antony and his allies."
+        "He was not a Stoic himself but a follower of the Skeptical Academy, which weighed the arguments on every side. The writings of the early Stoics are almost entirely lost, so his accounts and criticisms of their ideas are among our best sources. He was killed in 43 BCE on the orders of Mark Antony and his allies."
       ],
       "more": {
         "url": "https://plato.stanford.edu/entries/cicero/",
@@ -777,8 +777,8 @@
       "name": "On the Nature of the Gods",
       "author": "cicero",
       "continuous": true,
-      "blurb": "The Epicurean and Stoic views of the gods and providence, and a skeptic’s replies.",
-      "intro": "In Book 1 Velleius gives the Epicurean view of the gods, and the skeptic Cotta answers him. In Book 2 the Stoic Balbus argues that the gods exist and care for the world. In Book 3 Cotta answers him too; parts of that book are lost.",
+      "blurb": "The Epicurean and Stoic views of the gods and providence, and a Skeptic’s replies.",
+      "intro": "In Book 1 Velleius gives the Epicurean view of the gods, and the Skeptic Cotta answers him. In Book 2 the Stoic Balbus argues that the gods exist and care for the world. In Book 3 Cotta answers him too; parts of that book are lost.",
       "texts": [
         {
           "id": "rackham",
