@@ -33,30 +33,35 @@
 const fs = require('fs')
 const path = require('path')
 const { languageLabel } = require('../netlify/functions/utils/languages')
+const { cleanUrl } = require('../netlify/functions/utils/clean-url')
 
 const ROOT = path.join(__dirname, '..')
 const PAGE = path.join(ROOT, 'stoic-groups.html')
 const STOA_TEMPLATE = path.join(__dirname, 'templates', 'stoa-page.html')
 const STOA_DIR = path.join(ROOT, 'stoic-groups')
 const SITEMAP = path.join(ROOT, 'sitemap.xml')
-const SITEMAP_HOST = 'https://stoicfellowship.com' // matches the existing sitemap entries
+const SITEMAP_HOST = 'https://stoicfellowship.com'
 const NEARBY_MAX = 6
 const PHOTO_MAX = 8 // per stoa
 const PHOTO_MAX_BYTES = 20 * 1024 * 1024
 // On Netlify, serve photos through Netlify's Image CDN so large phone photos
 // are resized and compressed automatically. Locally, link the files directly.
 const USE_IMAGE_CDN = process.env.NETLIFY === 'true'
-const SITE = 'https://www.stoicfellowship.com'
+const SITE = 'https://stoicfellowship.com'
 const LISTED_STATUSES = ['Member Stoa', 'New Stoa']
 
-// Status icons, the same symbols as the map markers: maroon star = member
-// stoa, teal sprout = new stoa. Each carries a text label for screen readers,
+// Status icons: maroon star = member stoa (same as the map marker), teal tea
+// leaf = new stoa (the map still uses a sprout). Each carries a text label for screen readers,
 // so colour is never the only signal.
 const STOA_ICONS = {
   member:
-    '<svg viewBox="160 150 396 378" aria-hidden="true" focusable="false"><polygon fill="#66023c" points="358.3,156.83 407.74,290.27 549.9,296.03 438.31,384.34 476.72,521.35 358.3,442.46 239.81,521.35 278.23,384.34 166.63,296.03 308.8,290.27"/></svg>',
+    '<svg width="18" height="18" viewBox="160 150 396 378" aria-hidden="true" focusable="false"><polygon fill="#66023c" points="358.3,156.83 407.74,290.27 549.9,296.03 438.31,384.34 476.72,521.35 358.3,442.46 239.81,521.35 278.23,384.34 166.63,296.03 308.8,290.27"/></svg>',
   new:
-    '<svg viewBox="5 5 14 14" aria-hidden="true" focusable="false"><path d="M12 18v-7" stroke="#247a78" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#247a78"/><path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#247a78"/></svg>',
+    '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5C4 11.5 9.5 4.5 20 4c.4 9.8-6.3 16-15.5 15.5z" fill="#247a78"/><path d="M6 18L15.5 8.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M4.6 19.4L2.8 21.2" stroke="#247a78" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  // Previous New Stoa symbol (sprout, matches the map marker). To switch
+  // back, use this as `new` above and in the key in stoic-groups.html:
+  newSprout:
+    '<svg width="18" height="18" viewBox="5 5 14 14" aria-hidden="true" focusable="false"><path d="M12 18v-7" stroke="#247a78" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M12 13.2c-3.2 0-5-1.8-5-4.6 3.2 0 5 1.8 5 4.6z" fill="#247a78"/><path d="M12 11c0-3 1.9-4.8 5-4.8 0 3-1.9 4.8-5 4.8z" fill="#247a78"/></svg>',
 }
 
 const statusIcon = (isNew) => {
@@ -164,21 +169,6 @@ const esc = (s) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
 
-// Notion's url property accepts any text (see CLAUDE.md), so clean it up and
-// drop anything that still isn't a real http(s) address.
-function cleanUrl(raw) {
-  let s = String(raw || '').trim()
-  if (!s) return ''
-  if (!/^https?:\/\//i.test(s)) s = 'https://' + s.replace(/^\/+/, '')
-  try {
-    const u = new URL(s)
-    if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) return ''
-    return u.href
-  } catch {
-    return ''
-  }
-}
-
 // Mapbox place names look like "Philadelphia, Pennsylvania, United States".
 // The last part is the country; the rest is shown on the card.
 function splitLocation(location) {
@@ -248,14 +238,17 @@ function renderCard(s) {
     where = based
   }
   const facts = [s.format, s.frequency && s.frequency !== 'Other' ? `Meets ${s.frequency.toLowerCase()}` : '', s.language].filter(Boolean)
-  const url = cleanUrl(s.website)
 
+  // The whole card opens the stoa's page on our site: main.css stretches the
+  // name's link over the card, so the "button" is only a visual cue and screen
+  // readers and keyboards get one link per stoa. The link to the stoa's own
+  // website is on its page.
   return `
           <article class="stoa-card${isNew ? ' stoa-card-new' : ''}">
             <h3 class="stoa-name">${statusIcon(isNew)}<a href="${stoaPath(s)}">${esc(s.name)}</a></h3>
             ${where ? `<p class="stoa-where">${esc(where)}</p>` : ''}
             ${facts.length ? `<p class="stoa-facts">${facts.map(esc).join(' · ')}</p>` : ''}
-            ${url ? `<a class="button small stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
+            <span class="button small stoa-link" aria-hidden="true">See Details</span>
           </article>`
 }
 
@@ -318,7 +311,7 @@ function renderJsonLd(stoas) {
     const { place, country } = splitLocation(s.location)
     const org = { '@type': 'Organization', name: s.name, url: `${SITE}${stoaPath(s)}` }
     const url = cleanUrl(s.website)
-    if (url) org.sameAs = url
+    if (/^http/.test(url)) org.sameAs = url
     if (isWide(s) && s.regionServed) org.areaServed = s.regionServed
     if (!isWide(s) && (place || country)) {
       org.address = { '@type': 'PostalAddress' }
@@ -349,8 +342,10 @@ function whereLine(s) {
   return based
 }
 
-// A few plain sentences built from the Notion fields, so every page has
-// readable text even without a description. Membership isn't stated: every
+// A few plain sentences built from the Notion fields. Only the last one (how
+// to get in touch) is shown on the page, since the details list already says
+// the rest; the full text is used as the search description when a stoa has
+// no description of its own. Membership isn't stated: every
 // stoa listed here is a member (or a new stoa).
 function aboutText(s) {
   const { place } = splitLocation(s.location)
@@ -374,9 +369,14 @@ function aboutText(s) {
   if (line !== `${subject} meets`) out.push(line + '.')
 
   out.push(
-    cleanUrl(s.website)
-      ? 'Newcomers are welcome. Visit the stoa\'s website for meeting times and how to join.'
-      : 'Newcomers are welcome. To get in touch, use the form on <a href="/find#find-local">Find a Stoa</a> and we\'ll help you connect.'
+    /^mailto:/.test(cleanUrl(s.website))
+      ? (() => {
+          const email = esc(cleanUrl(s.website).replace(/^mailto:/, '').split('?')[0])
+          return `Contact the stoa facilitator at <a href="mailto:${email}">${email}</a> for meeting times and how to join.`
+        })()
+      : cleanUrl(s.website)
+      ? 'Visit the stoa\'s website for meeting times and how to join.'
+      : 'To get in touch, use the form on <a href="/find#join-a-stoa-form">Find a Stoa</a> and we\'ll help you connect.'
   )
   return out
 }
@@ -389,6 +389,33 @@ function nearbyStoas(s, all) {
     .filter((o) => !isWide(o) && country && splitLocation(o.location).country === country)
     .sort((a, b) => distanceKm(s, a) - distanceKm(s, b) || byName(a, b))
     .slice(0, NEARBY_MAX)
+}
+
+// "https://www.meetup.com/philly-stoics/?ref=x" -> "meetup.com/philly-stoics"
+function shortUrl(url) {
+  try {
+    const u = new URL(url)
+    const short = (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/+$/, '')
+    return short.length > 48 ? short.slice(0, 47) + '…' : short
+  } catch {
+    return url
+  }
+}
+
+const LINK_ICON =
+  '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a5 5 0 0 0 7.07 0l3.54-3.54a5 5 0 0 0-7.07-7.07l-1.24 1.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 10a5 5 0 0 0-7.07 0l-3.54 3.54a5 5 0 0 0 7.07 7.07l1.24-1.24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+const MAIL_ICON =
+  '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+// The Notion "Website" field holds either a web address or, for a stoa with
+// no website, an email address (cleanUrl turns that into mailto:).
+function websiteRow(url, name) {
+  if (/^mailto:/.test(url)) {
+    const email = url.replace(/^mailto:/, '').split('?')[0]
+    return `<div class="stoa-website"><dt>Email</dt><dd>${MAIL_ICON}<a href="mailto:${esc(email)}" aria-label="Email ${esc(name)}: ${esc(email)}">${esc(email)}</a></dd></div>`
+  }
+  return `<div class="stoa-website"><dt>Website</dt><dd>${LINK_ICON}<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="${esc(name)} website: ${esc(shortUrl(url))} (opens in a new tab)">${esc(shortUrl(url))}</a></dd></div>`
 }
 
 function renderStoaPage(template, s, all) {
@@ -414,6 +441,7 @@ function renderStoaPage(template, s, all) {
     s.frequency && s.frequency !== 'Other' ? ['Meets', s.frequency] : null,
     lang ? ['Language', lang] : null,
     s.founded ? ['Founded', s.founded] : null,
+    url ? ['Website', url] : null,
   ].filter(Boolean)
 
   // The stoa's own description, split into paragraphs on blank lines/newlines.
@@ -441,12 +469,12 @@ function renderStoaPage(template, s, all) {
       <div class="stoa-profile">${renderPhotos(s)}
         ${descriptionHtml ? `<div class="stoa-description">\n          ${descriptionHtml}\n        </div>` : ''}
         <div class="stoa-about">
-          ${aboutText(s).map((t) => `<p>${t.includes('<a ') ? t : esc(t)}</p>`).join('\n          ')}
+          <p>${aboutText(s).slice(-1)[0]}</p>
         </div>
         <dl class="stoa-details">
-          ${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${k === 'Status' ? statusIcon(isNew).replace(/ role="img"[^>]*>/, ' aria-hidden="true">') : ''}${esc(v)}</dd></div>`).join('\n          ')}
+          ${facts.map(([k, v]) => k === 'Website' ? websiteRow(v, s.name) : `<div><dt>${esc(k)}</dt><dd>${k === 'Status' ? statusIcon(isNew).replace(/ role="img"[^>]*>/, ' aria-hidden="true">') : ''}${esc(v)}</dd></div>`).join('\n          ')}
         </dl>
-        ${url ? `<a class="button stoa-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Visit ${esc(s.name)} (opens in a new tab)">Visit Stoa</a>` : ''}
+        ${url ? `<p class="stoa-help">Can't reach them? <a href="/find#join-a-stoa-form">Let us know</a> and we'll help you connect.</p>` : ''}
       </div>
 ${
   nearby.length
@@ -460,7 +488,7 @@ ${
 }`
 
   const org = { '@type': 'Organization', name: s.name, url: `${SITE}${stoaPath(s)}` }
-  if (url) org.sameAs = url
+  if (/^http/.test(url)) org.sameAs = url
   if (isWide(s) && s.regionServed) org.areaServed = s.regionServed
   if (!isWide(s) && (place || country)) {
     org.address = { '@type': 'PostalAddress' }

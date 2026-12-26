@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Meeting Primer for Worry About the Future, a Stoic Fellowship meeting guide: the reading, key terms, and the practice." />
-  <link rel="canonical" href="https://www.stoicfellowship.com/resources/kit/guides/worry-about-the-future/worry-about-the-future-primer" />
+  <link rel="canonical" href="https://stoicfellowship.com/resources/kit/guides/worry-about-the-future/worry-about-the-future-primer" />
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,8 +21,10 @@
   <section id="banner"></section>
 
   <!-- Generated from tsf-worry-about-the-future.md. Edit that content file and rebuild; don't edit this page by hand. -->
-  <header class="special container page-title">
+  <header class="special container page-title osl-title">
+    <p class="osl-kicker">The Stoic Fellowship Meeting Guide · Everyday Problems</p>
     <h1>Meeting Primer: Worry About the Future</h1>
+    <p class="osl-sub">An optional read-ahead and quick reference, about 10 minutes</p>
   </header>
 
   <article class="osl-doc" id="osl-doc">
@@ -32,8 +34,7 @@
       <span class="osl-copy-status" id="osl-copy-status" role="status" aria-live="polite"></span>
       <p class="osl-tools-note">Facilitators: copy this primer into your event page, email, newsletter, or group chat. Links come along with it.</p>
     </div>
-    <p><em>An optional read-ahead and quick reference, about 10 minutes</em></p>
-<p>The Stoic Fellowship Meeting Guide · Everyday Problems</p>
+    <p class="osl-hook">Is worrying the same as being prepared?</p>
 <p><strong>Guiding Question: Do we suffer more from what happens, or from what we imagine?</strong></p>
 <div class="osl-box"><h2>At the Meeting</h2>
 <ul>
@@ -81,13 +82,15 @@
 
   <div class="roadmap-next">
     <h3>More for this meeting</h3>
-    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-worry-about-the-future">Meeting Guides</a> and <a href="/first-year#month-4">The Guided Year</a>.</p>
+    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-worry-about-the-future">Meeting Guides</a> and <a href="/first-year#month-4">The First Year</a>.</p>
   </div>
 
   <footer-template></footer-template>
   <script type="text/plain" id="osl-plain">Meeting Primer: Worry About the Future
 
 An optional read-ahead and quick reference, about 10 minutes
+
+Is worrying the same as being prepared?
 
 The Stoic Fellowship Meeting Guide · Everyday Problems
 
@@ -113,7 +116,7 @@ For ancient texts, use any translation you like.
 
 Optional Reading (about 8 minutes)
 
-1. **Seneca, Letters 13.4–8 (https://thestoiclibrary.com/letters/13#section-4:~:text=There%20are%20more%20things%2C%20Lucilius%2C%20likely%20to%20frighten,panic%20by%20the%20spreading%20of%20some%20unauthenticated%20rumour.) (4 minutes)
+1. Seneca, Letters 13.4–8 (https://thestoiclibrary.com/letters/13#section-4:~:text=There%20are%20more%20things%2C%20Lucilius%2C%20likely%20to%20frighten,panic%20by%20the%20spreading%20of%20some%20unauthenticated%20rumour.) (4 minutes)
    This is the passage we’ll read from. How does Seneca examine a forecast rather than automatically accept it?
 
 2. Seneca, Letters 24.1–2 (https://thestoiclibrary.com/letters/24#section-1:~:text=You%20write%20me%20that%20you%20are%20anxious%20about,what%20you%20fear%20is%20either%20insignificant%20or%20short%2Dlived.) (2 minutes)
@@ -128,17 +131,17 @@ We’ll rehearse a shared case aloud. You can use a made-up example.
 
 • Picture it. What’s one thing that could go wrong this month? Can you picture it calmly?
 • Plan. How would you respond well if it happened?
-• Release.** Once you have a plan, what helps you put the worry down?
+• Release. Once you have a plan, what helps you put the worry down?
 
 Key Terms
 
 For reference during the meeting. No need to memorize these.
 
-**Premeditation of adversity (premeditatio malorum). Calmly rehearsing possible setbacks so you’re ready to respond well.
+Premeditation of adversity (premeditatio malorum). Calmly rehearsing possible setbacks so you’re ready to respond well.
 
 Impression (phantasia). How something appears to us, including a picture of the future. We can examine an impression before we accept it.
 
-Assent (synkatathesis).** Agreeing that an impression is true. A forecast is an impression; we needn’t assent to it.
+Assent (synkatathesis). Agreeing that an impression is true. A forecast is an impression; we needn’t assent to it.
 </script>
   <script>
     (function () {
@@ -148,7 +151,13 @@ Assent (synkatathesis).** Agreeing that an impression is true. A forecast is an 
         var text = document.getElementById('osl-plain').textContent;
         var doc = document.getElementById('osl-doc').cloneNode(true);
         var t = doc.querySelector('.osl-tools'); if (t) t.remove();
-        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' + doc.innerHTML;
+        // Copied order: title, subtitle, hook (block quote), series line, then the primer
+        var hk = doc.querySelector('.osl-hook'), hook = hk ? hk.innerHTML : ''; if (hk) hk.remove();
+        var kick = document.querySelector('.page-title .osl-kicker'), sub = document.querySelector('.page-title .osl-sub');
+        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' +
+          (sub ? '<p><em>' + sub.textContent + '</em></p>' : '') +
+          (hook ? '<blockquote><p><strong>' + hook + '</strong></p></blockquote>' : '') +
+          (kick ? '<p><em>' + kick.textContent + '</em></p>' : '') + doc.innerHTML;
         function done(ok) { status.textContent = ok ? 'Copied. Paste it wherever you announce the meeting.' : 'Copy didn’t work here. Select the text and copy it instead.'; setTimeout(function () { status.textContent = ''; }, 6000); }
         try {
           if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {

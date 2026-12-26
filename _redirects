@@ -10,15 +10,18 @@
 /start-a-stoa  /start  301
 
 # Resources page renamed from /resources/stoicism-resources
-/resources/stoicism-resources  /resources/study  301
+/resources/stoicism-resources  /resources/books-and-articles  301
 
 # Resources page split into four pages (Facilitators/Study/Practice/Organizations);
-# old /resources is superseded by /resources/study, its closest successor.
-/resources  /resources/study  301!
+# /resources itself is a landing page again (resources/index.html, 2026-12).
+
+# Books & Articles page renamed from /resources/study (2026-12); the ancient texts are in /library
+/resources/study  /resources/books-and-articles  301
+/resources/study.html  /resources/books-and-articles  301
 
 # The four Resources pages moved into /resources/ (2026-11 file reorg)
-/resources-study  /resources/study  301
-/resources-study.html  /resources/study  301
+/resources-study  /resources/books-and-articles  301
+/resources-study.html  /resources/books-and-articles  301
 /resources-practice  /resources/practice  301
 /resources-practice.html  /resources/practice  301
 /resources-facilitators  /resources/facilitators  301
@@ -33,21 +36,28 @@
 # Facilitator's guide became the Run a Stoa page
 /facilitator-guide  /run  301
 
-# Month of Service and Stoa Updates archived (moved to /archive/); old URLs go home
-/service  /  301
-/service/*  /  301
+# Month of Service: /service is a live page again (service.html). John Sellars's book links to it, so never redirect it away.
+# Old pages are listed one by one: a /service/* rule would also match /service itself.
+/service/index  /service  301
+/service/index.html  /service  301
+/service/month-of-service  /service  301
+/service/month-of-service.html  /service  301
+
+# Stoa Updates archived (moved to /archive/); old URLs go home
 /info/updates-from-stoas  /  301
 /info/updates-from-stoas/*  /  301
-/info/pdf/month-of-service-2021.pdf  /  301
-/info/pdf/month-of-service-2021-spanish.pdf  /  301
-/info/pdf/month-of-service-2023.pdf  /  301
-/assets/pdfs/Stoic%20Fellowship%20Month%20of%20Service%202020.pdf  /  301
+/info/pdf/month-of-service-2021.pdf  /service  301
+/info/pdf/month-of-service-2021-spanish.pdf  /service  301
+/info/pdf/month-of-service-2023.pdf  /service  301
+/assets/pdfs/Stoic%20Fellowship%20Month%20of%20Service%202020.pdf  /service  301
 /info/pdf/Hosting%20a%20Stoicon-X%20Event.pdf  /  301
 /info/*  /  301
 
-# Recommended Topics became Topic Ideas at /topics (forced: the old file may still exist)
-/recommended-topics  /topics  301!
-/recommended-topics.html  /topics  301!
+# Topic Ideas (once Recommended Topics) was retired 2026-12; its topics are Meeting Topics on /meeting-guides
+/recommended-topics  /meeting-guides#choose  301!
+/recommended-topics.html  /meeting-guides#choose  301!
+/topics  /meeting-guides#choose  301!
+/topics.html  /meeting-guides#choose  301!
 
 # Interviews moved to Substack (2026-12); old page archived at /archive/interviews.html
 /interviews  https://stoicfellowship.substack.com/t/stoic-fellowship-interviews  301!
@@ -58,7 +68,18 @@
 /join.html  /find  301
 /events  /  301
 /events.html  /  301
-/resources.html  /resources/study  301!
+/resources.html  /resources  301!
+
+# Spanish pages archived to /archive/es/ (2026-12), except /es/recursos-estoicos.
+# Accented paths are listed both percent-encoded and as typed.
+/es/comunidades-estoicas  /stoic-groups  301
+/es/comunidades-estoicas.html  /stoic-groups  301
+/es/equipo  /team  301
+/es/equipo.html  /team  301
+/es/misi%C3%B3n  /mission  301
+/es/misi%C3%B3n.html  /mission  301
+/es/misión  /mission  301
+/es/misión.html  /mission  301
 
 # Downloads moved out of /assets/ into /resources/ (2026-11 file reorg)
 /assets/audio/Stoicism%20101.mp3  /resources/stoicism-101.mp3  301
@@ -86,7 +107,87 @@
 /primer/worry  /resources/kit/guides/worry-about-the-future/worry-about-the-future-primer.html  301
 /primer/people  /resources/kit/guides/difficult-people/difficult-people-primer.html  301
 /primer/good  /resources/kit/guides/whats-actually-good/whats-actually-good-primer.html  301
+/primer/deeper  /resources/kit/guides/a-deeper-introduction/a-deeper-introduction-primer.html  301
+/primer/disciplines  /resources/kit/guides/the-three-disciplines/the-three-disciplines-primer.html  301
+/primer/stockdale  /resources/kit/guides/stockdale-in-prison/stockdale-in-prison-primer.html  301
+/primer/progress  /resources/kit/guides/making-progress/making-progress-primer.html  301
+/primer/practice-session  /resources/kit/guides/a-practice-session/a-practice-session-primer.html  301
+/primer/looking-back  /resources/kit/guides/looking-back-looking-ahead/looking-back-looking-ahead-primer.html  301
+/primer/virtues  /resources/kit/guides/the-four-virtues/the-four-virtues-primer.html  301
+/primer/social-anxiety  /resources/kit/guides/social-anxiety/social-anxiety-primer.html  301
+/primer/complaining  /resources/kit/guides/complaining/complaining-primer.html  301
+/primer/self-talk  /resources/kit/guides/how-you-talk-to-yourself/how-you-talk-to-yourself-primer.html  301
+/primer/gratitude  /resources/kit/guides/gratitude/gratitude-primer.html  301
+/primer/impatience  /resources/kit/guides/impatience/impatience-primer.html  301
+/primer/grief  /resources/kit/guides/grief-and-loss/grief-and-loss-primer.html  301
+/primer/sadness  /resources/kit/guides/sadness/sadness-primer.html  301
+/primer/memento-mori  /resources/kit/guides/memento-mori/memento-mori-primer.html  301
+/primer/reputation  /resources/kit/guides/what-others-think/what-others-think-primer.html  301
+/primer/role-models  /resources/kit/guides/role-models/role-models-primer.html  301
+/primer/friendship  /resources/kit/guides/friendship/friendship-primer.html  301
+/primer/loneliness  /resources/kit/guides/loneliness/loneliness-primer.html  301
+/primer/social-media  /resources/kit/guides/social-media/social-media-primer.html  301
+/primer/time  /resources/kit/guides/seneca-on-saving-time/seneca-on-saving-time-primer.html  301
+/primer/impressions  /resources/kit/guides/examine-your-impressions/examine-your-impressions-primer.html  301
+/primer/acceptance  /resources/kit/guides/accepting-what-happens/accepting-what-happens-primer.html  301
+/primer/paradox6  /resources/kit/guides/is-only-the-wise-person-rich/is-only-the-wise-person-rich-primer.html  301
+/primer/paradox5  /resources/kit/guides/is-only-the-wise-person-free/is-only-the-wise-person-free-primer.html  301
+/primer/paradox4  /resources/kit/guides/are-we-all-out-of-our-minds/are-we-all-out-of-our-minds-primer.html  301
+/primer/paradox3  /resources/kit/guides/are-all-wrongs-equal/are-all-wrongs-equal-primer.html  301
+/primer/paradox2  /resources/kit/guides/is-virtue-enough-for-a-good-life/is-virtue-enough-for-a-good-life-primer.html  301
+/primer/paradox1  /resources/kit/guides/is-virtue-the-only-good/is-virtue-the-only-good-primer.html  301
+/primer/for-everyone  /resources/kit/guides/is-stoicism-only-for-men/is-stoicism-only-for-men-primer.html  301
+/primer/caring  /resources/kit/guides/do-stoics-care-about-others/do-stoics-care-about-others-primer.html  301
+/primer/feelings  /resources/kit/guides/do-stoics-have-feelings/do-stoics-have-feelings-primer.html  301
+/primer/roles  /resources/kit/guides/role-ethics/role-ethics-primer.html  301
+/primer/illness  /resources/kit/guides/illness-and-disability/illness-and-disability-primer.html  301
+/primer/wrongdoing  /resources/kit/guides/why-people-do-wrong/why-people-do-wrong-primer.html  301
+/primer/providence  /resources/kit/guides/providence-or-atoms/providence-or-atoms-primer.html  301
 /resources/kit/guides/on-stoic-living/12-a-practice-you-can-keep/12-a-practice-you-can-keep-guide.pdf  /resources/kit/guides/on-stoic-living/12-a-life-you-can-sustain/12-a-life-you-can-sustain-guide.pdf  301
+
+# Outside readings printed in meeting guides (QR codes). If a reading moves, change its address here;
+# never remove the short link.
+/reading/making-progress  https://modernstoicism.com/how-to-make-progress-in-stoicism-some-advice-from-seneca-by-david-fideler/  302
+
+# Two-part How to Be a Stoic guides replaced by chapter guides (2026-12)
+/resources/kit/guides/how-to-be-a-stoic-part-one/*  /book-clubs/how-to-be-a-stoic  301
+/resources/kit/guides/how-to-be-a-stoic-part-two/*  /book-clubs/how-to-be-a-stoic  301
+
+# Musonius's Lectures and Fragments became two works (2026-12). Fragments are 22 to 53; the rest are lectures.
+/library/lectures-and-fragments  /library/musonius-rufus  301
+/library/lectures-and-fragments/22  /library/musonius-fragments/22  301
+/library/lectures-and-fragments/23  /library/musonius-fragments/23  301
+/library/lectures-and-fragments/24  /library/musonius-fragments/24  301
+/library/lectures-and-fragments/25  /library/musonius-fragments/25  301
+/library/lectures-and-fragments/26  /library/musonius-fragments/26  301
+/library/lectures-and-fragments/27  /library/musonius-fragments/27  301
+/library/lectures-and-fragments/28  /library/musonius-fragments/28  301
+/library/lectures-and-fragments/29  /library/musonius-fragments/29  301
+/library/lectures-and-fragments/30  /library/musonius-fragments/30  301
+/library/lectures-and-fragments/31  /library/musonius-fragments/31  301
+/library/lectures-and-fragments/32  /library/musonius-fragments/32  301
+/library/lectures-and-fragments/33  /library/musonius-fragments/33  301
+/library/lectures-and-fragments/34  /library/musonius-fragments/34  301
+/library/lectures-and-fragments/35  /library/musonius-fragments/35  301
+/library/lectures-and-fragments/36  /library/musonius-fragments/36  301
+/library/lectures-and-fragments/37  /library/musonius-fragments/37  301
+/library/lectures-and-fragments/38  /library/musonius-fragments/38  301
+/library/lectures-and-fragments/39  /library/musonius-fragments/39  301
+/library/lectures-and-fragments/40  /library/musonius-fragments/40  301
+/library/lectures-and-fragments/41  /library/musonius-fragments/41  301
+/library/lectures-and-fragments/42  /library/musonius-fragments/42  301
+/library/lectures-and-fragments/43  /library/musonius-fragments/43  301
+/library/lectures-and-fragments/44  /library/musonius-fragments/44  301
+/library/lectures-and-fragments/45  /library/musonius-fragments/45  301
+/library/lectures-and-fragments/46  /library/musonius-fragments/46  301
+/library/lectures-and-fragments/47  /library/musonius-fragments/47  301
+/library/lectures-and-fragments/48  /library/musonius-fragments/48  301
+/library/lectures-and-fragments/49  /library/musonius-fragments/49  301
+/library/lectures-and-fragments/50  /library/musonius-fragments/50  301
+/library/lectures-and-fragments/51  /library/musonius-fragments/51  301
+/library/lectures-and-fragments/52  /library/musonius-fragments/52  301
+/library/lectures-and-fragments/53  /library/musonius-fragments/53  301
+/library/lectures-and-fragments/*  /library/musonius-lectures/:splat  301
 
 # Stoa pages (/stoic-groups/<slug>) are generated at build time from Notion.
 # A stoa that is no longer listed has no page; send its old link to the hub.

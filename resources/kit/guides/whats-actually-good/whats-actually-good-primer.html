@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Meeting Primer for What’s Actually Good?, a Stoic Fellowship meeting guide: the reading, key terms, and the practice." />
-  <link rel="canonical" href="https://www.stoicfellowship.com/resources/kit/guides/whats-actually-good/whats-actually-good-primer" />
+  <link rel="canonical" href="https://stoicfellowship.com/resources/kit/guides/whats-actually-good/whats-actually-good-primer" />
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,8 +21,10 @@
   <section id="banner"></section>
 
   <!-- Generated from tsf-whats-actually-good.md. Edit that content file and rebuild; don't edit this page by hand. -->
-  <header class="special container page-title">
+  <header class="special container page-title osl-title">
+    <p class="osl-kicker">The Stoic Fellowship Meeting Guide · Everyday Problems</p>
     <h1>Meeting Primer: What’s Actually Good?</h1>
+    <p class="osl-sub">An optional read-ahead and quick reference, about 10 minutes</p>
   </header>
 
   <article class="osl-doc" id="osl-doc">
@@ -32,8 +34,7 @@
       <span class="osl-copy-status" id="osl-copy-status" role="status" aria-live="polite"></span>
       <p class="osl-tools-note">Facilitators: copy this primer into your event page, email, newsletter, or group chat. Links come along with it.</p>
     </div>
-    <p><em>An optional read-ahead and quick reference, about 10 minutes</em></p>
-<p>The Stoic Fellowship Meeting Guide · Everyday Problems</p>
+    <p class="osl-hook">Could you have everything you want and still live badly?</p>
 <p><strong>Guiding Question: If money, health, and reputation aren’t the goal, what is?</strong></p>
 <div class="osl-box"><h2>At the Meeting</h2>
 <ul>
@@ -78,18 +79,21 @@
 <p><strong>Bad.</strong> Only what always harms: vice.</p>
 <p><strong>Indifferent.</strong> Everything else, such as health, money, and reputation. Neither good nor bad in itself.</p>
 <p><strong>Preferred indifferents (<em>proēgmena</em>).</strong> Indifferents worth choosing, like health and income. Reasonable to prefer, but not what makes a life good.</p>
+<p><strong>Reserve clause.</strong> Pursuing a goal fully while allowing that circumstances may prevent it: “I’ll do this, if nothing prevents me.”</p>
 <p><strong>Wisdom (<em>phronēsis</em>).</strong> Knowing what is good, bad, and neither, and acting on it. One of the four virtues.</p>
   </article>
 
   <div class="roadmap-next">
     <h3>More for this meeting</h3>
-    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-whats-actually-good">Meeting Guides</a> and <a href="/first-year#month-6">The Guided Year</a>.</p>
+    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-whats-actually-good">Meeting Guides</a> and <a href="/first-year#month-6">The First Year</a>.</p>
   </div>
 
   <footer-template></footer-template>
   <script type="text/plain" id="osl-plain">Meeting Primer: What’s Actually Good?
 
 An optional read-ahead and quick reference, about 10 minutes
+
+Could you have everything you want and still live badly?
 
 The Stoic Fellowship Meeting Guide · Everyday Problems
 
@@ -115,7 +119,7 @@ For ancient texts, use any translation you like.
 
 Optional Reading (about 10 minutes)
 
-1. **Plato, Euthydemus 278e–282e (https://topostext.org/work/93) (6 minutes)
+1. Plato, Euthydemus 278e–282e (https://topostext.org/work/93) (6 minutes)
    This is the passage we’ll read from. Why does Socrates say wealth and health are neither good nor bad in themselves?
 
 2. Epictetus, Discourses 2.5.1–9 (https://thestoiclibrary.com/discourses/2/5#section-1) (2 minutes)
@@ -130,7 +134,7 @@ We’ll test a shared case aloud. You can use a made-up example.
 
 • Want. Think of a choice you’re facing. What do you want from it, and why?
 • Ask. Picture someone you consider wise. What would they do, and why?
-• Let go.** What would you have to let go of to follow their lead?
+• Let go. What would you have to let go of to follow their lead?
 
 Key Terms
 
@@ -142,9 +146,11 @@ Bad. Only what always harms: vice.
 
 Indifferent. Everything else, such as health, money, and reputation. Neither good nor bad in itself.
 
-**Preferred indifferents (proēgmena). Indifferents worth choosing, like health and income. Reasonable to prefer, but not what makes a life good.
+Preferred indifferents (proēgmena). Indifferents worth choosing, like health and income. Reasonable to prefer, but not what makes a life good.
 
-Wisdom (phronēsis).** Knowing what is good, bad, and neither, and acting on it. One of the four virtues.
+Reserve clause. Pursuing a goal fully while allowing that circumstances may prevent it: “I’ll do this, if nothing prevents me.”
+
+Wisdom (phronēsis). Knowing what is good, bad, and neither, and acting on it. One of the four virtues.
 </script>
   <script>
     (function () {
@@ -154,7 +160,13 @@ Wisdom (phronēsis).** Knowing what is good, bad, and neither, and acting on it.
         var text = document.getElementById('osl-plain').textContent;
         var doc = document.getElementById('osl-doc').cloneNode(true);
         var t = doc.querySelector('.osl-tools'); if (t) t.remove();
-        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' + doc.innerHTML;
+        // Copied order: title, subtitle, hook (block quote), series line, then the primer
+        var hk = doc.querySelector('.osl-hook'), hook = hk ? hk.innerHTML : ''; if (hk) hk.remove();
+        var kick = document.querySelector('.page-title .osl-kicker'), sub = document.querySelector('.page-title .osl-sub');
+        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' +
+          (sub ? '<p><em>' + sub.textContent + '</em></p>' : '') +
+          (hook ? '<blockquote><p><strong>' + hook + '</strong></p></blockquote>' : '') +
+          (kick ? '<p><em>' + kick.textContent + '</em></p>' : '') + doc.innerHTML;
         function done(ok) { status.textContent = ok ? 'Copied. Paste it wherever you announce the meeting.' : 'Copy didn’t work here. Select the text and copy it instead.'; setTimeout(function () { status.textContent = ''; }, 6000); }
         try {
           if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {

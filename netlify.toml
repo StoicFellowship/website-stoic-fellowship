@@ -7,10 +7,11 @@
   # paths). Files stay in git; to restore, remove this command. See CLAUDE.md.
   # Repo notes (CLAUDE.md, README.md, future.md) are stripped the same way so
   # they aren't published as public pages; they stay in git.
+  # The library (/library) is built from the texts in scripts/library.
   # The stoa directory (/stoic-groups) is filled in from Notion at build time,
   # then the build scripts folder is stripped so it isn't published.
   # See "Stoic Groups directory" in CLAUDE.md.
-  command = "rm -f volunteer.html volunteer/apply.html volunteer/role.html CLAUDE.md README.md future.md && node scripts/build-stoic-groups.js && rm -rf scripts"
+  command = "rm -f volunteer.html volunteer/apply.html volunteer/role.html CLAUDE.md README.md future.md && node scripts/build-stoic-groups.js && node scripts/build-library.js && rm -rf scripts"
 
 [build.environment]
   # The build runs scripts/build-stoic-groups.js, which needs modern Node

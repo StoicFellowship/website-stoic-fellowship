@@ -42,7 +42,23 @@
     </url>
 
     <url>
-        <loc>https://stoicfellowship.com/topics</loc>
+        <loc>https://stoicfellowship.com/book-clubs</loc>
+    </url>
+
+    <url>
+        <loc>https://stoicfellowship.com/book-clubs/what-is-stoicism</loc>
+    </url>
+
+    <url>
+        <loc>https://stoicfellowship.com/book-clubs/how-to-be-a-stoic</loc>
+    </url>
+
+    <url>
+        <loc>https://stoicfellowship.com/book-clubs/breakfast-with-seneca</loc>
+    </url>
+
+    <url>
+        <loc>https://stoicfellowship.com/book-clubs/stoicism-for-dummies</loc>
     </url>
 
     <url>
@@ -51,6 +67,10 @@
 
     <url>
         <loc>https://stoicfellowship.com/first-year</loc>
+    </url>
+
+    <url>
+        <loc>https://stoicfellowship.com/on-stoic-living</loc>
     </url>
 
     <url>
@@ -78,11 +98,15 @@
     </url>
 
     <url>
+        <loc>https://stoicfellowship.com/resources/</loc>
+    </url>
+
+    <url>
         <loc>https://stoicfellowship.com/resources/facilitators</loc>
     </url>
 
     <url>
-        <loc>https://stoicfellowship.com/resources/study</loc>
+        <loc>https://stoicfellowship.com/resources/books-and-articles</loc>
     </url>
 
     <url>
@@ -99,6 +123,10 @@
 
     <url>
         <loc>https://stoicfellowship.com/logo</loc>
+    </url>
+
+    <url>
+        <loc>https://stoicfellowship.com/service</loc>
     </url>
 
 

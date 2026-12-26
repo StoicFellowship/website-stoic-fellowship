@@ -1,6 +1,7 @@
 const fetch = require('node-fetch')
 const { fetchWithRetry } = require('./utils/notion-fetch')
 const { languageLabel } = require('./utils/languages')
+const { cleanUrl } = require('./utils/clean-url')
 
 async function queryAllPages(databaseId, filter, notionKey) {
   const results = []
@@ -114,7 +115,7 @@ exports.handler = async function handler(event) {
       lng: page.properties['Longitude']?.number ?? null,
       status: page.properties['Status']?.status?.name || '',
       location: richText(page, 'Location'),
-      website: page.properties['Website']?.url || '',
+      website: cleanUrl(page.properties['Website']?.url),
       language: languageLabel(richText(page, 'Language')),
       submittedAt: page.properties['Submitted At']?.date?.start || null,
       // Drive the marker symbol (see map.js formatOf): In person / Hybrid / Online,

@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Meeting Primer for Difficult People, a Stoic Fellowship meeting guide: the reading, key terms, and the practice." />
-  <link rel="canonical" href="https://www.stoicfellowship.com/resources/kit/guides/difficult-people/difficult-people-primer" />
+  <link rel="canonical" href="https://stoicfellowship.com/resources/kit/guides/difficult-people/difficult-people-primer" />
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,8 +21,10 @@
   <section id="banner"></section>
 
   <!-- Generated from tsf-difficult-people.md. Edit that content file and rebuild; don't edit this page by hand. -->
-  <header class="special container page-title">
+  <header class="special container page-title osl-title">
+    <p class="osl-kicker">The Stoic Fellowship Meeting Guide · Everyday Problems</p>
     <h1>Meeting Primer: Difficult People</h1>
+    <p class="osl-sub">An optional read-ahead and quick reference, about 10 minutes</p>
   </header>
 
   <article class="osl-doc" id="osl-doc">
@@ -32,8 +34,7 @@
       <span class="osl-copy-status" id="osl-copy-status" role="status" aria-live="polite"></span>
       <p class="osl-tools-note">Facilitators: copy this primer into your event page, email, newsletter, or group chat. Links come along with it.</p>
     </div>
-    <p><em>An optional read-ahead and quick reference, about 10 minutes</em></p>
-<p>The Stoic Fellowship Meeting Guide · Everyday Problems</p>
+    <p class="osl-hook">Why can one rude person ruin a whole day?</p>
 <p><strong>Guiding Question: How do I stay decent toward people who make it hard?</strong></p>
 <div class="osl-box"><h2>At the Meeting</h2>
 <ul>
@@ -85,13 +86,15 @@
 
   <div class="roadmap-next">
     <h3>More for this meeting</h3>
-    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-difficult-people">Meeting Guides</a> and <a href="/first-year#month-5">The Guided Year</a>.</p>
+    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-difficult-people">Meeting Guides</a> and <a href="/first-year#month-5">The First Year</a>.</p>
   </div>
 
   <footer-template></footer-template>
   <script type="text/plain" id="osl-plain">Meeting Primer: Difficult People
 
 An optional read-ahead and quick reference, about 10 minutes
+
+Why can one rude person ruin a whole day?
 
 The Stoic Fellowship Meeting Guide · Everyday Problems
 
@@ -117,7 +120,7 @@ For ancient texts, use any translation you like.
 
 Optional Reading (about 8 minutes)
 
-1. **Marcus Aurelius, Meditations 2.1 (https://www.stoicsource.com/aurelius/meditations/2.01/farquharson/) (1 minute)
+1. Marcus Aurelius, Meditations 2.1 (https://www.stoicsource.com/aurelius/meditations/2.01/farquharson/) (1 minute)
    This is the passage we’ll read aloud. What reasons does Marcus give for not being angry with difficult people?
 
 2. Epictetus, Enchiridion 42 (https://www.stoicsource.com/epictetus/enchiridion/42/) (1 minute)
@@ -135,17 +138,17 @@ We’ll prepare for a shared case aloud. Keep your own examples anonymous; you c
 
 • Prepare. Who might test your patience this month, and in what situation?
 • Understand. What might they believe that makes their behavior make sense to them?
-• Choose.** How do you want to treat them, whatever they do?
+• Choose. How do you want to treat them, whatever they do?
 
 Key Terms
 
 For reference during the meeting. No need to memorize these.
 
-**Justice (dikaiosynē). Treating others fairly and working for the common good. One of the four virtues.
+Justice (dikaiosynē). Treating others fairly and working for the common good. One of the four virtues.
 
 Ignorance of good and bad. The Stoics held that people do wrong because they mistake what is good. That explains wrongdoing; it doesn’t excuse it.
 
-Kinship (oikeiōsis).** The Stoic idea that we belong to one another, and that our concern can widen from ourselves to everyone.
+Kinship (oikeiōsis). The Stoic idea that we belong to one another, and that our concern can widen from ourselves to everyone.
 </script>
   <script>
     (function () {
@@ -155,7 +158,13 @@ Kinship (oikeiōsis).** The Stoic idea that we belong to one another, and that o
         var text = document.getElementById('osl-plain').textContent;
         var doc = document.getElementById('osl-doc').cloneNode(true);
         var t = doc.querySelector('.osl-tools'); if (t) t.remove();
-        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' + doc.innerHTML;
+        // Copied order: title, subtitle, hook (block quote), series line, then the primer
+        var hk = doc.querySelector('.osl-hook'), hook = hk ? hk.innerHTML : ''; if (hk) hk.remove();
+        var kick = document.querySelector('.page-title .osl-kicker'), sub = document.querySelector('.page-title .osl-sub');
+        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' +
+          (sub ? '<p><em>' + sub.textContent + '</em></p>' : '') +
+          (hook ? '<blockquote><p><strong>' + hook + '</strong></p></blockquote>' : '') +
+          (kick ? '<p><em>' + kick.textContent + '</em></p>' : '') + doc.innerHTML;
         function done(ok) { status.textContent = ok ? 'Copied. Paste it wherever you announce the meeting.' : 'Copy didn’t work here. Select the text and copy it instead.'; setTimeout(function () { status.textContent = ''; }, 6000); }
         try {
           if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {

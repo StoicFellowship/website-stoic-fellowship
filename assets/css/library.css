@@ -1,0 +1,204 @@
+/* The library of Stoic texts (/library). Everything is scoped to .lib, the
+   wrapper scripts/build-library.js puts around the page between the site's
+   header and footer. Bump VERSION in that script when this file changes. */
+
+/* Greek letters only, so the browser fetches these just for pages that need them */
+@font-face { font-family: 'Noto Serif Greek'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/noto-serif-greek-400-normal.woff2') format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+@font-face { font-family: 'Noto Serif Greek'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/noto-serif-greek-ext-400-normal.woff2') format('woff2'); unicode-range: U+1F00-1FFF; }
+
+.lib { --plum: #66023c; --ink: #17202b; --soft: #4a5563; --line: #d5dae0; --tint: #f6e8ef; --pad: 20px; --top: var(--header-h, 114px);
+  background: #fff; color: var(--ink); font: 400 17px/1.7 'Public Sans', 'Noto Serif Greek', sans-serif; letter-spacing: normal; text-align: left; }
+.lib *, .lib *::before, .lib *::after { box-sizing: border-box; min-width: 0; }
+.lib [hidden] { display: none !important; }
+.lib a { font-weight: inherit; color: var(--plum); text-decoration: underline; border: 0; }
+.lib b, .lib strong { font-weight: 700; }
+.lib p, .lib ul, .lib ol { margin: 0; padding: 0; }
+.lib ul, .lib ol { list-style: none; }
+.lib li { padding: 0; }
+.lib h1, .lib h2 { font-family: Lora, Georgia, serif; font-weight: 700; line-height: 1.2; font-variant-numeric: lining-nums; letter-spacing: normal; margin: 0; color: var(--plum); text-transform: none; }
+.lib button { font: 600 16px 'Public Sans', sans-serif; letter-spacing: normal; color: var(--ink); background: #fff; border: 1px solid #8b95a1; border-radius: 8px; min-height: 44px; padding: 0 14px; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.lib :focus-visible { outline: 3px solid #b8437f; outline-offset: 2px; }
+.lib svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.lib .bust { display: block; border-radius: 50%; border: 1px solid var(--line); flex: none; }
+.lib .soft, .lib small { color: var(--soft); }
+
+/* Layout */
+.lib .shell { padding: 0 var(--pad) 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 36px; align-items: start; }
+#read { position: relative; container-type: inline-size; }
+.lib .bar { position: sticky; top: var(--top); z-index: 4; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 10px 0; margin-bottom: 26px; }
+.lib .ic { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; display: inline-grid; place-items: center; flex: none; color: var(--ink); }
+.lib span.ic { color: #a3abb5; }
+.lib .bar button:hover, .lib .bar a.ic:hover { background: var(--tint); }
+.lib .bar .trail { display: none; padding-left: 14px; border-left: 1px solid var(--line); font-size: 15px; color: var(--soft); white-space: nowrap; }
+.lib .trail a { white-space: nowrap; }
+.lib .trail.over { font-size: 15px; line-height: 1.5; color: var(--soft); margin: 0 0 8px; }
+@container (min-width: 700px) { .lib .bar .trail { display: block; } .lib .trail.over { display: none; } }
+.lib .steps { margin-left: auto; display: flex; gap: 2px; }
+#lib-pick { display: flex; align-items: center; gap: 9px; padding: 0 10px; border: 0; white-space: nowrap; }
+#lib-pick .chev { width: 16px; height: 16px; }
+#lib-pick .sh { display: none; }
+.lib .head { display: flex; align-items: center; gap: 22px; }
+.lib .head .bust { width: 104px; height: 104px; }
+.lib .head h1 { font-size: clamp(27px, 3.6vw, 38px); max-width: 28ch; text-wrap: balance; }
+
+/* Menu */
+#lib-menu { border-right: 1px solid var(--line); padding: 0 16px 16px 0; font-size: 15.5px; line-height: 1.4; }
+#lib-menu .mtop { position: sticky; top: 0; z-index: 1; background: #fff; padding: 14px 0 12px; }
+#lib-menu .mhead { display: none; justify-content: space-between; align-items: center; font: 700 18px 'Public Sans', sans-serif; margin-bottom: 6px; }
+#lib-menu .who4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+/* More than four philosophers: three to a row, so the names still fit */
+#lib-menu .who4:has(a:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#lib-menu .who4 a { border-radius: 8px; padding: 6px 2px; font-weight: 600; font-size: 13px; line-height: 1.25; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; text-decoration: none; color: var(--ink); }
+#lib-menu .who4 .bust { width: 52px; height: 52px; }
+#lib-menu .who4 a:hover { background: var(--tint); }
+#lib-menu .who4 a[aria-current], #lib-menu .books a[aria-current] { background: var(--plum); color: #fff; }
+#lib-menu details, #lib-menu .soon, #lib-menu .other { border-top: 1px solid var(--line); }
+#lib-menu summary { font-weight: 700; padding: 11px 4px; cursor: pointer; }
+#lib-menu .soon { padding: 11px 4px; }
+#lib-menu .other { margin: 0; }
+#lib-menu .other a { display: block; padding: 11px 4px; font-weight: 700; text-decoration: none; color: var(--ink); }
+#lib-menu .other a:hover { background: var(--tint); }
+#lib-menu .soon small { display: block; font-size: 14.5px; }
+#lib-menu .books { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 8px; }
+#lib-menu .books a { display: grid; place-items: center; min-height: 40px; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); border: 1px solid #8b95a1; border-radius: 8px; }
+.lib .chs { margin: 0 0 12px; }
+.lib .chs a, .lib .chs .off { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 6px; padding: 7px 6px; border-radius: 6px; text-decoration: none; color: var(--ink); }
+.lib .chs a, .lib .col p a.fn { font-weight: 400; } /* not running text, so not bold like the site's other links */
+.lib .chs b { color: var(--plum); }
+.lib .chs.ranges a { grid-template-columns: 74px minmax(0, 1fr); }
+.lib .chs.ranges b { white-space: nowrap; }
+/* Chapters grouped under headings that open and close: the numbers line up with the plain rows around them */
+.lib .parts .chs { margin: 0; }
+.lib .parts .chs.ranges a { grid-template-columns: 79px minmax(0, 1fr); }
+.lib .parts summary { display: grid; grid-template-columns: 79px minmax(0, 1fr) 18px; align-items: center; gap: 6px; padding: 7px 6px; border-radius: 6px; cursor: pointer; list-style: none; }
+.lib .parts summary::-webkit-details-marker { display: none; }
+.lib .parts summary b { color: var(--plum); white-space: nowrap; }
+.lib .parts summary::after { content: ''; width: 8px; height: 8px; margin: -4px 0 0 3px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.lib .parts details[open] > summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.lib .parts summary:hover { background: var(--tint); }
+.lib .parts details .chs { margin: 2px 0 10px 12px; }
+#lib-menu .parts { margin-bottom: 12px; }
+#lib-menu .parts details { border: 0; }
+#lib-menu .parts summary { font-weight: 400; padding: 7px 6px; }
+.lib .chs .off, .lib .chs .off b { color: #5d6773; }
+.lib .chs a:hover { background: var(--tint); }
+.lib .chs a[aria-current], .lib .chs a[aria-current] b { background: var(--plum); color: #fff; }
+#lib-back { display: none; }
+.lib-shut #lib-menu { display: none; }
+
+/* Choosing and comparing translations */
+#lib-picks { position: absolute; top: calc(100% - 4px); left: 52px; width: min(430px, 100%); background: #fff; border: 1px solid #8b95a1; border-radius: 10px; box-shadow: 0 10px 32px rgba(23, 32, 43, 0.22); padding: 14px 16px 8px; }
+#lib-picks > p { margin: 0 0 8px; font-size: 15px; line-height: 1.45; color: var(--soft); }
+#lib-picks > div { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); }
+#lib-picks button { flex: 1; text-align: left; border: 0; padding: 8px; font-size: 16px; line-height: 1.3; background: none; }
+#lib-picks button[aria-pressed='true'] { color: var(--plum); font-weight: 700; }
+#lib-picks small { display: block; font-weight: 400; font-size: 14px; }
+#lib-picks label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; font-size: 15px; font-weight: 400; line-height: 1; cursor: pointer; }
+#lib-picks input { width: 20px; height: 20px; margin: 0; accent-color: var(--plum); -webkit-appearance: auto; appearance: auto; opacity: 1; float: none; }
+
+/* The text */
+.lib .by { margin: 14px 0 22px; color: var(--soft); font-size: 15.5px; display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: center; }
+.lib .by span:empty { display: none; }
+.lib .by button { border: 0; padding: 0; color: var(--plum); text-decoration: underline; font-weight: 400; font-size: 15.5px; min-height: 32px; }
+.lib .cols { display: grid; gap: 32px; grid-template-columns: minmax(0, 68ch); }
+.lib-many .lib .cols { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
+.lib .who { font: 700 17px/1.3 'Public Sans', sans-serif; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--plum); }
+.lib .who small { display: block; font: 400 14px/1.4 'Public Sans', sans-serif; }
+html:not(.lib-many) .lib .who { display: none; }
+.lib .col p:not(.who) { margin: 0 0 16px; white-space: pre-line; }
+.lib .col[lang='grc'] p:not(.who) { font-family: 'Noto Serif Greek', 'Noto Serif', Georgia, serif; font-size: 16.5px; }
+.lib [data-s] { border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; scroll-margin-top: calc(var(--top) + 84px); }
+.lib-js .lib [data-s] { cursor: pointer; }
+.lib .hov, .lib .hit, .lib .notes li:target { background: var(--tint); }
+.lib .hit { box-shadow: 0 0 0 3px var(--tint); }
+.lib .n { border: 0; background: none; min-height: 0; padding: 0 5px 0 1px; font: 600 0.84em/1 'Public Sans', sans-serif; color: var(--plum); vertical-align: baseline; }
+.lib .fn { padding: 0 2px; font: italic 400 14px/1 'Public Sans', sans-serif; color: var(--soft); vertical-align: 0.35em; }
+.lib .extra { max-width: 68ch; margin-top: 30px; }
+.lib .extra h2 { font-size: 24px; margin-bottom: 10px; }
+.lib .notes ol { list-style: lower-alpha; padding-left: 24px; font-size: 15.5px; line-height: 1.55; color: var(--soft); }
+.lib .notes li { margin-bottom: 6px; padding-left: 4px; border-radius: 4px; scroll-margin-top: calc(var(--top) + 84px); }
+.lib .rel a { display: block; background: var(--tint); border-radius: 10px; padding: 16px 18px; color: var(--ink); text-decoration: none; line-height: 1.5; }
+.lib .rel b { display: block; color: var(--plum); font: 700 18px/1.3 'Public Sans', sans-serif; text-decoration: underline; margin-bottom: 4px; }
+.lib .rel span { display: block; margin-top: 6px; font-size: 15.5px; color: var(--soft); }
+/* Comparing: the related passage and the buttons run the full width of the columns */
+.lib-many .lib .extra.rel, .lib-many .lib .foot { max-width: none; }
+.lib-many .lib .rel a { padding-right: max(18px, calc(100% - 68ch)); }
+.lib .foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 32px; max-width: 68ch; }
+.lib .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 1px solid #8b95a1; border-radius: 8px; font-weight: 600; font-size: 16px; line-height: 1.3; color: var(--ink); text-decoration: none; }
+.lib .btn:hover { background: var(--tint); }
+
+/* Link and citation */
+#lib-pop { position: absolute; z-index: 5; width: min(440px, 100%); background: #fff; border: 1px solid #8b95a1; border-radius: 10px; box-shadow: 0 10px 32px rgba(23, 32, 43, 0.22); padding: 14px 16px 16px; font-size: 15px; line-height: 1.45; }
+#lib-pop .ph { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#lib-pop h2 { font: 700 18px/1.3 'Public Sans', sans-serif; }
+#lib-px { border: 0; padding: 0 8px; color: var(--plum); }
+#lib-pop .cp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; border-top: 1px solid var(--line); padding: 10px 0 0; margin: 10px 0 0; }
+#lib-pop .cp > * { padding: 0; width: auto; float: none; }
+#lib-pop .cp span { grid-column: 1 / -1; overflow-wrap: anywhere; user-select: all; }
+#lib-pop .cp button { min-width: 92px; color: var(--plum); border-color: var(--plum); }
+
+/* Philosopher, work and book pages */
+.lib .idx { max-width: 68ch; margin-top: 18px; }
+.lib .idx > p { margin: 0 0 16px; }
+.lib .idx > .works + p { margin-top: 18px; }
+.lib .idx blockquote { margin: 0 0 22px; padding: 2px 0 2px 18px; border-left: 3px solid var(--plum); font-style: normal; }
+.lib .idx blockquote p { margin: 0; font: 500 21px/1.5 Lora, 'Noto Serif Greek', Georgia, serif; }
+.lib .idx blockquote cite { display: block; margin-top: 6px; font-size: 15px; font-style: normal; color: var(--soft); }
+.lib .idx h2 { font-size: 24px; margin: 30px 0 8px; }
+.lib .works li { border-top: 1px solid var(--line); padding: 14px 0; font-weight: 700; font-size: 18px; }
+.lib .works small { display: block; font-weight: 400; font-size: 15.5px; line-height: 1.5; margin-top: 2px; }
+.lib .idx .chs a, .lib .idx .chs .off { padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 0; grid-template-columns: 48px minmax(0, 1fr); }
+.lib .idx .chs.ranges a { grid-template-columns: 84px minmax(0, 1fr); }
+.lib .idx .parts { border-bottom: 1px solid var(--line); }
+.lib .idx .parts .chs.ranges a { grid-template-columns: 92px minmax(0, 1fr); }
+.lib .idx .parts summary { grid-template-columns: 92px minmax(0, 1fr) 18px; padding: 10px 6px; border-top: 1px solid var(--line); border-radius: 0; }
+
+.lib .about { border-top: 4px solid var(--plum); padding: 18px var(--pad) 48px; font-size: 15px; line-height: 1.55; color: var(--soft); }
+.lib .about h2 { font-size: 24px; }
+.lib .about ul { list-style: disc; padding-left: 20px; margin-top: 10px; }
+.lib .about li { margin: 4px 0; }
+
+@media (min-width: 900px) {
+  /* The menu keeps to the left margin, under the logo, however wide the window is */
+  .lib { --pad: 40px; }
+  .lib .shell { grid-template-columns: 300px minmax(0, 1fr); }
+  .lib-shut .lib .shell { grid-template-columns: minmax(0, 1fr); }
+  .lib .about ul { max-width: 90ch; }
+  /* The reading column stays in the middle of the window, so the menu seems to float
+     beside it: 168px is half of the menu and its gap (300 + 36). On a window too narrow
+     for that, the column moves over just enough to clear the menu. */
+  .lib .body { --col: 68ch; width: min(100%, var(--col)); margin-left: max(0px, (100% - var(--col)) / 2 - 168px); }
+  .lib-many .lib .body { --col: 1446px; } /* two columns of 68ch; three share the same width */
+  .lib-shut .lib .body { margin: 0 auto; }
+  #lib-menu { position: sticky; top: var(--top); max-height: calc(100vh - var(--top)); overflow-y: auto; }
+}
+@media (max-width: 899px) {
+  #lib-menu { display: none; }
+  #lib-menu .mhead { display: flex; }
+  .lib-drawer, .lib-drawer body { overflow: hidden; }
+  .lib-drawer #lib-menu { display: block; position: fixed; inset: 0 auto 0 0; z-index: 10002; width: min(340px, 90vw); background: #fff; border: 0; padding: 0 16px 24px; overflow-y: auto; }
+  .lib-drawer #lib-back { display: block; position: fixed; inset: 0; z-index: 10001; background: rgba(23, 32, 43, 0.45); border: 0; border-radius: 0; }
+}
+@media (max-width: 600px) {
+  .lib .head { gap: 14px; }
+  .lib .head .bust { width: 72px; height: 72px; }
+  #lib-pick .lo { display: none; }
+  #lib-pick .sh { display: inline; }
+  #lib-picks { left: 0; width: 100%; }
+  .lib .foot .btn { flex: 1; }
+}
+
+/* At this width the site swaps its header for a round menu button fixed in the
+   top right corner. Leave room for it beside the arrows, let the toolbar stick,
+   and let the library's own drawer open above the button. */
+@media (max-width: 840px) {
+  body { overflow-x: clip; }
+  #page-wrapper { -webkit-backface-visibility: visible; backface-visibility: visible; }
+  .lib { padding-top: 8px; }
+  .lib .bar { gap: 2px; padding-right: 48px; min-height: 64px; }
+  .lib .steps { gap: 0; }
+  .lib .steps .ic { width: 40px; }
+  #navButton { pointer-events: none; } /* its box spans the screen and would cover the toolbar */
+  #navButton .toggle { pointer-events: auto; }
+  .lib-drawer #navButton { display: none; }
+}

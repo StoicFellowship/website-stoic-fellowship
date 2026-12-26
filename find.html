@@ -7,6 +7,7 @@
     name="description"
     content="Find a Stoicism group near you, or connect with thousands of other Stoics from around the world in our online community, the Stoic Fellowship Network."
   />
+  <link rel="canonical" href="https://stoicfellowship.com/find" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="shortcut icon" href="images/favicon.ico" />
   <link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet" />
@@ -51,57 +52,51 @@
 
     <!-- Three Sorter Cards: Online / Directory / Local -->
 
-    <section class="wrapper style3 container special">
-      <div class="row">
-        <div class="4u 12u(narrower)">
-          <section>
-            <img src="images/icons/icon 4 - connect.svg" />
-            <header>
-              <h3>Connect Online</h3>
-            </header>
-            <p>
-              Prefer to meet online? Join our global online stoa at
-              the Stoic Fellowship Network (SFN) — an active community you can
-              reach anytime, from anywhere.
-            </p>
-            <a
-              href="https://social.stoicfellowship.com"
-              target="_blank"
-              class="button"
-              >Visit SFN</a
-            >
-          </section>
-        </div>
+    <section class="page-block">
+      <div class="cards cards-3">
+        <section class="card">
+          <a href="https://social.stoicfellowship.com" target="_blank" rel="noopener" class="icon-link" tabindex="-1" aria-hidden="true"><img src="images/icons/icon 4 - connect.svg" alt="" /></a>
+          <header>
+            <h3>Connect Online</h3>
+          </header>
+          <p>
+            Prefer to meet online? Join our global online stoa at
+            the Stoic Fellowship Network (SFN) — an active community you can
+            reach anytime, from anywhere.
+          </p>
+          <a
+            href="https://social.stoicfellowship.com"
+            target="_blank"
+            class="button"
+            >Visit SFN</a
+          >
+        </section>
 
-        <div class="4u 12u(narrower)">
-          <section>
-            <img src="images/icons/icon 1 - find a stoa.svg" />
-            <header>
-              <h3>Browse Member Stoas</h3>
-            </header>
-            <p>
-              Want to see every member stoa at a glance? Browse our directory
-              of member stoas and new stoas, local and online, sorted by
-              country.
-            </p>
-            <a href="/stoic-groups" class="button">Browse the Directory</a>
-          </section>
-        </div>
+        <section class="card">
+          <a href="/stoic-groups" class="icon-link" tabindex="-1" aria-hidden="true"><img src="images/icons/icon 1 - find a stoa.svg" alt="" /></a>
+          <header>
+            <h3>Browse Member Stoas</h3>
+          </header>
+          <p>
+            Want to see every member stoa at a glance? Browse our directory
+            of member stoas and new stoas, local and online, sorted by
+            country.
+          </p>
+          <a href="/stoic-groups" class="button">Browse the Directory</a>
+        </section>
 
-        <div class="4u 12u(narrower)">
-          <section>
-            <img src="images/icons/icon 5 - find a local stoa.svg" />
-            <header>
-              <h3>Find a Local Stoa</h3>
-            </header>
-            <p>
-              Prefer to meet in person or hybrid? Browse the map below and
-              see if a Stoic community is already meeting near where you
-              live.
-            </p>
-            <a href="#find-local" class="button scrolly">See the Map</a>
-          </section>
-        </div>
+        <section class="card">
+          <a href="#find-local" class="icon-link scrolly" tabindex="-1" aria-hidden="true"><img src="images/icons/icon 5 - find a local stoa.svg" alt="" /></a>
+          <header>
+            <h3>Find a Local Stoa</h3>
+          </header>
+          <p>
+            Prefer to meet in person or hybrid? Browse the map below and
+            see if a Stoic community is already meeting near where you
+            live.
+          </p>
+          <a href="#find-local" class="button scrolly">See the Map</a>
+        </section>
       </div>
     </section>
 
@@ -120,16 +115,17 @@
       </div>
       <div class="map-legend-row map-legend-formats" aria-label="How a stoa meets">
         <div class="map-legend-item"><img src="images/icons/map-format-in-person.svg" width="24" height="24" alt="" /><span>In person</span></div>
-        <div class="map-legend-item"><img src="images/icons/map-format-hybrid.svg" width="24" height="24" alt="" /><span>In person + online</span></div>
+        <div class="map-legend-item"><img src="images/icons/map-format-hybrid.svg" width="24" height="24" alt="" /><span>Hybrid</span></div>
         <div class="map-legend-item"><img src="images/icons/map-format-online.svg" width="24" height="24" alt="" /><span>Online</span></div>
         <div class="map-legend-item"><img src="images/icons/map-format-regional.svg" width="24" height="24" alt="" /><span>Regional or global</span></div>
         <div class="map-legend-item"><img src="images/icons/map-format-paid.svg" width="24" height="24" alt="" /><span>Paid</span></div>
       </div>
+      <p class="map-legend-note">Lead a stoa that isn't here? <a href="/register">Register it</a>.</p>
     </div>
 
     <!-- Form -->
 
-    <section class="wrapper style3 container special" style="max-width: 800px">
+    <section class="wrapper style3 container special panel">
       <form name="join-a-stoa" id="join-a-stoa-form">
         <h2>Let Us Connect You</h2>
         <p class="paragraph-center">
