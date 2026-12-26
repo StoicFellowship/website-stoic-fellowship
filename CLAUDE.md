@@ -71,7 +71,7 @@ The map uses **Mapbox** — the token is served via `netlify/functions/get-mapbo
 ### Stoa registration form (`/register`)
 
 - Page is `register.html` (renamed from `membership.html` 2026-09-28; `_redirects` 301s `/membership` → `/register`). Front end: `assets/js/stoa-handler.js` → `netlify/functions/submit-stoa.js` → Notion stoa DB (`NOTION_STOA_DB_ID`).
-- Visitors choose **Map Listing Only** or **Member Stoa**. Member stoas must open the Terms popup (content fetched live from `/terms-and-conditions`) and tick agreement before Submit enables; the function also rejects a Member Stoa submission without `terms_accepted: true`.
+- Visitors choose **Map Listing Only** or **Member Stoa**. Member stoas must open the Terms popup (content fetched live from the `id="terms-content"` section of `/terms-and-conditions`; keep that id) and tick agreement before Submit enables; the function also rejects a Member Stoa submission without `terms_accepted: true`.
 - Notion properties written for this: `Registration Type` (select), `Terms Accepted` (checkbox), `Terms Accepted At` (date). **Every property the function writes must exist in the Notion DB, or Notion rejects the whole submission** — add columns in Notion before deploying code that writes new ones.
 - `Registration Type` does not set `Status`; the board still sets `Status` (Member Stoa / New Stoa / Active Stoa) by hand, and that's what the map reads. New Stoa (added 2026-12-13) is for a stoa that has registered but isn't a member yet; the map shows it with a teal ring and a pulsing halo, and moving it on to Member Stoa (usually after a few meetings and a co-facilitator) is the board's judgment, not a rule.
 - `stoa-handler.js` is loaded with a `?v=` query — bump it when changing the script (JS is cached 4h).
