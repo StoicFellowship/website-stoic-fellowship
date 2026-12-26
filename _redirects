@@ -36,15 +36,20 @@
 # Facilitator's guide became the Run a Stoa page
 /facilitator-guide  /run  301
 
-# Month of Service and Stoa Updates archived (moved to /archive/); old URLs go home
-/service  /  301
-/service/*  /  301
+# Month of Service: /service is a live page again (service.html). John Sellars's book links to it, so never redirect it away.
+# Old pages are listed one by one: a /service/* rule would also match /service itself.
+/service/index  /service  301
+/service/index.html  /service  301
+/service/month-of-service  /service  301
+/service/month-of-service.html  /service  301
+
+# Stoa Updates archived (moved to /archive/); old URLs go home
 /info/updates-from-stoas  /  301
 /info/updates-from-stoas/*  /  301
-/info/pdf/month-of-service-2021.pdf  /  301
-/info/pdf/month-of-service-2021-spanish.pdf  /  301
-/info/pdf/month-of-service-2023.pdf  /  301
-/assets/pdfs/Stoic%20Fellowship%20Month%20of%20Service%202020.pdf  /  301
+/info/pdf/month-of-service-2021.pdf  /service  301
+/info/pdf/month-of-service-2021-spanish.pdf  /service  301
+/info/pdf/month-of-service-2023.pdf  /service  301
+/assets/pdfs/Stoic%20Fellowship%20Month%20of%20Service%202020.pdf  /service  301
 /info/pdf/Hosting%20a%20Stoicon-X%20Event.pdf  /  301
 /info/*  /  301
 

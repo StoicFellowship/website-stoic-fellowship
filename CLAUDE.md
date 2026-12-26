@@ -82,7 +82,7 @@ Some volunteer applications were reported failing / not appearing in Notion (all
 
 ## File & Folder Structure (reorganized 2026-11-20)
 
-**`/assets/` is website machinery only** — CSS, JS, fonts, JSON, Sass, `locations.geojson`, volunteer `roles/`. Nothing a visitor downloads goes here.
+**`/assets/` is website machinery only** — CSS, JS, fonts, JSON, Sass, volunteer `roles/`. Nothing a visitor downloads goes here.
 
 **`/images/`** — images displayed on pages, by subject (board, authors, icons, logo, stoas, badges…).
 
@@ -140,6 +140,8 @@ Rules:
 
 **Card icons are links.** On any card with an icon and a button, wrap the icon in `<a class="icon-link" tabindex="-1" aria-hidden="true">` with the same `href` (and `target`) as the button.
 
+**`/service`** (`service.html`, graphics in `images/service/`) is the history of the Month of Service, which is on hold until someone leads it. **Keep this address:** John Sellars's *Stoicism Is Not What You Think* links to it in print. Don't name a stoa in its stories until that stoa agrees, and use only confirmed counts. The page it replaced is in `/archive/service/`.
+
 **`/archive/`** — retired pages and files; `noindex` via `_headers`, disallowed in `robots.txt`. Retired URLs 301 to the closest live page.
 
 **Not published:** `CLAUDE.md`, `README.md`, `future.md` are stripped by the Netlify build command (see `netlify.toml`).
@@ -179,7 +181,6 @@ One look for every page. Use these pieces instead of new ones; the variables are
 - `assets/js/headerFooter.js` / `headerFooterChild.js` — injects the shared nav and footer into every page
 - `assets/json/team.json` — team member data loaded dynamically
 - `assets/json/volunteer-opportunities.json` — volunteer role data
-- `assets/locations.geojson` — Stoa location data for the map
 
 ## Spanish Pages
 

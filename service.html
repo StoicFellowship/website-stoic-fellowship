@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<head>
+  <title>The Month of Service: A History</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="The history of The Stoic Fellowship's Month of Service: how Stoics around the world marked Marcus Aurelius's birthday each April by serving others."
+  />
+  <link rel="canonical" href="https://stoicfellowship.com/service" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Stoics" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Matomo -->
+  <script type="text/javascript">
+    var _paq = (window._paq = window._paq || [])
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(['trackPageView'])
+    _paq.push(['enableLinkTracking'])
+    ;(function () {
+      var u = '//stats.productwar.com/'
+      _paq.push(['setTrackerUrl', u + 'matomo.php'])
+      _paq.push(['setSiteId', '1'])
+      var d = document,
+        g = d.createElement('script'),
+        s = d.getElementsByTagName('script')[0]
+      g.type = 'text/javascript'
+      g.async = true
+      g.src = u + 'matomo.js'
+      s.parentNode.insertBefore(g, s)
+    })()
+  </script>
+  <!-- End Matomo Code -->
+
+  <style>
+    /* Graphics from past years, story columns and the counts */
+    .mos-logo { display: block; width: 240px; height: auto; margin: 0 auto; }
+    .mos-block {
+      width: calc(100% - 2 * var(--gutter));
+      max-width: var(--width-content);
+      margin: 2em auto 0 auto;
+      color: #17202b;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.55;
+      letter-spacing: normal;
+    }
+    .mos-block p, .mos-block section > p:last-child { margin: 0; }
+    .mos-block h3 {
+      margin: 0 0 0.35em 0;
+      font-size: var(--text-lead);
+      line-height: 1.3;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+    .mos-year {
+      margin: 0 0 2px 0;
+      color: #66023c;
+      font-size: var(--text-label);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .mos-badges, .mos-stories, .mos-counts { display: grid; gap: 32px 40px; }
+    .mos-badges p, .mos-counts p { text-align: center; }
+    .mos-stories section { margin: 0; padding: 0; }
+    .mos-badges { grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; }
+    .mos-badges img { display: block; width: 130px; height: auto; margin: 0 auto 0.6em auto; }
+    .mos-stories { grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: left; }
+    .mos-counts { grid-template-columns: repeat(6, minmax(0, 1fr)); text-align: center; }
+    .mos-count {
+      display: block;
+      color: var(--color-heading);
+      font-family: var(--font-heading);
+      font-size: var(--text-title);
+      font-weight: 700;
+      font-variant-numeric: lining-nums;
+      line-height: 1.2;
+    }
+    .mos-block .mos-credit { margin-top: 1.5em; font-size: var(--text-label); text-align: center; color: #4a5563; }
+    .mos-block + .paragraph-center { margin-top: 2em; }
+    .mos-graphics { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 64px; }
+    .mos-graphics figure { margin: 0; text-align: center; }
+    .mos-graphics img { display: block; width: 220px; height: 220px; border-radius: 12px; }
+    .mos-graphics figcaption { margin-top: 0.6em; font-size: var(--text-label); color: #4a5563; }
+    @media screen and (max-width: 980px) {
+      .mos-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .mos-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mos-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media screen and (max-width: 736px) {
+      .mos-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+      .mos-badges > :last-child { grid-column: 1 / -1; }
+      .mos-stories { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .mos-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    }
+  </style>
+</head>
+
+<body class="index">
+  <div id="page-wrapper"></div>
+
+  <!-- Header -->
+  <header-template></header-template>
+
+  <!-- Banner -->
+  <section id="banner"></section>
+
+  <header class="special container page-title">
+    <h1>The Month of Service</h1>
+    <p class="paragraph-center">
+      Each April, around Marcus Aurelius&rsquo;s birthday on April 26, The Stoic
+      Fellowship invited stoas and individual Stoics to put their philosophy to
+      work for other people. The Stoics called the idea behind it
+      <em>oikei&#333;sis</em>: learning to care for ever wider circles, from
+      ourselves and our families to our communities, all of humanity, and
+      nature.
+    </p>
+  </header>
+
+  <img class="mos-logo" src="images/service/logo-2023-circles-of-care.png" width="506" height="506"
+    alt="The 2023 Month of Service logo: circles widening from self to family, friends, community, humanity, and all of nature" />
+
+  <header class="special container no-lines section-title">
+    <h2>How It Unfolded</h2>
+  </header>
+  <p class="paragraph-center">
+    Stoas voted for the Month of Service on the July 2017 ballot, where it was
+    proposed as a &ldquo;Charity Week.&rdquo; It became a full month, and from the start each
+    stoa chose its own cause.
+    Two texts set the tone. In
+    <a href="https://www.stoicsource.com/aurelius/meditations/7.5/" target="_blank"><em>Meditations</em> 7.5</a>,
+    Marcus says that everything we do should aim at the service and harmony of
+    all. In
+    <a href="https://www.stoicsource.com/epictetus/enchiridion/46/" target="_blank"><em>Enchiridion</em> 46</a>,
+    Epictetus tells us to show the acts that come from our principles, not the
+    theorems.
+  </p>
+
+  <div class="num-steps">
+    <section class="num-step" id="local-projects">
+      <div class="num-step-num" aria-hidden="true">1</div>
+      <div class="num-step-head">
+        <p class="num-step-label">2018&ndash;2020</p>
+        <h3 class="num-step-title">Local Projects</h3>
+      </div>
+      <div class="num-step-body">
+        <h4 class="num-step-sub" style="margin-top: 0">2018</h4>
+        <p>
+          A few groups took part in the first Month of Service. Their plans
+          included animal rescues, salmon habitat restoration, and a Farm
+          Sanctuary event.
+        </p>
+        <h4 class="num-step-sub">2019</h4>
+        <p>
+          A small service team made a flyer to spread the word. Stoas cleaned up
+          a river and a beach, and one had its members write personal service
+          lists.
+        </p>
+        <h4 class="num-step-sub">2020</h4>
+        <p>
+          When COVID-19 arrived, service came to mean staying safe, checking on
+          friends and family, helping neighbors, supporting local businesses,
+          and meeting online.
+        </p>
+      </div>
+    </section>
+
+    <section class="num-step" id="1000-stoics-challenge">
+      <div class="num-step-num" aria-hidden="true">2</div>
+      <div class="num-step-head">
+        <p class="num-step-label">2021&ndash;2026</p>
+        <h3 class="num-step-title">The 1000 Stoics Challenge</h3>
+      </div>
+      <div class="num-step-body">
+        <p>
+          The focus moved from group projects to individual acts. Each person
+          did an act of kindness and logged it on a form, with a shared goal of
+          1,000 acts.
+        </p>
+        <h4 class="num-step-sub">2021</h4>
+        <p>
+          In the first year, 71 people around the world logged 91 acts. At the
+          time, The Stoic Fellowship called it the most successful service event
+          in its history.
+        </p>
+        <h4 class="num-step-sub">2022</h4>
+        <p>
+          We partnered with
+          <a href="https://www.stoicare.com/" target="_blank">Stoicare</a> and
+          <a href="https://medium.com/stoics-in-action" target="_blank">Stoics In Action</a>,
+          and April brought the first &ldquo;Stoics Care&rdquo; online
+          conference. People recorded 165 good deeds.
+        </p>
+        <h4 class="num-step-sub">2023</h4>
+        <p>
+          The year&rsquo;s &ldquo;Virtue Challenge&rdquo; gave each week its own
+          circle of care. There was a booklet, along with t-shirts, badges, and
+          a meter to track everyone&rsquo;s progress. The year ended with 383
+          good deeds, the most of any year.
+        </p>
+        <h4 class="num-step-sub">2024</h4>
+        <p>
+          The weekly circles returned, this time with a discussion guide for
+          stoas. In all, 108 people took part and recorded 182 good deeds. The
+          thank-you message also went to &ldquo;those whose good
+          deeds went unrecorded.&rdquo;
+        </p>
+        <h4 class="num-step-sub">2025</h4>
+        <p>
+          The theme was &ldquo;1000 Ways to Heal the World.&rdquo; People on five
+          continents recorded 327 acts of kindness that helped more than 600
+          people, in ways that ranged from self-care, such as making flower
+          mandalas, to serving their communities and the environment. Anyone with
+          seven or more good deeds earned a badge. The wrap-up report called it a reminder of &ldquo;the
+          vast potential of goodness within humanity.&rdquo;
+        </p>
+        <h4 class="num-step-sub">2026</h4>
+        <p>The theme was friendship, and people shared 318 acts of kindness.</p>
+      </div>
+    </section>
+
+    <section class="num-step" id="pause">
+      <div class="num-step-num" aria-hidden="true">3</div>
+      <div class="num-step-head">
+        <p class="num-step-label">Since October 2026</p>
+        <h3 class="num-step-title">A Pause</h3>
+      </div>
+      <div class="num-step-body">
+        <p>
+          In October 2026, the board put the program on hold while it looks for
+          a new lead.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <header class="special container no-lines section-title">
+    <h2>Themes over the Years</h2>
+  </header>
+  <p class="paragraph-center">
+    The idea of widening circles ran through every year. In 2020 it meant
+    looking after the people closest to us, in 2025 it was healing the world,
+    and in 2026 it was friendship. The fullest version came in 2023 and 2024,
+    when each part of April had a theme:
+  </p>
+
+  <div class="mos-block">
+    <div class="mos-badges">
+      <div><img src="images/service/badge-2023-wellbeing.png" alt="2023 Wellbeing badge" /><p>Self-care</p></div>
+      <div><img src="images/service/badge-2023-friendship.png" alt="2023 Friendship badge" /><p>Friends and family</p></div>
+      <div><img src="images/service/badge-2023-citizenship.png" alt="2023 Citizenship badge" /><p>Community and humanity</p></div>
+      <div><img src="images/service/badge-2023-nature.png" alt="2023 Nature badge" /><p>World and nature</p></div>
+      <div><img src="images/service/badge-2023-honor.png" alt="2023 Honor badge" /><p>Connection between generations</p></div>
+    </div>
+    <p class="mos-credit">2023 badge designs by Stoic People</p>
+  </div>
+
+  <div class="mos-block mos-graphics">
+    <figure>
+      <img src="images/service/logo-2025-heal-the-world.jpg" alt="Two hands holding a globe, with the words 1000 Ways to Heal the World" />
+      <figcaption>2025 challenge graphic</figcaption>
+    </figure>
+    <figure>
+      <img src="images/service/badge-2026-friendship.png" alt="Bronze badge of two friends clasping hands, with the words Month of Service, 1000 Ways to Be a Friend, 2026" />
+      <figcaption>2026 friendship badge</figcaption>
+    </figure>
+  </div>
+
+  <header class="special container no-lines section-title">
+    <h2>Stories from Stoas</h2>
+  </header>
+  <p class="paragraph-center">
+    Each stoa chose its own way to help. Here are a few of them.
+  </p>
+
+  <!-- Stoas are not named until each one has agreed. -->
+  <div class="mos-block mos-stories">
+    <section>
+      <p class="mos-year">2018</p>
+      <h3>Restoring salmon habitat</h3>
+      <p>Members of one stoa joined a work party to restore habitat for salmon.</p>
+    </section>
+    <section>
+      <p class="mos-year">2019</p>
+      <h3>Cleaning up a river</h3>
+      <p>One stoa joined a cleanup of its local river.</p>
+    </section>
+    <section>
+      <p class="mos-year">2019</p>
+      <h3>Clearing a beach</h3>
+      <p>Another stoa spent its Month of Service cleaning a nearby beach.</p>
+    </section>
+    <section>
+      <p class="mos-year">2019</p>
+      <h3>A list that came back</h3>
+      <p>
+        One stoa had its members write personal service lists, then mailed the
+        lists back to them two weeks later.
+      </p>
+    </section>
+    <section>
+      <p class="mos-year">2022</p>
+      <h3>A birthday gift from Marcus</h3>
+      <p>
+        A stoa in Southern Africa cleared invasive plants from a nature reserve
+        and handed out Stoic bookmarks on Marcus&rsquo;s birthday.
+      </p>
+    </section>
+    <section>
+      <p class="mos-year">2023</p>
+      <h3>Beaches, gardens, and virtues</h3>
+      <p>
+        Stoas took part with beach cleanups, public gardening, and a study of
+        the virtues.
+      </p>
+    </section>
+  </div>
+
+  <p class="paragraph-center" style="margin-top: 2em; text-align: center">
+    Over the years, service has also meant rescuing animals, donating blood,
+    mentoring, and reaching out to people who are isolated.
+  </p>
+
+  <header class="special container no-lines section-title">
+    <h2>By the Numbers</h2>
+  </header>
+  <p class="paragraph-center">
+    Good deeds recorded in each year of the 1000 Stoics Challenge.
+  </p>
+
+  <div class="mos-block mos-counts">
+    <p><span class="mos-count">91</span> in 2021</p>
+    <p><span class="mos-count">165</span> in 2022</p>
+    <p><span class="mos-count">383</span> in 2023</p>
+    <p><span class="mos-count">182</span> in 2024</p>
+    <p><span class="mos-count">327</span> in 2025</p>
+    <p><span class="mos-count">318</span> in 2026</p>
+  </div>
+
+  <header class="special container no-lines section-title">
+    <h2>In Print</h2>
+  </header>
+  <p class="paragraph-center" style="text-align: center">
+    John Sellars mentions the Month of Service, and points his readers to this
+    page, in <em>Stoicism Is Not What You Think</em> (Pelican, 2026; Kindle
+    edition, p. 56).
+  </p>
+
+  <div class="roadmap-next" id="whats-next">
+    <h3>What&rsquo;s next?</h3>
+    <p>
+      The Month of Service is resting until someone is ready to lead it. If you
+      or your stoa would like to bring it back, in this form or a new one,
+      we&rsquo;d love to hear from you.
+    </p>
+    <ul class="buttons">
+      <li><a href="/contact" class="button">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <!--Footer-->
+  <footer-template></footer-template>
+
+  <!-- Scripts -->
+  <script src="assets/js/headerFooter.js"></script>
+  <script src="assets/js/jquery.min.js"></script>
+  <script src="assets/js/jquery.dropotron.min.js"></script>
+  <script src="assets/js/jquery.scrolly.min.js"></script>
+  <script src="assets/js/jquery.scrollex.min.js"></script>
+  <script src="assets/js/browser.min.js"></script>
+  <script src="assets/js/breakpoints.min.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
