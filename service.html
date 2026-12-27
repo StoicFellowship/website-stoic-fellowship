@@ -83,18 +83,20 @@
     }
     .mos-block .mos-credit { margin-top: 1.5em; font-size: var(--text-label); text-align: center; color: #4a5563; }
     .mos-block + .paragraph-center { margin-top: 2em; }
-    .mos-graphics { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 64px; }
+    .mos-graphics { display: grid; grid-template-columns: repeat(4, 180px); justify-content: center; gap: 32px 64px; }
     .mos-graphics figure { margin: 0; text-align: center; }
-    .mos-graphics img { display: block; width: 220px; height: 220px; border-radius: 12px; }
+    .mos-graphics img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; }
     .mos-graphics figcaption { margin-top: 0.6em; font-size: var(--text-label); color: #4a5563; }
     @media screen and (max-width: 980px) {
       .mos-badges { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .mos-stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mos-graphics { gap: 32px; grid-template-columns: repeat(4, minmax(0, 180px)); }
       .mos-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media screen and (max-width: 736px) {
       .mos-badges { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
       .mos-badges > :last-child { grid-column: 1 / -1; }
+      .mos-graphics { grid-template-columns: repeat(2, minmax(0, 150px)); gap: 24px 32px; }
       .mos-stories { grid-template-columns: minmax(0, 1fr); gap: 24px; }
       .mos-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
     }
@@ -262,6 +264,14 @@
   </div>
 
   <div class="mos-block mos-graphics">
+    <figure>
+      <img src="images/service/sticker-2018.png" alt="Round purple sticker with a bust of Marcus Aurelius and the words Service 2018, West Coast U.S.A., TSF" />
+      <figcaption>2018 participant sticker</figcaption>
+    </figure>
+    <figure>
+      <img src="images/service/logo-2022-care-action.png" alt="Rainbow-colored hands around a globe, with the words Stoic Fellowship Care Action" />
+      <figcaption>2022 Care Action logo</figcaption>
+    </figure>
     <figure>
       <img src="images/service/logo-2025-heal-the-world.jpg" alt="Two hands holding a globe, with the words 1000 Ways to Heal the World" />
       <figcaption>2024 and 2025 challenge graphic</figcaption>
