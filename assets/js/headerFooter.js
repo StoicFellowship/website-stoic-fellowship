@@ -17,31 +17,17 @@ class HeaderTemplate extends HTMLElement {
           <ul>
             <li><a href="/find">Find a group</a></li>
             <li><a href="/start">Start a group</a></li>
-            <li><a href="/register">Register a group</a></li>
             <li><a href="/run">Run a group</a></li>
           </ul>
         </li>
         <li class="submenu">
-          <a href="#">Resources</a>
+          <a href="/resources">Resources</a>
           <ul>
-            <li>
-              <a href="/resources/facilitators">For Facilitators</a>
-            </li>
-            <li>
-              <a href="/resources/study">For Study</a>
-            </li>
-            <li>
-              <a href="/resources/practice">For Practice</a>
-            </li>
-            <li>
-              <a href="/resources/stoicism-101">Stoicism 101</a>
-            </li>
-            <li>
-              <a href="/resources/organizations">Stoic Organizations</a>
-            </li>
-            <li>
-              <a href="https://stoicfellowship.substack.com/podcast" target="_blank">Podcast</a>
-            </li>
+            <li><a href="/resources/facilitators">Facilitator Resources</a></li>
+            <li><a href="/resources/stoicism-101">Stoicism 101</a></li>
+            <li><a href="/library">Library</a></li>
+            <li><a href="/resources/books-and-articles">Books &amp; Articles</a></li>
+            <li><a href="/resources/practice">Exercises &amp; Courses</a></li>
           </ul>
         </li>
         <li class="submenu">
@@ -49,6 +35,7 @@ class HeaderTemplate extends HTMLElement {
           <ul>
             <li><a href="/mission">Mission</a></li>
             <li><a href="/team">Team</a></li>
+            <li><a href="/resources/organizations">Stoic Organizations</a></li>
             <li><a href="/contact">Contact Us</a></li>
           </ul>
         </li>

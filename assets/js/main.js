@@ -73,6 +73,14 @@
   if (browser.os == 'wp' && browser.osVersion < 10)
     $('#navButton, #navPanel, #page-wrapper').css('transition', 'none')
 
+  // In narrow cards, keep the last two words together so none is left alone
+  // on the last line (CSS text-wrap can't always manage it there).
+  $('.page-title > p, .section-title + p, .card p, .step-card-text, .field-definitions li').each(function () {
+    const text = this.lastChild
+    if (text && text.nodeType === Node.TEXT_NODE)
+      text.data = text.data.trimEnd().replace(/(\S+\s+\S+)\s+(\S+)$/, '$1\u00a0$2')
+  })
+
   // Header.
   if (!browser.mobile && $header.hasClass('alt') && $banner.length > 0) {
     $window.on('load', function () {

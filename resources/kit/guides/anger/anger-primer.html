@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Meeting Primer for Anger, a Stoic Fellowship meeting guide: the reading, key terms, and the practice." />
-  <link rel="canonical" href="https://www.stoicfellowship.com/resources/kit/guides/anger/anger-primer" />
+  <link rel="canonical" href="https://stoicfellowship.com/resources/kit/guides/anger/anger-primer" />
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,8 +21,10 @@
   <section id="banner"></section>
 
   <!-- Generated from tsf-anger.md. Edit that content file and rebuild; don't edit this page by hand. -->
-  <header class="special container page-title">
+  <header class="special container page-title osl-title">
+    <p class="osl-kicker">The Stoic Fellowship Meeting Guide · Everyday Problems</p>
     <h1>Meeting Primer: Anger</h1>
+    <p class="osl-sub">An optional read-ahead and quick reference, about 10 minutes</p>
   </header>
 
   <article class="osl-doc" id="osl-doc">
@@ -32,8 +34,7 @@
       <span class="osl-copy-status" id="osl-copy-status" role="status" aria-live="polite"></span>
       <p class="osl-tools-note">Facilitators: copy this primer into your event page, email, newsletter, or group chat. Links come along with it.</p>
     </div>
-    <p><em>An optional read-ahead and quick reference, about 10 minutes</em></p>
-<p>The Stoic Fellowship Meeting Guide · Everyday Problems</p>
+    <p class="osl-hook">Has anger ever made things better?</p>
 <p><strong>Guiding Question: Is it the thing that happened, or what I tell myself about it?</strong></p>
 <div class="osl-box"><h2>At the Meeting</h2>
 <ul>
@@ -86,13 +87,15 @@
 
   <div class="roadmap-next">
     <h3>More for this meeting</h3>
-    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-anger">Meeting Guides</a> and <a href="/first-year#month-3">The Guided Year</a>.</p>
+    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-anger">Meeting Guides</a> and <a href="/first-year#month-3">The First Year</a>.</p>
   </div>
 
   <footer-template></footer-template>
   <script type="text/plain" id="osl-plain">Meeting Primer: Anger
 
 An optional read-ahead and quick reference, about 10 minutes
+
+Has anger ever made things better?
 
 The Stoic Fellowship Meeting Guide · Everyday Problems
 
@@ -118,7 +121,7 @@ For ancient texts, use any translation you like.
 
 Optional Reading (about 8 minutes)
 
-1. **Seneca, On Anger 2.4 (https://www.stoicsource.com/seneca/on-anger/2.04/) (2 minutes)
+1. Seneca, On Anger 2.4 (https://www.stoicsource.com/seneca/on-anger/2.04/) (2 minutes)
    This is the passage we’ll read aloud. Which of the three movements is up to us?
 
 2. Epictetus, Enchiridion 5 (https://www.stoicsource.com/epictetus/enchiridion/5/) (1 minute)
@@ -136,7 +139,7 @@ We’ll work through a shared case aloud. You can use a made-up example.
 
 • Feel the jolt. When did you last feel irritation rise before you’d thought anything?
 • Finish the sentence. What were you telling yourself about what happened?
-• Ask if it’s true.** What fairer judgment fit the facts? How might you have responded from it?
+• Ask if it’s true. What fairer judgment fit the facts? How might you have responded from it?
 
 Key Terms
 
@@ -144,11 +147,11 @@ For reference during the meeting. No need to memorize these.
 
 First movement. The involuntary jolt: a quickened pulse or flash of heat. Seneca says even the wise feel it.
 
-**Judgment (dogma). The evaluation we add to what happened: “This is an insult,” “They meant it.”
+Judgment (dogma). The evaluation we add to what happened: “This is an insult,” “They meant it.”
 
 Assent (synkatathesis). Agreeing that an impression is true. Anger, for the Stoics, depends on assenting to the judgment that we’ve been wronged and should strike back.
 
-Passion (pathos).** An excessive impulse built on a mistaken judgment. Anger is the Stoics’ leading example.
+Passion (pathos). An excessive impulse built on a mistaken judgment. Anger is the Stoics’ leading example.
 </script>
   <script>
     (function () {
@@ -158,7 +161,13 @@ Passion (pathos).** An excessive impulse built on a mistaken judgment. Anger is 
         var text = document.getElementById('osl-plain').textContent;
         var doc = document.getElementById('osl-doc').cloneNode(true);
         var t = doc.querySelector('.osl-tools'); if (t) t.remove();
-        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' + doc.innerHTML;
+        // Copied order: title, subtitle, hook (block quote), series line, then the primer
+        var hk = doc.querySelector('.osl-hook'), hook = hk ? hk.innerHTML : ''; if (hk) hk.remove();
+        var kick = document.querySelector('.page-title .osl-kicker'), sub = document.querySelector('.page-title .osl-sub');
+        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' +
+          (sub ? '<p><em>' + sub.textContent + '</em></p>' : '') +
+          (hook ? '<blockquote><p><strong>' + hook + '</strong></p></blockquote>' : '') +
+          (kick ? '<p><em>' + kick.textContent + '</em></p>' : '') + doc.innerHTML;
         function done(ok) { status.textContent = ok ? 'Copied. Paste it wherever you announce the meeting.' : 'Copy didn’t work here. Select the text and copy it instead.'; setTimeout(function () { status.textContent = ''; }, 6000); }
         try {
           if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {

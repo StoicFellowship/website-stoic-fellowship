@@ -97,7 +97,8 @@ async function loadTerms() {
     const res = await fetch('/terms-and-conditions')
     if (!res.ok) throw new Error(res.status)
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html')
-    const section = doc.querySelector('section.wrapper') || doc.querySelector('main')
+    // Found by id, not by styling class, so restyling the page can't break the popup
+    const section = doc.getElementById('terms-content')
     if (!section) throw new Error('Terms content not found')
     section.querySelectorAll('script, header-template, footer-template').forEach((n) => n.remove())
     termsDialogBody.innerHTML = section.innerHTML

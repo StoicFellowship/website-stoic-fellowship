@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Meeting Primer for What Is Stoicism?, a Stoic Fellowship meeting guide: the reading, key terms, and the practice." />
-  <link rel="canonical" href="https://www.stoicfellowship.com/resources/kit/guides/what-is-stoicism/what-is-stoicism-primer" />
+  <link rel="canonical" href="https://stoicfellowship.com/resources/kit/guides/what-is-stoicism/what-is-stoicism-primer" />
   <link rel="stylesheet" href="/assets/css/main.css" />
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,8 +21,10 @@
   <section id="banner"></section>
 
   <!-- Generated from tsf-what-is-stoicism.md. Edit that content file and rebuild; don't edit this page by hand. -->
-  <header class="special container page-title">
+  <header class="special container page-title osl-title">
+    <p class="osl-kicker">The Stoic Fellowship Meeting Guide · Getting Started</p>
     <h1>Meeting Primer: What Is Stoicism?</h1>
+    <p class="osl-sub">An optional read-ahead and quick reference, about 10 minutes</p>
   </header>
 
   <article class="osl-doc" id="osl-doc">
@@ -32,8 +34,7 @@
       <span class="osl-copy-status" id="osl-copy-status" role="status" aria-live="polite"></span>
       <p class="osl-tools-note">Facilitators: copy this primer into your event page, email, newsletter, or group chat. Links come along with it.</p>
     </div>
-    <p><em>An optional read-ahead and quick reference, about 10 minutes</em></p>
-<p>The Stoic Fellowship Meeting Guide · Getting Started</p>
+    <p class="osl-hook">Can you have a good life on a bad day?</p>
 <p><strong>Guiding Question: What would it mean to live well, whatever happens to you?</strong></p>
 <div class="osl-box"><h2>At the Meeting</h2>
 <ul>
@@ -111,10 +112,10 @@
 </tbody>
 </table>
 <p><em>No need to memorize these. They’re here for reference, and they’ll come up again in later meetings.</em></p>
-<h2>Optional Reading (about 10 minutes)</h2>
+<h2>Optional Reading (about 15 minutes)</h2>
 <ol>
 <li>
-<p><strong><a href="https://stoicfellowship.com/resources/stoicism-101" target="_blank" rel="noopener">Stoicism 101</a></strong> (5 minutes)
+<p><strong><a href="https://stoicfellowship.com/resources/stoicism-101" target="_blank" rel="noopener">Stoicism 101</a></strong> (9 minutes)
    The Stoic Fellowship’s short introduction. Notice which ideas match what you thought “stoic” meant, and which don’t.</p>
 </li>
 <li>
@@ -145,13 +146,15 @@
 
   <div class="roadmap-next">
     <h3>More for this meeting</h3>
-    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-what-is-stoicism">Meeting Guides</a> and <a href="/first-year#month-1">The Guided Year</a>.</p>
+    <p>See the full set of materials for this guide in <a href="/meeting-guides#guide-what-is-stoicism">Meeting Guides</a> and <a href="/first-year#month-1">The First Year</a>.</p>
   </div>
 
   <footer-template></footer-template>
   <script type="text/plain" id="osl-plain">Meeting Primer: What Is Stoicism?
 
 An optional read-ahead and quick reference, about 10 minutes
+
+Can you have a good life on a bad day?
 
 The Stoic Fellowship Meeting Guide · Getting Started
 
@@ -199,15 +202,15 @@ The Stoics used some everyday words in their own way. Much of what sounds strang
 
 No need to memorize these. They’re here for reference, and they’ll come up again in later meetings.
 
-Optional Reading (about 10 minutes)
+Optional Reading (about 15 minutes)
 
-1. Stoicism 101 (https://stoicfellowship.com/resources/stoicism-101) (5 minutes)
+1. Stoicism 101 (https://stoicfellowship.com/resources/stoicism-101) (9 minutes)
    The Stoic Fellowship’s short introduction. Notice which ideas match what you thought “stoic” meant, and which don’t.
 
 2. Foundations of Stoicism: Ten Fundamental Stoic Concepts (https://wiki.stoicfellowship.com/wiki/concepts) (10 minutes, to go deeper)
    Michael Tremblay’s summary of ten key ideas, on our wiki. Several of the words above get their own section.
 
-3. **Epictetus, Enchiridion 1 (https://www.stoicsource.com/epictetus/enchiridion/1/) (2 minutes)
+3. Epictetus, Enchiridion 1 (https://www.stoicsource.com/epictetus/enchiridion/1/) (2 minutes)
    Epictetus opens his handbook here: some things are up to us, and some are not. Which items on his two lists surprise you?
 
 4. Epictetus, Enchiridion 5 (https://www.stoicsource.com/epictetus/enchiridion/5/) (1 minute)
@@ -222,7 +225,7 @@ Before the meeting, think about which of the three practices might suit you. Car
 
 • Morning intention. What challenge might you meet this week, and how do you want to meet it?
 • A deliberate pause. When did a quick reaction get ahead of you recently? What was yours to choose?
-• Evening review.** What went well today, what was difficult, and what could you do differently?
+• Evening review. What went well today, what was difficult, and what could you do differently?
 </script>
   <script>
     (function () {
@@ -232,7 +235,13 @@ Before the meeting, think about which of the three practices might suit you. Car
         var text = document.getElementById('osl-plain').textContent;
         var doc = document.getElementById('osl-doc').cloneNode(true);
         var t = doc.querySelector('.osl-tools'); if (t) t.remove();
-        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' + doc.innerHTML;
+        // Copied order: title, subtitle, hook (block quote), series line, then the primer
+        var hk = doc.querySelector('.osl-hook'), hook = hk ? hk.innerHTML : ''; if (hk) hk.remove();
+        var kick = document.querySelector('.page-title .osl-kicker'), sub = document.querySelector('.page-title .osl-sub');
+        var html = '<h1>' + document.querySelector('.page-title h1').textContent + '</h1>' +
+          (sub ? '<p><em>' + sub.textContent + '</em></p>' : '') +
+          (hook ? '<blockquote><p><strong>' + hook + '</strong></p></blockquote>' : '') +
+          (kick ? '<p><em>' + kick.textContent + '</em></p>' : '') + doc.innerHTML;
         function done(ok) { status.textContent = ok ? 'Copied. Paste it wherever you announce the meeting.' : 'Copy didn’t work here. Select the text and copy it instead.'; setTimeout(function () { status.textContent = ''; }, 6000); }
         try {
           if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {

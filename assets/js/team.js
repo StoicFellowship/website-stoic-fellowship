@@ -61,7 +61,7 @@ function emeritusCard(member) {
   return card
 }
 
-fetch('assets/json/team.json?v=3')
+fetch('assets/json/team.json?v=4')
   .then((res) => res.json())
   .then((data) => {
     const current = document.getElementById('team-current')
