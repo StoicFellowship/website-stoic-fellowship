@@ -350,7 +350,7 @@ function workPages(w) {
     }),
   ]
   // A work with parts lists every chapter on its own page, so its book's address shows that same page
-  if (w.parts) books.forEach(([n]) => pages.push({ ...pages[0], url: `${w.id}/${n}` }))
+  if (w.parts) books.forEach(([n]) => pages.push({ ...pages[0], url: `${w.id}/${n}`, copy: true }))
   else books.forEach(([n, size]) => {
     pages.push(
       indexPage({
@@ -456,14 +456,20 @@ function updateSitemap(urls) {
 check()
 const pages = [homePage(), ...authors.map(authorPage), ...Object.values(works).flatMap(workPages)]
 fs.rmSync(OUT, { recursive: true, force: true })
+// A page with pages below it is a folder with an index.html; both answer at the same address
+const isParent = (url) => url === '' || pages.some((q) => q.url.startsWith(url + '/'))
+const parents = new Set(pages.map((p) => p.url).filter(isParent))
+// Links to those pages end in "/" too, so that nobody is sent through a redirect
+const addSlashes = (html) => html.replace(/href="\/library(?:\/([^"#]*))?(#[^"]*)?"/g, (link, url = '', hash = '') => (parents.has(url) ? `href="/library/${url && url + '/'}${hash}"` : link))
 for (const p of pages) {
-  // A page with pages below it is a folder with an index.html; both answer at the same address
-  const parent = p.url === '' || pages.some((q) => q.url.startsWith(p.url + '/'))
+  const parent = parents.has(p.url)
   const file = path.join(OUT, parent ? path.join(p.url, 'index.html') : p.url + '.html')
   fs.mkdirSync(path.dirname(file), { recursive: true })
   // Netlify sends a folder's address to the one ending in "/", so name that one as the official address
   p.address = `/library${p.url && '/' + p.url}${parent ? '/' : ''}`
-  fs.writeFileSync(file, parent ? p.html.replace(/(<link rel="canonical" href="[^"]*?)\/?"/, '$1/"') : p.html)
+  const html = addSlashes(p.html)
+  fs.writeFileSync(file, parent ? html.replace(/(<link rel="canonical" href="[^"]*?)\/?"/, '$1/"') : html)
 }
-if (process.env.NETLIFY === 'true') updateSitemap(pages.map((p) => p.address))
+// A second copy of a page is left out: the sitemap lists official addresses only
+if (process.env.NETLIFY === 'true') updateSitemap(pages.filter((p) => !p.copy).map((p) => p.address))
 console.log(`library: wrote ${pages.length} pages`)

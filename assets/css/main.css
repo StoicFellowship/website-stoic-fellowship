@@ -3248,7 +3248,7 @@ header-template-child {
       rgba(20, 4, 14, 0.5) 25%,
       rgba(20, 4, 14, 0) 58%
     ),
-    url('../../images/hero-image.png');
+    url('../../images/hero-image-large.webp');
   background-position: center, center bottom;
   background-repeat: no-repeat, no-repeat;
   background-size: cover, cover;
@@ -3719,6 +3719,12 @@ body.index #main {
     display: none;
   }
 
+  /* No header here, so save no room for it. The header's script sets this to 0
+     as well, but only after the page is drawn, which made the page jump up. */
+  :root {
+    --header-h: 0px;
+  }
+
   /* Banner */
 
   #banner {
@@ -3731,6 +3737,15 @@ body.index #main {
   }
 
   #banner.hero-modern {
+    /* The same photo in a smaller file, so it loads quickly on phones.
+       Both are made from images/hero-image.png, the original. */
+    background-image: linear-gradient(
+        to right,
+        rgba(20, 4, 14, 0.85) 0%,
+        rgba(20, 4, 14, 0.5) 25%,
+        rgba(20, 4, 14, 0) 58%
+      ),
+      url('../../images/hero-image-phone.webp');
     animation: none;
     aspect-ratio: unset;
     width: 100%;
