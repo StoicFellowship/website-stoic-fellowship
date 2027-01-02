@@ -17,7 +17,7 @@
   # The build runs scripts/build-stoic-groups.js, which needs modern Node
   # (optional chaining, built-in fetch). Without this the site's old default
   # (Node 12) is used and the build fails with a SyntaxError.
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
 
 [functions]
   node_bundler = "esbuild"

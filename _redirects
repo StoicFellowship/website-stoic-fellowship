@@ -5,6 +5,7 @@
 
 # Find a Stoa page renamed from /join-a-stoa
 /join-a-stoa  /find  301
+/join-a-stoa.html  /find  301
 
 # Start a Stoa page renamed from /start-a-stoa
 /start-a-stoa  /start  301
@@ -42,6 +43,7 @@
 /service/index.html  /service  301
 /service/month-of-service  /service  301
 /service/month-of-service.html  /service  301
+/month-of-service  /service  301
 
 # Stoa Updates archived (moved to /archive/); old URLs go home
 /info/updates-from-stoas  /  301
@@ -87,6 +89,12 @@
 /assets/pdfs/24%20Stoic%20Spiritual%20Exercises.pdf  /resources/24-stoic-spiritual-exercises.pdf  301
 /assets/templates/flyer-template-letter.pptx  /resources/kit/templates/flyer-template-letter.pptx  301
 /assets/templates/flyer-template-A4.pptx  /resources/kit/templates/flyer-template-A4.pptx  301
+
+# Old addresses Google still asks for (Search Console, 2026-12)
+/stoic-texts  /library/  301
+/assets/pdfs/24%20Ejercicios%20Espirituales%20Estoicos.pdf  /es/recursos-estoicos  301
+/assets/pdfs/Filosof%C3%ADa%20Estoica%20101.pdf  /es/recursos-estoicos  301
+/assets/pdfs/Filosofía%20Estoica%20101.pdf  /es/recursos-estoicos  301
 
 # Short permanent links printed on table cards (QR codes). Never change or remove.
 /primer/osl-01  /resources/kit/guides/on-stoic-living/01-when-your-mind-jumps-to-conclusions/01-when-your-mind-jumps-to-conclusions-primer.html  301
